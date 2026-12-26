@@ -1012,20 +1012,62 @@
     const FADE = 350;    /* مسح هادي قبل ما يبدأ من الأول */
     let timer = null, running = false, visible = false;
 
-    /* إعادة الرسم من الصفر: النسخة الجديدة بتبدأ مخفية من المسارات نفسها
-       (dashoffset=1 / opacity=0) والكلاس sig-play هو اللي بيشغّل الأنيميشن،
-       فمافيش أي فريم بيبان فيه اللوجو كامل قبل ما يترسم. */
+    /* الرسم بيتدار بالـJS فريم بفريم (مش CSS animations جوه الـSVG) عشان يشتغل
+       على WebKit/Safari بنفس الشكل: كل مسار بيبدأ مخفي تماماً
+       (stroke-opacity:0 + dashoffset كامل) والظهور هو اللي بيتحكم فيه. */
+    const EASE = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    let timeline = null;
+    const readTimeline = (svg) => {
+      const style = svg.querySelector("style");
+      const txt = style ? style.textContent : "";
+      const out = [];
+      const re = /\.(?:sig-play )?\.?([A-Za-z][\w]*)\{(?:stroke-opacity:1;)?animation:(draw|fin)\s+([\d.]+)s\s+[^\s;]+\s+([\d.]+)s/g;
+      let m;
+      while ((m = re.exec(txt))) out.push({ name: m[1], kind: m[2], dur: parseFloat(m[3]) * 1000, delay: parseFloat(m[4]) * 1000 });
+      return out;
+    };
+    let raf = null;
     const restart = () => {
       const fresh = el.firstElementChild.cloneNode(true);
-      fresh.classList.add("sig-play");
+      fresh.classList.remove("sig-play");   /* مفيش CSS animation بيشتغل */
       el.replaceChildren(fresh);
       el.classList.remove("fading");
       el.classList.add("sig-on");
+      if (!timeline) timeline = readTimeline(fresh);
+      if (!timeline.length) { fresh.classList.add("sig-play"); return; }   /* احتياطي: لو التوقيتات ما اتقرأتش */
+      const paths = fresh.querySelectorAll('[class^="d"]');
+      const fills = fresh.querySelectorAll('[class^="fin"], .store');
+      const byName = {};
+      timeline.forEach((t) => { byName[t.name] = t; });
+      paths.forEach((p) => { p.style.strokeDashoffset = "1"; p.style.strokeOpacity = "0"; });
+      fills.forEach((f) => { f.style.opacity = "0"; });
+      if (raf) cancelAnimationFrame(raf);
+      const t0 = performance.now();
+      const maxEnd = timeline.reduce((a, t) => Math.max(a, t.delay + t.dur), 3400);
+      const step = () => {
+        if (!running) return;
+        const t = performance.now() - t0;
+        paths.forEach((p) => {
+          const spec = byName[(p.getAttribute("class") || "").split(" ")[0]];
+          if (!spec) return;
+          const k = (t - spec.delay) / spec.dur;
+          if (k <= 0) { p.style.strokeOpacity = "0"; p.style.strokeDashoffset = "1"; return; }
+          p.style.strokeOpacity = "1";
+          p.style.strokeDashoffset = k >= 1 ? "0" : String(1 - EASE(k));
+        });
+        fills.forEach((f) => {
+          const spec = byName[(f.getAttribute("class") || "").split(" ")[0]];
+          if (!spec) return;
+          const k = (t - spec.delay) / spec.dur;
+          f.style.opacity = k <= 0 ? "0" : k >= 1 ? "1" : String(EASE(k));
+        });
+        if (t < maxEnd + 80) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
     };
     const drawMs = () => {
-      const list = el.getAnimations ? el.getAnimations({ subtree: true }) : [];
-      const ends = list.map((a) => (a.effect && a.effect.getComputedTiming().endTime) || 0);
-      return Math.max(3400, ...ends);
+      const list = timeline || [];
+      return Math.max(3400, ...list.map((t) => t.delay + t.dur));
     };
     const schedule = () => {
       clearTimeout(timer);
@@ -1039,7 +1081,7 @@
       }, drawMs() + HOLD);
     };
     const start = () => { if (running) return; running = true; restart(); schedule(); };
-    const stop = () => { running = false; clearTimeout(timer); };
+    const stop = () => { running = false; clearTimeout(timer); if (raf) cancelAnimationFrame(raf); };
 
     /* ما يبدأش الرسم غير بعد ما الـpreloader يمشي، عشان أول حركة تبان للناس */
     const readyNow = () => document.body.classList.contains("ready");
