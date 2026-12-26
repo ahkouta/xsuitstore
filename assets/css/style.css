@@ -184,6 +184,26 @@ body.is-loading{overflow:hidden}
 .btn[disabled]{opacity:.45;pointer-events:none}
 
 /* ============ hero ============ */
+/* ============ hero logo (slot — مقفول لحد ما اللوجو ييجي) ============ */
+.hero-logo{
+  --logo-h:clamp(64px,11vw,130px);   /* الارتفاع المحجوز */
+  --logo-gap:clamp(14px,2.4vw,26px); /* المسافة تحت اللوجو */
+  --logo-char-dur:.62s;              /* مدة ظهور الحرف */
+  --logo-stagger:.09s;               /* الفرق بين حرف وحرف */
+  --logo-hold:.4s;                   /* وقفة قبل التثبيت */
+  position:relative;z-index:4;display:none;place-items:center;
+  width:100%;height:var(--logo-h);margin-block-end:var(--logo-gap);
+  pointer-events:none;
+}
+body.has-hero-logo .hero-logo{display:grid}
+.hero-logo img,.hero-logo svg{height:100%;width:auto;max-width:min(86vw,560px);display:block}
+.hero-logo .lchar{display:inline-block;opacity:0;transform:translateY(.4em) scale(.96)}
+body.hero-logo-play .hero-logo .lchar{
+  opacity:1;transform:none;
+  transition:opacity var(--logo-char-dur) var(--ease),transform var(--logo-char-dur) var(--ease);
+}
+@media(max-width:899px){.hero-logo{--logo-h:clamp(56px,16vw,96px)}}
+
 .hero{position:relative;padding-block:calc(var(--head-h) + 28px) clamp(40px,6vw,72px);min-height:100svh;display:flex;align-items:center;overflow:hidden}
 .hero-grid{display:grid;gap:clamp(28px,5vw,64px);align-items:center}
 @media(min-width:960px){.hero-grid{grid-template-columns:1.02fr .98fr;gap:clamp(32px,4.5vw,72px)}}

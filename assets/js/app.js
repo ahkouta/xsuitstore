@@ -633,6 +633,35 @@
     localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
   }
   window.XSUIT_LocalOrders = { read: readLocalOrders, key: LOCAL_KEY };
+  /* ---------- مكان لوجو الهيرو (بيتركب بعدين من غير ما نلمس الشكل) ---------- */
+  window.XSUIT_HeroLogo = {
+    mount(html) {
+      const el = $("#heroLogo");
+      if (!el) return null;
+      el.innerHTML = html;
+      el.hidden = false;
+      document.body.classList.add("has-hero-logo");
+      return el;
+    },
+    play() {
+      const el = $("#heroLogo");
+      if (!el || el.hidden) return;
+      document.body.classList.add("hero-logo-play");
+      const chars = el.querySelectorAll(".lchar");
+      const cs = getComputedStyle(el);
+      const dur = parseFloat(cs.getPropertyValue("--logo-char-dur")) || 0.62;
+      const stagger = parseFloat(cs.getPropertyValue("--logo-stagger")) || 0.09;
+      const hold = parseFloat(cs.getPropertyValue("--logo-hold")) || 0.4;
+      chars.forEach((c, i) => { c.style.transitionDelay = (i * stagger).toFixed(3) + "s"; });
+      return (chars.length * stagger) + dur + hold;
+    },
+    reset() {
+      document.body.classList.remove("has-hero-logo", "hero-logo-play");
+      const el = $("#heroLogo");
+      if (el) { el.innerHTML = ""; el.hidden = true; }
+    }
+  };
+
 
   function submitOrder(payload, row) {
     if (dbReady()) return submitSupabase(row).then(() => ({ mode: "remote" }));
