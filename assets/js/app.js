@@ -409,7 +409,7 @@
     if (sb) {
       const anchor = $("#buyRow");
       const io = new IntersectionObserver(
-        (es) => es.forEach((e) => sb.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0)),
+        (es) => es.forEach((e) => sb.classList.toggle("show", !e.isIntersecting)),
         { threshold: 0 }
       );
       if (anchor) io.observe(anchor);
@@ -954,6 +954,22 @@
     $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
   }
 
+  /* ---------------- hero video: desktop only ---------------- */
+  function initHeroVideo() {
+    const v = $("video[data-src]");
+    if (!v) return;
+    const conn = navigator.connection || {};
+    const slow = conn.saveData === true || /^(slow-2g|2g|3g)$/.test(conn.effectiveType || "");
+    const wide = window.matchMedia("(min-width: 768px)").matches;
+    if (!wide || slow) return;               /* الموبايل بيشوف البوستر بس */
+    const src = v.getAttribute("data-src");
+    if (!src) return;
+    v.src = src;
+    v.preload = "auto";
+    const pr = v.play();
+    if (pr && pr.catch) pr.catch(() => {});
+  }
+
   /* ---------------- videos in view ---------------- */
   function initVideos() {
     const vids = $$("video[data-autoplay-onview]");
@@ -978,6 +994,7 @@
     const page = document.body.dataset.page;
     paintBadge();
     onScrollHead();
+    initHeroVideo();
     window.addEventListener("scroll", onScrollHead, { passive: true });
     if (page === "home") initHome();
     if (page === "product") { initProduct(); renderGrid(); }
