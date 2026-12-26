@@ -349,7 +349,7 @@ table.sizes td span{color:var(--muted)}
 .foot-bottom{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:36px;padding-top:20px;border-top:1px solid var(--line-white);font-size:.74rem;color:var(--muted-2)}
 .foot-bottom .latin{letter-spacing:.3em;font-size:.66rem}
 .foot-owner{margin-top:12px;text-align:center;font-size:.74rem;color:var(--muted-2);letter-spacing:.02em}
-.foot-owner bdi{color:#c9c4bb;letter-spacing:.05em}
+.foot-owner span{color:#c9c4bb;letter-spacing:.06em;unicode-bidi:isolate}
 
 /* ============ page head (inner pages) ============ */
 .page-top{padding-block:calc(var(--head-h) + 26px) 10px}
