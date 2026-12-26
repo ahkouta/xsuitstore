@@ -1219,6 +1219,21 @@
     });
   }
 
+
+  /* ---------------- always start at the top ---------------- */
+  function initScrollTop() {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const top = () => {
+      if (location.hash) return;              /* لو فيه #قسم سيبها */
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+    top();
+    window.addEventListener("load", top, { once: true });
+    window.addEventListener("pageshow", (e) => { if (e.persisted) top(); });
+  }
+
   /* ---------------- videos in view ---------------- */
   function initVideos() {
     const vids = $$("video[data-autoplay-onview]");
@@ -1247,6 +1262,7 @@
     initHeroLogo();
     initHeader();
     initContact();
+    initScrollTop();
     window.addEventListener("scroll", onScrollHead, { passive: true });
     if (page === "home") initHome();
     if (page === "product") { initProduct(); renderGrid(); }
