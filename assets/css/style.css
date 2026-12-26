@@ -962,5 +962,8 @@ body.drawer-open,body.search-open{overflow:hidden}
   .hero-title{margin-bottom:18px}
   .hero-sub{margin-bottom:22px}
   .hero-cta{margin-bottom:26px}
-  body.has-hero-logo .hero-product .media-frame{max-height:min(36svh,360px)}
+  /* على الموبايل: الاسم والسعر فوق الصورة — عشان يبانوا من غير سكرول،
+     والصورة تفضل كاملة بنفس نسبة الأصل من غير أي قص */
+  body.has-hero-logo .hero-product .media-frame{max-height:none}
+  .hero-product .hp-body{order:-1;border-top:0;border-bottom:1px solid var(--line-soft)}
 }
