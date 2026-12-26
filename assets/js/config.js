@@ -25,13 +25,13 @@ window.XSUIT_CONFIG = {
   forms: {
     mode: "off",
     appsScriptUrl: "",
-    notifyEmail: "xsuitstore.eg@gmail.com"
+    notifyEmail: "xsuitstore.official@gmail.com"
   },
 
   /* لو الداتابيز مش موصولة: الطلب بيتحفظ على المتصفح وبيتبعت للمتجر بالإيميل بضغطة.
      email: إيميل المتجر اللي بيوصله إشعار الطلبات */
   orders: {
-    email: "xsuitstore.eg@gmail.com"
+    email: "xsuitstore.official@gmail.com"
   },
 
   /* لينك صفحة انستجرام (أيقونة في الهيدر والفوتر) */

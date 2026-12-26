@@ -20,16 +20,16 @@ drop policy if exists "admin can delete orders" on public.orders;
 
 create policy "store admin can read orders" on public.orders
   for select to authenticated
-  using ((auth.jwt() ->> 'email') = 'xsuitstore.eg@gmail.com');
+  using ((auth.jwt() ->> 'email') = 'xsuitstore.official@gmail.com');
 
 create policy "store admin can update orders" on public.orders
   for update to authenticated
-  using ((auth.jwt() ->> 'email') = 'xsuitstore.eg@gmail.com')
-  with check ((auth.jwt() ->> 'email') = 'xsuitstore.eg@gmail.com');
+  using ((auth.jwt() ->> 'email') = 'xsuitstore.official@gmail.com')
+  with check ((auth.jwt() ->> 'email') = 'xsuitstore.official@gmail.com');
 
 create policy "store admin can delete orders" on public.orders
   for delete to authenticated
-  using ((auth.jwt() ->> 'email') = 'xsuitstore.eg@gmail.com');
+  using ((auth.jwt() ->> 'email') = 'xsuitstore.official@gmail.com');
 
 -- الزائر يضيف طلب بس، ومش يقرا حاجة (سايبينها زي ما هي، بنعيد تأكيدها)
 drop policy if exists "public can create orders" on public.orders;
@@ -69,13 +69,13 @@ create policy "public can send a message" on public.messages
 drop policy if exists "store admin can read messages" on public.messages;
 create policy "store admin can read messages" on public.messages
   for select to authenticated
-  using ((auth.jwt() ->> 'email') = 'xsuitstore.eg@gmail.com');
+  using ((auth.jwt() ->> 'email') = 'xsuitstore.official@gmail.com');
 
 drop policy if exists "store admin can update messages" on public.messages;
 create policy "store admin can update messages" on public.messages
   for update to authenticated
-  using ((auth.jwt() ->> 'email') = 'xsuitstore.eg@gmail.com')
-  with check ((auth.jwt() ->> 'email') = 'xsuitstore.eg@gmail.com');
+  using ((auth.jwt() ->> 'email') = 'xsuitstore.official@gmail.com')
+  with check ((auth.jwt() ->> 'email') = 'xsuitstore.official@gmail.com');
 
 -- بعد التشغيل: جرّب فورم التواصل في الموقع، وبعدها شوف
 --   Table Editor → messages

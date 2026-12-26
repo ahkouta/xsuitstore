@@ -929,7 +929,7 @@
           window.location.href = "thank-you.html?order=" + encodeURIComponent(id);
         })
         .catch((err) => {
-          const mail = "mailto:" + ((CFG.orders && CFG.orders.email) || "xsuitstore.eg@gmail.com") +
+          const mail = "mailto:" + ((CFG.orders && CFG.orders.email) || "xsuitstore.official@gmail.com") +
             "?subject=" + encodeURIComponent("طلب جديد " + id + " — " + CFG.storeName) +
             "&body=" + encodeURIComponent(msg);
           const emailBtn = '<a class="btn btn-ghost btn-sm" href="' + mail + '" style="margin-top:12px">ابعته بالإيميل كمان</a>';
@@ -1012,7 +1012,7 @@
         const text = last.msg || "";
         const mail = $("#mailOrder");
         if (mail) {
-          mail.href = "mailto:" + (o.email || "xsuitstore.eg@gmail.com") +
+          mail.href = "mailto:" + (o.email || "xsuitstore.official@gmail.com") +
             "?subject=" + encodeURIComponent("طلب جديد " + id + " — " + CFG.storeName) +
             "&body=" + encodeURIComponent(text);
         }
@@ -1336,7 +1336,7 @@
 
       const subject = "رسالة من موقع X-SUIT STORE — " + name;
       const body = "الاسم: " + name + "\nالموبايل: " + phone + "\n\n" + msg;
-      const mailto = "mailto:" + ((CFG.orders && CFG.orders.email) || "xsuitstore.eg@gmail.com") +
+      const mailto = "mailto:" + ((CFG.orders && CFG.orders.email) || "xsuitstore.official@gmail.com") +
         "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 
       if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "بيبعت…"; }

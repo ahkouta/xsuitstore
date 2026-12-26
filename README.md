@@ -50,7 +50,7 @@ db: {
 > الـ anon key مفتاح عام مصمم يبان في كود الموقع. **ممنوع** تحط `service_role key` في الواجهة.
 
 4. Authentication → Users → Add user:
-   - Email: `xsuitstore.eg@gmail.com`
+   - Email: `xsuitstore.official@gmail.com`
    - Password: الباسورد اللي نادي يختاره (Auto Confirm = ON)
    ده اللي بيدخل بيه على `admin.html`.
 
@@ -58,7 +58,7 @@ db: {
 اتبع الخطوات المكتوبة فوق في `setup/apps-script-notify.gs`:
 Google Apps Script (بإيميل المتجر) → Deploy كـ Web app → انسخ الرابط →
 Supabase → Database → Webhooks → Create hook على جدول `orders` حدث `INSERT` → الصق الرابط.
-كل طلب جديد هيوصل إيميل على `xsuitstore.eg@gmail.com` فيه كل البيانات ورقم الطلب.
+كل طلب جديد هيوصل إيميل على `xsuitstore.official@gmail.com` فيه كل البيانات ورقم الطلب.
 
 ### 3) النشر — Netlify (مجاني)
 - اسحب مجلد المشروع على [app.netlify.com/drop](https://app.netlify.com/drop) أو اربطه بـ Git.

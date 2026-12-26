@@ -57,7 +57,7 @@ create policy "admin can delete orders" on public.orders
 -- ============================================================
 -- بعد التشغيل:
 -- Authentication → Users → Add user
---   الإيميل: xsuitstore.eg@gmail.com
+--   الإيميل: xsuitstore.official@gmail.com
 --   الباسورد: اللي نادي يختاره (Auto Confirm User = ON)
 -- وبعدها admin.html بيدخل بيهم.
 -- ============================================================

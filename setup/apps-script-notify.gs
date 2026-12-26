@@ -2,7 +2,7 @@
  * X-SUIT STORE — إشعار إيميل مع كل طلب جديد
  * ------------------------------------------------------------
  * إزاي تستخدمه (مرة واحدة بس):
- * 1) افتح script.google.com بإيميل المتجر xsuitstore.eg@gmail.com
+ * 1) افتح script.google.com بإيميل المتجر xsuitstore.official@gmail.com
  * 2) New project → الصق الكود ده كله
  * 3) غيّر ADMIN_URL لرابط لوحة الطلبات بعد النشر
  * 4) Deploy → New deployment → Web app
@@ -17,7 +17,7 @@
  * ملاحظة: لو حبيت كمان نسخة في Google Sheet، حط SHEET_ID وفعّل LOG_TO_SHEET.
  */
 
-var NOTIFY_EMAIL = "xsuitstore.eg@gmail.com";
+var NOTIFY_EMAIL = "xsuitstore.official@gmail.com";
 var STORE_NAME = "X-SUIT STORE";
 var ADMIN_URL = "https://xsuitstore.netlify.app/admin.html";
 var LOG_TO_SHEET = false;
