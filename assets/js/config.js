@@ -12,8 +12,8 @@ window.XSUIT_CONFIG = {
      anonKey: المفتاح العام (anon public) — آمن إنه يبان في الكود
      لو الاتنين فاضيين، الموقع بيرجع لتسجيل Netlify Forms. */
   db: {
-    url: "",
-    anonKey: "",
+    url: "https://dlzyiwwvbtugtvjcpalx.supabase.co",
+    anonKey: "sb_publishable_82em_BsgDWEEvB6pL7UgVQ_xxqYafkP",
     table: "orders"
   },
 
