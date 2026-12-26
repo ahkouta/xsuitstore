@@ -377,11 +377,11 @@
     function addToCart(btn) {
       if (!requireSize()) return;
       Cart.add(p.id, state.color, state.size, state.qty);
-      toast("تمت الإضافة للسلة");
+      toast("ضفت للسلة");
       if (btn) {
         const old = btn.dataset.label || btn.innerHTML;
         btn.dataset.label = old;
-        btn.innerHTML = "تمت الإضافة ✓";
+        btn.innerHTML = "في السلة ✓";
         btn.disabled = true;
         setTimeout(() => { btn.innerHTML = old; btn.disabled = false; }, 1500);
       }
@@ -900,7 +900,7 @@
         .catch((err) => {
           if (btn) { btn.classList.remove("loading"); btn.disabled = false; }
           showError(
-            "مقدرناش نسجّل الطلب دلوقتي (" + (err.message || "خطأ في الاتصال") + "). " +
+            "الطلب ماسجّلش دلوقتي (" + (err.message || "خطأ في الاتصال") + "). " +
             "جرّب تاني. رقم الطلب " + id + "."
           );
         });
