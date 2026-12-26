@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X-SUIT STORE — المقاسات</title>
+<meta name="description" content="X-SUIT STORE — ملابس رجالي بقصة واحدة، بأربع درجات لون.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/css/style.css?v=20261226b">
+</head>
+<body class="page-sub">
+<header class="site-head" id="head">
+  <div class="head-inner">
+    <button class="icon-btn head-menu" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="navDrawer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7.5h16"/><path d="M4 12h16"/><path d="M4 16.5h10"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="X-SUIT STORE — الرئيسية">
+      <img src="assets/img/logo-street-gold.svg" alt="X-SUIT STORE" width="120" height="44" onerror="this.onerror=null;this.src='assets/img/logo-street-gold.png'">
+    </a>
+    <div class="head-actions">
+      <button class="icon-btn head-search" id="searchBtn" type="button" aria-label="بحث" aria-expanded="false" aria-controls="searchOverlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/></svg>
+      </button>
+      <a class="icon-btn head-cart" href="cart.html" aria-label="سلة المشتريات">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="cart-count" data-cart-count>0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="nav-drawer" id="navDrawer" aria-hidden="true">
+  <button class="drawer-scrim" type="button" data-drawer-close aria-label="إغلاق"></button>
+  <nav class="drawer-panel" aria-label="التنقل الرئيسي">
+    <div class="drawer-top">
+      <span class="drawer-label">القائمة</span>
+      <button class="icon-btn drawer-x" type="button" data-drawer-close aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-links">
+      <a href="index.html" aria-current="page">الرئيسية</a>
+      <a href="index.html#collections">المجموعة</a>
+      <a href="product.html">المنتجات</a>
+      <a href="sizes.html">المقاسات</a>
+      <a href="about.html">عن البراند</a>
+      <a href="contact.html">تواصل</a>
+      <a href="cart.html">السلة</a>
+    </div>
+    <a class="btn btn-primary drawer-cta" href="product.html">اطلب الآن</a>
+    <div class="drawer-foot">
+      <a class="icon-btn" href="https://www.instagram.com/xsuitstore/" target="_blank" rel="noopener" aria-label="انستجرام">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      </a>
+      <a class="icon-btn" href="https://www.facebook.com/xsuitstore/" target="_blank" rel="noopener" aria-label="فيسبوك">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M14 9V7.5A1.5 1.5 0 0 1 15.5 6H17V3h-2.5A4.5 4.5 0 0 0 10 7.5V9H8v3h2v9h4v-9h2.2l.8-3Z"/></svg>
+      </a>
+    </div>
+  </nav>
+</div>
+
+<div class="search-overlay" id="searchOverlay" aria-hidden="true">
+  <div class="search-inner">
+    <form class="search-form" role="search" autocomplete="off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر على المنتج أو المقاس…" aria-label="بحث في الموقع">
+      <button class="search-x" type="button" data-search-close aria-label="إغلاق البحث">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </form>
+    <div class="search-hints">
+      <a href="product.html">بوكس فيت وايد ليج</a>
+      <a href="index.html#sizes">المقاسات والوزن</a>
+      <a href="index.html#details">الخامة والتفاصيل</a>
+      <a href="cart.html">السلة</a>
+    </div>
+    <div class="search-results" data-search-results hidden></div>
+  </div>
+</div>
+<main>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">المقاسات</span>
+      <h1 class="page-title">اختار مقاسك</h1>
+      <p class="page-lead">المقاس على الوزن. لو بين مقاسين، خد الأكبر.</p>
+    </div>
+  </section>
+  <section class="sec page-sec">
+    <div class="wrap narrow">
+      <div class="size-table">
+        <div class="size-row size-head"><span>المقاس</span><span>الوزن</span></div>
+        <div class="size-row"><span>L</span><span>50 – 70 كجم</span></div>
+        <div class="size-row"><span>XL</span><span>70 – 85 كجم</span></div>
+        <div class="size-row"><span>XXL</span><span>85 – 100 كجم</span></div>
+      </div>
+      <p class="page-note">الشحن 80 ج.م، والدفع عند الاستلام.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="product.html">اطلب الآن</a></div>
+    </div>
+  </section>
+
+</main>
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/img/logo.webp" alt="X-SUIT STORE" width="64" height="64">
+        <p>X-SUIT STORE — ملابس رجالي بقصات واسعة وخامات مريحة. الدفع عند الاستلام.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/xsuitstore/" target="_blank" rel="noopener" aria-label="انستجرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+          <a href="https://www.facebook.com/xsuitstore/" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1Z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>المتجر</h4>
+        <a href="index.html">الرئيسية</a>
+        <a href="product.html">المنتجات</a>
+        <a href="cart.html">السلة</a>
+        <a href="checkout.html">إتمام الطلب</a>
+      </div>
+      <div class="foot-col">
+        <h4>تواصل</h4>
+        <a href="https://www.instagram.com/xsuitstore/" target="_blank" rel="noopener">انستجرام · <bdi dir="ltr">@xsuitstore</bdi></a>
+        <a href="https://www.facebook.com/xsuitstore/" target="_blank" rel="noopener">فيسبوك · <bdi dir="ltr">facebook.com/xsuitstore</bdi></a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> X-SUIT STORE — كل الحقوق محفوظة.</span>
+      <span class="latin">Made in Egypt</span>
+    </div>
+    <div class="foot-owner"><span dir="ltr">X-SUIT STORE is owned by Nady Ahmed</span></div>
+  </div>
+</footer>
+<script src="assets/js/data.js?v=20261226b"></script>
+<script src="assets/js/config.js?v=20261226b"></script>
+<script src="assets/js/app.js?v=20261226b"></script>
+</body>
+</html>

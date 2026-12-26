@@ -1202,6 +1202,23 @@
     });
   }
 
+
+  /* ---------------- contact form (mailto) ---------------- */
+  function initContact() {
+    const form = $("#contactForm");
+    if (!form) return;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const name = (d.get("name") || "").toString().trim();
+      const phone = (d.get("phone") || "").toString().trim();
+      const msg = (d.get("message") || "").toString().trim();
+      const subject = "رسالة من موقع X-SUIT STORE — " + name;
+      const body = "الاسم: " + name + "\nالموبايل: " + phone + "\n\n" + msg;
+      window.location.href = "mailto:xsuitstore.eg@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+  }
+
   /* ---------------- videos in view ---------------- */
   function initVideos() {
     const vids = $$("video[data-autoplay-onview]");
@@ -1229,6 +1246,7 @@
     initHeroVideo();
     initHeroLogo();
     initHeader();
+    initContact();
     window.addEventListener("scroll", onScrollHead, { passive: true });
     if (page === "home") initHome();
     if (page === "product") { initProduct(); renderGrid(); }
