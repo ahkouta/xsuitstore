@@ -199,8 +199,9 @@ body.has-hero-logo .hero-logo{display:grid}
 body.has-hero-logo .hero{flex-direction:column;justify-content:center;gap:0}
 body.has-hero-logo .hero-grid{width:100%}
 body.has-hero-logo .hero-logo{width:100%}
-.hero-logo svg{transition:opacity .35s var(--ease)}
-.hero-logo.fading svg{opacity:0}
+.hero-logo svg{opacity:0;transition:none}          /* مخفي لحد أول فريم رسم */
+.hero-logo.sig-on svg{opacity:1}
+.hero-logo.fading svg{opacity:0;transition:opacity .35s var(--ease)}
 body.has-hero-logo .media-frame{max-height:min(56svh,560px)}
 body.has-hero-logo .hero{padding-block-start:calc(var(--head-h) + 8px);padding-block-end:clamp(22px,3.2vw,44px)}
 body.has-hero-logo .hero-logo{--logo-gap:clamp(10px,1.8vw,20px)}
@@ -214,6 +215,7 @@ body.hero-logo-play .hero-logo .lchar{
 /* لو الجهاز مفعّل عليه تقليل الحركة: اللوجو يظهر ثابت وكامل من أول لحظة */
 @media(prefers-reduced-motion:reduce){
   .hero-logo *{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important;clip-path:none!important}
+  .hero-logo svg{opacity:1!important}
 }
 
 

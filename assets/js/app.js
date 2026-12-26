@@ -1006,15 +1006,21 @@
     document.body.classList.add("has-hero-logo");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) { el.classList.add("is-static"); return; }   /* ثابت بدون لوب */
+    el.classList.remove("sig-on");
 
     const HOLD = 1000;   /* وقفة الثبات بعد الرسم */
     const FADE = 350;    /* مسح هادي قبل ما يبدأ من الأول */
     let timer = null, running = false, visible = false;
 
+    /* إعادة الرسم من الصفر: النسخة الجديدة بتبدأ مخفية من المسارات نفسها
+       (dashoffset=1 / opacity=0) والكلاس sig-play هو اللي بيشغّل الأنيميشن،
+       فمافيش أي فريم بيبان فيه اللوجو كامل قبل ما يترسم. */
     const restart = () => {
       const fresh = el.firstElementChild.cloneNode(true);
+      fresh.classList.add("sig-play");
       el.replaceChildren(fresh);
       el.classList.remove("fading");
+      el.classList.add("sig-on");
     };
     const drawMs = () => {
       const list = el.getAnimations ? el.getAnimations({ subtree: true }) : [];
@@ -1037,11 +1043,19 @@
 
     /* ما يبدأش الرسم غير بعد ما الـpreloader يمشي، عشان أول حركة تبان للناس */
     const readyNow = () => document.body.classList.contains("ready");
+    const inView = () => {
+      const r = el.getBoundingClientRect();
+      return r.height > 0 && r.bottom > 0 && r.top < (window.innerHeight || 0);
+    };
     const tryStart = () => {
-      if (!visible || document.hidden) return;
+      if (document.hidden) return;
+      if (!visible && !inView()) return;
       if (!readyNow()) { setTimeout(tryStart, 120); return; }
       start();
     };
+    /* كمان لو الـIO ما اشتغلش (CSS لسه ماوصلش وقت أول رصد) نبدأ لما الصفحة تجهز */
+    const kick = () => { if (readyNow()) tryStart(); else setTimeout(kick, 150); };
+    kick();
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((es) => es.forEach((e) => {
         visible = e.isIntersecting;
