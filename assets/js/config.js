@@ -35,8 +35,8 @@ window.XSUIT_CONFIG = {
   },
 
   /* لينك صفحة انستجرام (أيقونة في الهيدر والفوتر) */
-  instagram: "https://instagram.com/xsuitstore",
+  instagram: "https://www.instagram.com/xsuitstore/",
   instagramHandle: "@xsuitstore",
-  facebook: "https://facebook.com/xsuitstore",
+  facebook: "https://www.facebook.com/xsuitstore/",
   facebookHandle: "facebook.com/xsuitstore"
 };
