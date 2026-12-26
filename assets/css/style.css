@@ -186,7 +186,7 @@ body.is-loading{overflow:hidden}
 /* ============ hero ============ */
 /* ============ hero logo (slot — مقفول لحد ما اللوجو ييجي) ============ */
 .hero-logo{
-  --logo-h:clamp(64px,11vw,130px);   /* الارتفاع المحجوز */
+  --logo-h:clamp(64px,9.6vw,120px);  /* الارتفاع المحجوز */
   --logo-gap:clamp(14px,2.4vw,26px); /* المسافة تحت اللوجو */
   --logo-char-dur:.62s;              /* مدة ظهور الحرف */
   --logo-stagger:.09s;               /* الفرق بين حرف وحرف */
@@ -196,13 +196,26 @@ body.is-loading{overflow:hidden}
   pointer-events:none;
 }
 body.has-hero-logo .hero-logo{display:grid}
+body.has-hero-logo .hero{flex-direction:column;justify-content:center;gap:0}
+body.has-hero-logo .hero-grid{width:100%}
+body.has-hero-logo .hero-logo{width:100%}
+.hero-logo svg{transition:opacity .35s var(--ease)}
+.hero-logo.fading svg{opacity:0}
+body.has-hero-logo .media-frame{max-height:min(56svh,560px)}
+body.has-hero-logo .hero{padding-block-start:calc(var(--head-h) + 8px);padding-block-end:clamp(22px,3.2vw,44px)}
+body.has-hero-logo .hero-logo{--logo-gap:clamp(10px,1.8vw,20px)}
 .hero-logo img,.hero-logo svg{height:100%;width:auto;max-width:min(86vw,560px);display:block}
 .hero-logo .lchar{display:inline-block;opacity:0;transform:translateY(.4em) scale(.96)}
 body.hero-logo-play .hero-logo .lchar{
   opacity:1;transform:none;
   transition:opacity var(--logo-char-dur) var(--ease),transform var(--logo-char-dur) var(--ease);
 }
-@media(max-width:899px){.hero-logo{--logo-h:clamp(56px,16vw,96px)}}
+@media(max-width:899px){.hero-logo{--logo-h:clamp(56px,15.5vw,96px)}}
+/* لو الجهاز مفعّل عليه تقليل الحركة: اللوجو يظهر ثابت وكامل من أول لحظة */
+@media(prefers-reduced-motion:reduce){
+  .hero-logo *{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important;clip-path:none!important}
+}
+
 
 .hero{position:relative;padding-block:calc(var(--head-h) + 28px) clamp(40px,6vw,72px);min-height:100svh;display:flex;align-items:center;overflow:hidden}
 .hero-grid{display:grid;gap:clamp(28px,5vw,64px);align-items:center}

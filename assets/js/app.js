@@ -999,6 +999,60 @@
     if (pr && pr.catch) pr.catch(() => {});
   }
 
+  /* ---------------- hero logo: يشتغل أول ما يبان ---------------- */
+  function initHeroLogo() {
+    const el = $("#heroLogo");
+    if (!el || !el.firstElementChild) return;
+    document.body.classList.add("has-hero-logo");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { el.classList.add("is-static"); return; }   /* ثابت بدون لوب */
+
+    const HOLD = 1000;   /* وقفة الثبات بعد الرسم */
+    const FADE = 350;    /* مسح هادي قبل ما يبدأ من الأول */
+    let timer = null, running = false, visible = false;
+
+    const restart = () => {
+      const fresh = el.firstElementChild.cloneNode(true);
+      el.replaceChildren(fresh);
+      el.classList.remove("fading");
+    };
+    const drawMs = () => {
+      const list = el.getAnimations ? el.getAnimations({ subtree: true }) : [];
+      const ends = list.map((a) => (a.effect && a.effect.getComputedTiming().endTime) || 0);
+      return Math.max(3400, ...ends);
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        el.classList.add("fading");
+        timer = setTimeout(() => {
+          if (!running) return;
+          restart();
+          schedule();
+        }, FADE);
+      }, drawMs() + HOLD);
+    };
+    const start = () => { if (running) return; running = true; restart(); schedule(); };
+    const stop = () => { running = false; clearTimeout(timer); };
+
+    /* ما يبدأش الرسم غير بعد ما الـpreloader يمشي، عشان أول حركة تبان للناس */
+    const readyNow = () => document.body.classList.contains("ready");
+    const tryStart = () => {
+      if (!visible || document.hidden) return;
+      if (!readyNow()) { setTimeout(tryStart, 120); return; }
+      start();
+    };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((es) => es.forEach((e) => {
+        visible = e.isIntersecting;
+        if (visible) tryStart(); else stop();
+      }), { threshold: 0.25 }).observe(el);
+    } else { visible = true; tryStart(); }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop(); else if (visible) tryStart();
+    });
+  }
+
   /* ---------------- videos in view ---------------- */
   function initVideos() {
     const vids = $$("video[data-autoplay-onview]");
@@ -1024,6 +1078,7 @@
     paintBadge();
     onScrollHead();
     initHeroVideo();
+    initHeroLogo();
     window.addEventListener("scroll", onScrollHead, { passive: true });
     if (page === "home") initHome();
     if (page === "product") { initProduct(); renderGrid(); }
