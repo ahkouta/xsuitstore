@@ -960,5 +960,5 @@ body.drawer-open,body.search-open{overflow:hidden}
   .hero-title{margin-bottom:18px}
   .hero-sub{margin-bottom:22px}
   .hero-cta{margin-bottom:26px}
-  .hero-product .media-frame{max-height:min(40svh,420px)}
+  body.has-hero-logo .hero-product .media-frame{max-height:min(36svh,360px)}
 }
