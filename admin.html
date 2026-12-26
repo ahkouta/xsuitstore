@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لوحة الطلبات — X-SUIT STORE</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="assets/img/favicon.png" sizes="180x180">
+<link rel="stylesheet" href="assets/css/style.css">
+<noscript><style>body{opacity:1!important}#preloader{display:none!important}</style></noscript>
+</head>
+<body data-page="admin">
+
+<header class="site-head solid" id="head">
+  <div class="head-inner">
+    <a class="brand" href="index.html" aria-label="X-SUIT STORE — الرئيسية">
+      <img src="assets/img/logo.webp" alt="X-SUIT STORE" width="40" height="40">
+    </a>
+    <div class="head-actions">
+      <span class="admin-chip">لوحة الطلبات</span>
+      <a class="btn btn-ghost btn-sm" href="index.html">المتجر</a>
+    </div>
+  </div>
+</header>
+
+<main class="admin-wrap wrap">
+
+  <section id="setupBox" hidden>
+    <div class="panel">
+      <span class="kicker">خطوة ناقصة</span>
+      <h1 class="h2" style="font-size:1.7rem;margin:12px 0">قاعدة البيانات لسه مش موصولة</h1>
+      <p class="lead">لوحة الطلبات بتقرأ من Supabase. ضيف رابط المشروع والمفتاح العام في <code>assets/js/config.js</code> وبعدها اعمل تحديث للصفحة.</p>
+      <ul class="setup-list">
+        <li>افتح مشروع Supabase → Settings → API</li>
+        <li>انسخ <b>Project URL</b> في <code>db.url</code></li>
+        <li>انسخ <b>anon public</b> في <code>db.anonKey</code></li>
+        <li>شغّل ملف <code>setup/schema.sql</code> في SQL Editor</li>
+        <li>اعمل مستخدم أدمن من Authentication → Users (إيميل المتجر + باسورد)</li>
+      </ul>
+      <button class="btn btn-ghost btn-sm" id="showLocal" type="button" style="margin-top:18px">اعرض الطلبات المحفوظة على المتصفح</button>
+    </div>
+  </section>
+
+  <section id="loginBox" hidden>
+    <div class="admin-login">
+      <div class="panel">
+        <span class="kicker">دخول محمي</span>
+        <h1 class="h2" style="font-size:1.6rem;margin:12px 0 6px">لوحة الطلبات</h1>
+        <p class="muted" style="font-size:.86rem;margin-bottom:20px">دخول بإيميل المتجر والباسورد بتاعه.</p>
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="adminEmail">الإيميل</label>
+            <input id="adminEmail" type="email" autocomplete="username" placeholder="xsuitstore.eg@gmail.com" required>
+          </div>
+          <div class="field" style="margin-top:14px">
+            <label for="adminPass">الباسورد</label>
+            <input id="adminPass" type="password" autocomplete="current-password" placeholder="••••••••" required>
+          </div>
+          <p class="form-error" id="loginError" role="alert" hidden></p>
+          <button class="btn btn-primary btn-block" type="submit" style="margin-top:18px" id="loginBtn">دخول</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="dashBox" hidden>
+    <div class="admin-head">
+      <div>
+        <span class="kicker">إدارة المتجر</span>
+        <h1 class="h2" style="font-size:clamp(1.6rem,3.4vw,2.2rem);margin-top:10px">الطلبات</h1>
+        <p class="muted" style="font-size:.78rem" id="lastSync">—</p>
+      </div>
+      <div class="admin-actions">
+        <button class="btn btn-ghost btn-sm" id="refreshBtn" type="button">تحديث</button>
+        <button class="btn btn-ghost btn-sm" id="exportBtn" type="button">تصدير CSV</button>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">خروج</button>
+      </div>
+    </div>
+
+    <div class="admin-stats">
+      <div class="stat"><span>إجمالي الطلبات</span><b id="statCount">0</b></div>
+      <div class="stat"><span>طلبات جديدة</span><b id="statNew">0</b></div>
+      <div class="stat"><span>إجمالي المبيعات</span><b id="statSales">0 ج.م</b></div>
+    </div>
+
+    <div class="admin-filters">
+      <input id="q" type="search" placeholder="ابحث بالاسم أو الموبايل أو رقم الطلب" aria-label="بحث">
+      <select id="statusFilter" aria-label="فلتر الحالة">
+        <option value="">كل الحالات</option>
+        <option value="new">جديد</option>
+        <option value="confirmed">تم التأكيد</option>
+        <option value="shipped">تم الشحن</option>
+        <option value="delivered">تم التسليم</option>
+        <option value="canceled">ملغي</option>
+      </select>
+    </div>
+
+    <p class="local-note" id="localNote" hidden>
+      الداتابيز لسه مش موصولة — اللي ظاهر هنا الطلبات المحفوظة على المتصفح ده بس (نفس الجهاز اللي اتبعت منه الطلب). عشان الطلبات توصلك على طول، لازم الطلب يتبعت من صفحة الشكر أو نوصّل الداتابيز.
+    </p>
+
+    <div class="table-scroll">
+      <table class="admin-table" id="adminTable">
+        <thead>
+          <tr>
+            <th>رقم الطلب</th><th>التاريخ</th><th>العميل</th><th>المحافظة</th>
+            <th>المنتج</th><th>الإجمالي</th><th>الحالة</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="adminRows"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="adminEmpty" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 6h16v14H4z"/><path d="M4 10h16M9 6v4"/></svg>
+      <p>مفيش طلبات مطابقة.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

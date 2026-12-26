@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إتمام الطلب — X-SUIT STORE</title>
+<meta name="description" content="كمّل بياناتك وسجّل طلبك — الدفع عند الاستلام.">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="assets/img/favicon.png" sizes="180x180">
+<link rel="stylesheet" href="assets/css/style.css">
+<noscript><style>body{opacity:1!important}#preloader{display:none!important}</style></noscript>
+</head>
+<body data-page="checkout" class="is-loading">
+
+<div id="preloader" aria-hidden="true">
+  <img class="pre-logo" src="assets/img/logo.webp" alt="" width="104" height="104">
+  <div class="pre-line"><i></i></div>
+  <span class="pre-word">X-SUIT STORE</span>
+</div>
+
+<header class="site-head" id="head">
+  <div class="head-inner">
+    <a class="brand" href="index.html" aria-label="X-SUIT STORE — الرئيسية">
+      <img src="assets/img/logo.webp" alt="X-SUIT STORE" width="40" height="40">
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="index.html#collection">المجموعة</a>
+      <a href="product.html">المنتج</a>
+    </nav>
+    <div class="head-actions">
+      <a class="icon-btn" href="https://instagram.com/xsuitstore" target="_blank" rel="noopener" aria-label="انستجرام">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      </a>
+      <a class="icon-btn" href="cart.html" aria-label="سلة المشتريات">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" data-cart-count>0</span>
+      </a>
+      <a class="btn btn-primary btn-sm head-cta" href="product.html">اطلب الآن</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="page-top wrap">
+    <div class="crumbs">
+      <a href="index.html">الرئيسية</a><span>/</span>
+      <a href="cart.html">السلة</a><span>/</span>
+      <span style="color:var(--ink)">إتمام الطلب</span>
+    </div>
+    <div style="margin-top:18px" class="reveal">
+      <span class="rule-gold" aria-hidden="true"></span>
+      <h1 class="h2" style="margin-top:8px">إتمام الطلب</h1>
+    </div>
+  </div>
+
+  <div id="checkoutBody">
+    <section class="wrap checkout-grid">
+      <form class="panel reveal" id="checkForm" name="order" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="order">
+        <p hidden><label>Bot field <input name="bot-field"></label></p>
+        <input type="hidden" name="order_id" id="orderIdField" value="">
+        <input type="hidden" name="order_date" id="orderDateField" value="">
+        <input type="hidden" name="items" id="itemsField" value="">
+        <input type="hidden" name="total" id="totalField" value="">
+
+        <div class="panel-head"><span class="n">1</span><h2>بيانات التوصيل</h2></div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">الاسم بالكامل <b>*</b></label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="اكتب اسمك زي ما تحب نناديك" required>
+            <span class="err-msg">اكتب الاسم (3 حروف على الأقل)</span>
+          </div>
+          <div class="field">
+            <label for="phone">رقم الموبايل <b>*</b></label>
+            <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" required>
+            <span class="err-msg">اكتب رقم مصري صحيح (11 رقم)</span>
+          </div>
+          <div class="field">
+            <label for="gov">المحافظة <b>*</b></label>
+            <select id="gov" name="gov" required></select>
+            <span class="err-msg">اختار المحافظة</span>
+          </div>
+          <div class="field">
+            <label for="address">العنوان بالتفصيل <b>*</b></label>
+            <input id="address" name="address" type="text" autocomplete="street-address" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة" required>
+            <span class="err-msg">اكتب العنوان بالتفصيل</span>
+          </div>
+          <div class="field full">
+            <label for="notes">ملاحظات (اختياري)</label>
+            <textarea id="notes" name="notes" placeholder="أي حاجة تحب تقولها للمتجر"></textarea>
+          </div>
+        </div>
+
+        <div class="panel-head" style="margin-top:26px"><span class="n">2</span><h2>اللون والمقاس والكمية</h2></div>
+        <div class="check-items" id="checkItems"></div>
+
+        <div class="pay-note" style="margin-top:20px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg>
+          <span>الدفع عند الاستلام. مفيش دفع أونلاين — بنسجّل طلبك وبنبعتلك تأكيد، وتدفع لما الطلب يوصلك.</span>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit" id="submitBtn" style="margin-top:20px">
+          تأكيد الطلب
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <p class="cta-note" style="text-align:center">بالتأكيد بتوافق إننا نستخدم بياناتك لتوصيل الطلب بس.</p>
+      </form>
+
+      <aside class="summary reveal" data-d="1">
+        <h3>طلبك</h3>
+        <div class="check-items" id="checkSummary"></div>
+        <div style="margin-top:18px">
+          <div class="sum-row"><span>الإجمالي الفرعي</span><b data-sub>0 ج.م</b></div>
+          <div class="sum-row"><span>الشحن</span><b data-ship>0 ج.م</b></div>
+          <div class="sum-row total"><span>الإجمالي عند الاستلام</span><b data-total>0 ج.م</b></div>
+        </div>
+        <a href="cart.html" class="link-btn" style="margin-top:14px;display:inline-block">تعديل السلة</a>
+      </aside>
+    </section>
+  </div>
+
+  <section class="wrap" id="checkoutEmpty" hidden>
+    <div class="empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <h2 class="h2" style="font-size:1.5rem">مفيش حاجة في السلة</h2>
+      <p>اختار المنتج والمقاس الأول، وبعدها نكمّل الطلب.</p>
+      <a class="btn btn-primary" href="index.html#collection">شوف المجموعة</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© <span data-year>2026</span> X-SUIT STORE — كل الحقوق محفوظة.</span>
+        <div class="socials">
+          <a href="https://instagram.com/xsuitstore" target="_blank" rel="noopener" aria-label="انستجرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+          <a href="https://facebook.com/xsuitstore" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1Z"/></svg></a>
+        </div>
+      <span class="latin">Made in Egypt</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

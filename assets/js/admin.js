@@ -1,0 +1,305 @@
+/* لوحة الطلبات — X-SUIT STORE */
+(function () {
+  "use strict";
+  const CFG = window.XSUIT_CONFIG;
+  const DB = CFG.db || {};
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const money = (n) => Number(n || 0).toLocaleString("en-US") + " " + CFG.currency;
+  const TOKEN_KEY = "xsuit_admin_session";
+  const LABELS = { new: "جديد", confirmed: "تم التأكيد", shipped: "تم الشحن", delivered: "تم التسليم", canceled: "ملغي" };
+
+  let orders = [];
+  let view = [];
+  let localMode = false;
+  const LOCAL_KEY = "xsuit_orders_local_v1";
+
+  const ready = () => !!(DB.url && DB.anonKey);
+
+  function readLocal() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) { return []; }
+  }
+  function writeLocal(list) {
+    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function normalizeLocal(o) {
+    return {
+      order_code: o.id, created_at: o.date, name: o.name, phone: o.phone, gov: o.gov,
+      address: o.address, notes: o.notes, items: o.items || [],
+      subtotal: o.subtotal, shipping: o.shipping, total: o.total,
+      status: o.status || "new", local: true, synced: !!o.synced
+    };
+  }
+  function loadLocal() {
+    localMode = true;
+    orders = readLocal().map(normalizeLocal);
+    applyFilters();
+    paintStats();
+    const note = $("#localNote");
+    if (note) note.hidden = false;
+    const ls = $("#lastSync");
+    if (ls) ls.textContent = "طلبات محفوظة على المتصفح · " + orders.length + " طلب";
+    const out = $("#logoutBtn");
+    if (out) out.hidden = true;
+  }
+  const base = () => String(DB.url || "").replace(/\/$/, "");
+  const table = () => DB.table || "orders";
+
+  function session() {
+    try { return JSON.parse(sessionStorage.getItem(TOKEN_KEY) || "null"); } catch (e) { return null; }
+  }
+  function saveSession(s) {
+    if (s) sessionStorage.setItem(TOKEN_KEY, JSON.stringify(s));
+    else sessionStorage.removeItem(TOKEN_KEY);
+  }
+
+  function api(path, opts) {
+    const s = session();
+    const headers = Object.assign(
+      {
+        apikey: DB.anonKey,
+        Authorization: "Bearer " + ((s && s.access_token) || DB.anonKey),
+        "Content-Type": "application/json"
+      },
+      (opts && opts.headers) || {}
+    );
+    return fetch(base() + path, Object.assign({}, opts, { headers }));
+  }
+
+  async function login(email, pass) {
+    const res = await fetch(base() + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { apikey: DB.anonKey, "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password: pass })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error_description || data.msg || "بيانات الدخول غلط");
+    saveSession({ access_token: data.access_token, refresh_token: data.refresh_token, email: (data.user && data.user.email) || email, at: Date.now() });
+    return data;
+  }
+
+  async function loadOrders() {
+    const res = await api("/rest/v1/" + table() + "?select=*&order=created_at.desc&limit=500");
+    if (res.status === 401 || res.status === 403) {
+      saveSession(null);
+      throw new Error("auth");
+    }
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    orders = await res.json();
+    if (!Array.isArray(orders)) orders = [];
+    applyFilters();
+    paintStats();
+    const t = new Date().toLocaleTimeString("ar-EG-u-nu-latn", { hour: "2-digit", minute: "2-digit" });
+    $("#lastSync") && ($("#lastSync").textContent = "آخر تحديث " + t + " · " + orders.length + " طلب");
+  }
+
+  function paintStats() {
+    const sales = orders.filter((o) => o.status !== "canceled").reduce((s, o) => s + Number(o.total || 0), 0);
+    $("#statCount") && ($("#statCount").textContent = orders.length);
+    $("#statNew") && ($("#statNew").textContent = orders.filter((o) => (o.status || "new") === "new").length);
+    $("#statSales") && ($("#statSales").textContent = money(sales));
+  }
+
+  function dateStr(d) {
+    if (!d) return "—";
+    try {
+      return new Date(d).toLocaleString("ar-EG-u-nu-latn", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    } catch (e) { return d; }
+  }
+
+  function itemsHTML(items) {
+    if (!Array.isArray(items) || !items.length) return "—";
+    return items.map((it) => (it.name || "") + " — " + (it.color || "") + " · مقاس " + (it.size || "") + " · الكمية " + (it.qty || 1)).join("<br>");
+  }
+
+  function callCustomer(o) {
+    const p = String(o.phone || "").replace(/\D/g, "");
+    const intl = p.startsWith("20") ? p : "20" + p.replace(/^0/, "");
+    return "tel:+" + intl;
+  }
+
+  function render() {
+    const body = $("#adminRows");
+    const empty = $("#adminEmpty");
+    if (!body) return;
+    if (!view.length) {
+      body.innerHTML = "";
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (empty) empty.hidden = true;
+    body.innerHTML = view
+      .map((o) => {
+        const st = o.status || "new";
+        return `<tr data-code="${o.order_code}">
+          <td><span class="o-code">${o.order_code || "—"}</span></td>
+          <td>${dateStr(o.created_at)}</td>
+          <td><span class="o-name">${o.name || "—"}</span><span class="o-phone">${o.phone || ""}</span></td>
+          <td>${o.gov || "—"}<br><span class="o-items">${(o.address || "").slice(0, 46)}${(o.address || "").length > 46 ? "…" : ""}</span></td>
+          <td class="o-items">${itemsHTML(o.items)}</td>
+          <td class="o-total">${money(o.total)}</td>
+          <td>
+            <select class="status-select" data-status="${st}" data-act="status" aria-label="حالة الطلب">
+              ${Object.keys(LABELS).map((k) => `<option value="${k}"${k === st ? " selected" : ""}>${LABELS[k]}</option>`).join("")}
+            </select>
+          </td>
+          <td>
+            <div class="row-actions">
+              <a href="${callCustomer(o)}" title="اتصال بالعميل" aria-label="اتصال بالعميل">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 12l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4 5.2 2 2 0 0 1 6 3Z"/></svg>
+              </a>
+              <button type="button" data-act="copy" title="انسخ رقم الطلب" aria-label="انسخ رقم الطلب">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              </button>
+            </div>
+          </td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function applyFilters() {
+    const q = ($("#q") && $("#q").value.trim().toLowerCase()) || "";
+    const st = ($("#statusFilter") && $("#statusFilter").value) || "";
+    view = orders.filter((o) => {
+      const hitQ = !q || [o.order_code, o.name, o.phone, o.gov, o.address].join(" ").toLowerCase().includes(q);
+      const hitS = !st || (o.status || "new") === st;
+      return hitQ && hitS;
+    });
+    render();
+  }
+
+  async function setStatus(code, status, sel) {
+    const row = orders.find((o) => o.order_code === code);
+    if (!row) return;
+    const prev = row.status;
+    row.status = status;
+    if (sel) sel.dataset.status = status;
+    paintStats();
+    if (localMode) {
+      const list = readLocal();
+      const hit = list.find((o) => o.id === code);
+      if (hit) { hit.status = status; writeLocal(list); }
+      window.XSUIT_toast && window.XSUIT_toast("تم تحديث حالة الطلب");
+      return;
+    }
+    try {
+      const res = await api("/rest/v1/" + table() + "?order_code=eq." + encodeURIComponent(code), {
+        method: "PATCH",
+        headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({ status })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      window.XSUIT_toast && window.XSUIT_toast("تم تحديث حالة الطلب");
+    } catch (e) {
+      row.status = prev;
+      if (sel) { sel.value = prev; sel.dataset.status = prev; }
+      window.XSUIT_toast && window.XSUIT_toast("مقدرناش نحدّث الحالة");
+    }
+  }
+
+  function csvCell(v) {
+    const s = String(v == null ? "" : v).replace(/"/g, '""');
+    return '"' + s + '"';
+  }
+
+  function exportCSV() {
+    const head = ["رقم الطلب", "التاريخ", "الاسم", "الموبايل", "المحافظة", "العنوان", "المنتجات", "الإجمالي الفرعي", "الشحن", "الإجمالي", "الحالة", "ملاحظات"];
+    const rows = view.map((o) => [
+      o.order_code, o.created_at, o.name, o.phone, o.gov, o.address,
+      (o.items || []).map((it) => it.name + " / " + it.color + " / " + it.size + " / ×" + it.qty).join(" | "),
+      o.subtotal, o.shipping, o.total, LABELS[o.status || "new"] || o.status, o.notes
+    ]);
+    const csv = "\uFEFF" + [head, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "xsuit-orders-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  function show(which) {
+    ["setupBox", "loginBox", "dashBox"].forEach((id) => {
+      const el = $("#" + id);
+      if (el) el.hidden = id !== which;
+    });
+  }
+
+  function bindDash() {
+    $("#q") && $("#q").addEventListener("input", applyFilters);
+    $("#statusFilter") && $("#statusFilter").addEventListener("change", applyFilters);
+    $("#refreshBtn") && $("#refreshBtn").addEventListener("click", () => {
+      if (localMode) { loadLocal(); return; }
+      loadOrders().catch(() => {});
+    });
+    $("#exportBtn") && $("#exportBtn").addEventListener("click", exportCSV);
+    $("#logoutBtn") && $("#logoutBtn").addEventListener("click", () => { saveSession(null); show("loginBox"); });
+    const rows = $("#adminRows");
+    if (rows) {
+      rows.addEventListener("change", (e) => {
+        const sel = e.target.closest("select[data-act='status']");
+        if (!sel) return;
+        setStatus(sel.closest("tr").dataset.code, sel.value, sel);
+      });
+      rows.addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-act='copy']");
+        if (!btn) return;
+        const code = btn.closest("tr").dataset.code;
+        try { await navigator.clipboard.writeText(code); window.XSUIT_toast && window.XSUIT_toast("تم نسخ رقم الطلب"); }
+        catch (err) { window.XSUIT_toast && window.XSUIT_toast("النسخ مش متاح"); }
+      });
+    }
+  }
+
+  function bindLogin() {
+    const form = $("#loginForm");
+    if (!form) return;
+    const err = $("#loginError");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (err) err.hidden = true;
+      const email = $("#adminEmail").value.trim();
+      const pass = $("#adminPass").value;
+      if (!email || !pass) {
+        if (err) { err.textContent = "اكتب الإيميل والباسورد."; err.hidden = false; }
+        return;
+      }
+      const btn = $("#loginBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "بيدخل…"; }
+      try {
+        await login(email, pass);
+        show("dashBox");
+        await loadOrders();
+      } catch (ex) {
+        if (err) { err.textContent = ex.message === "auth" ? "الجلسة انتهت، سجّل دخول تاني." : ex.message; err.hidden = false; }
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "دخول"; }
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", async function () {
+    bindDash();
+    if (!ready()) {
+      show("setupBox");
+      const btn = $("#showLocal");
+      if (btn) btn.addEventListener("click", () => { show("dashBox"); loadLocal(); });
+      return;
+    }
+    bindLogin();
+    const s = session();
+    if (s && s.access_token) {
+      show("dashBox");
+      try { await loadOrders(); }
+      catch (e) { if (e.message === "auth") show("loginBox"); }
+    } else {
+      show("loginBox");
+    }
+    setInterval(() => { if (!$("#dashBox").hidden) loadOrders().catch(() => {}); }, 60000);
+  });
+})();
