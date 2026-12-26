@@ -953,3 +953,12 @@ body.drawer-open,body.search-open{overflow:hidden}
 .hero-product .hp-price i{font-style:normal;font-size:.72rem;color:var(--gold);margin-inline-start:3px}
 .hero-product .hp-go{grid-column:1/-1;display:inline-flex;align-items:center;gap:8px;font-size:.78rem;color:var(--gold);letter-spacing:.02em}
 .hero-product .hp-go svg{width:16px;height:16px}
+
+/* الموبايل: هيرو أقصر شوية عشان كارت المنتج (الاسم والسعر) يبان من غير سكرول */
+@media(max-width:959px){
+  body.has-hero-logo .hero-logo{--logo-h:clamp(52px,13vw,78px)}
+  .hero-title{margin-bottom:18px}
+  .hero-sub{margin-bottom:22px}
+  .hero-cta{margin-bottom:26px}
+  .hero-product .media-frame{max-height:min(40svh,420px)}
+}
