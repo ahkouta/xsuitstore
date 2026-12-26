@@ -228,12 +228,7 @@ body.hero-logo-play .hero-logo .lchar{
 .eyebrow .dot{opacity:.5}
 .hero-title{font-size:clamp(2.4rem,7.8vw,4.9rem);line-height:1.08;font-weight:800;letter-spacing:-.015em;margin-bottom:26px}
 .hero-title span{display:block;padding-block-end:.04em}
-.hero-title span>i{display:inline-block;font-style:normal;margin-inline-end:.16em;animation:heroLineIn .75s var(--ease) both}
-.hero-title span:nth-child(1)>i:nth-child(1){animation-delay:.04s}
-.hero-title span:nth-child(1)>i:nth-child(2){animation-delay:.13s}
-.hero-title span:nth-child(2)>i:nth-child(1){animation-delay:.22s}
-.hero-title span:nth-child(2)>i:nth-child(2){animation-delay:.31s}
-@keyframes heroLineIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-title span>i{display:inline-block;font-style:normal;margin-inline-end:.16em}
 .hero-title span>i:last-child{margin-inline-end:0}
 .hero-title i.gold{color:var(--gold)}
 .hero-sub{color:var(--muted);max-width:46ch;margin-bottom:34px}
@@ -945,3 +940,16 @@ body.drawer-open,body.search-open{overflow:hidden}
 .admin-breakdown li{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;color:var(--muted);border-bottom:1px dashed rgba(255,255,255,.07);padding-bottom:6px}
 .admin-breakdown li b{color:var(--ink)}
 .admin-breakdown .bd-empty{color:var(--muted-2)}
+
+/* كارت المنتج في أول الصفحة — صورة + اسم + سعر + ضغطة تودّي صفحة المنتج */
+.hero-product{display:flex;flex-direction:column;gap:0;text-decoration:none;color:inherit;
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#0b0d10;
+  transition:border-color .4s var(--ease),transform .4s var(--ease)}
+.hero-product:hover{border-color:rgba(198,161,91,.45);transform:translateY(-2px)}
+.hero-product .media-frame{border:0;border-radius:0;max-height:min(62svh,620px);margin:0}
+.hero-product .hp-body{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:16px 16px 15px;border-top:1px solid var(--line-soft)}
+.hero-product .hp-name{font-weight:800;font-size:1rem;color:var(--ink)}
+.hero-product .hp-price{font-family:var(--serif);font-size:1.05rem;color:var(--ink);white-space:nowrap}
+.hero-product .hp-price i{font-style:normal;font-size:.72rem;color:var(--gold);margin-inline-start:3px}
+.hero-product .hp-go{grid-column:1/-1;display:inline-flex;align-items:center;gap:8px;font-size:.78rem;color:var(--gold);letter-spacing:.02em}
+.hero-product .hp-go svg{width:16px;height:16px}

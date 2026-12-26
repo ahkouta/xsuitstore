@@ -1053,7 +1053,9 @@
       return out;
     };
     let raf = null;
+    let paintedOnce = false;
     const paint = (t) => {
+      paintedOnce = true;
       /* بنقرأ من الـSVG الحي كل فريم — مفيش أي مرجع قديم */
       const svg = el.firstElementChild;
       if (!svg) return;
@@ -1120,6 +1122,20 @@
         }, FADE);
       }, drawMs() + HOLD);
     };
+    /* أمان: لو الرسم بالفريمات ما اشتغلش على المتصفح لأي سبب،
+       التوقيع يظهر كامل ثابت بدل ما يفضل مكانه فاضي. */
+    setTimeout(() => {
+      if (paintedOnce) return;
+      const svg = el.firstElementChild;
+      if (!svg) return;
+      el.classList.add("sig-on");
+      svg.querySelectorAll('[class^="d"],[class^="fin"],.store').forEach((n) => {
+        n.style.strokeOpacity = "1";
+        n.style.strokeDashoffset = "0";
+        n.style.fillOpacity = "1";
+      });
+    }, 1400);
+
     const start = () => { if (running) return; running = true; restart(); schedule(); };
     const stop = () => { running = false; clearTimeout(timer); if (raf) cancelAnimationFrame(raf); };
 
