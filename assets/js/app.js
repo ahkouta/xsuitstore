@@ -272,7 +272,7 @@
             <img src="${c.card || c.img}.webp" alt="${p.name} باللون ${c.name}" loading="lazy" width="620" height="710">
           </div>
           <div class="card-body">
-            <h3 class="card-title">${p.name}</h3>
+            <h3 class="card-title">${p.name} — ${c.name}</h3>
             <p class="card-sub">${p.sub}</p>
             <div class="card-foot">
               <span class="card-price">${fmt(p.price)} <small>${CFG.currency}</small></span>
