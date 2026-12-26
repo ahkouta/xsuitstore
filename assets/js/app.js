@@ -246,7 +246,7 @@
       if (!a) return;
       const href = a.getAttribute("href");
       if (!href || a.target === "_blank" || a.hasAttribute("download")) return;
-      if (href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto") || href.startsWith("tel") || href.startsWith("https://wa.me")) return;
+      if (href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto") || href.startsWith("tel")) return;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
       document.body.classList.add("leaving");
@@ -646,7 +646,7 @@
       }).then(() => ({ mode: "remote" }));
     }
     /* مفيش داتابيز ولا شيت: الطلب بيتحفظ على المتصفح، وصفحة الشكر بتطلع
-       زرار يبعته للمتجر (واتساب أو إيميل) عشان مفيش أوردر يضيع. */
+       زرار يبعته للمتجر بالإيميل عشان مفيش أوردر يضيع. */
     return Promise.resolve({ mode: "local" });
   }
 
@@ -933,16 +933,6 @@
       if (needsSend) {
         const o = CFG.orders || {};
         const text = last.msg || "";
-        const num = String(o.whatsapp || "").replace(/\D/g, "");
-        const wa = $("#waOrder");
-        if (wa) {
-          if (num) {
-            wa.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
-            wa.hidden = false;
-          } else {
-            wa.hidden = true;
-          }
-        }
         const mail = $("#mailOrder");
         if (mail) {
           mail.href = "mailto:" + (o.email || "xsuitstore.eg@gmail.com") +
