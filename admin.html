@@ -6,7 +6,13 @@
 <title>لوحة الطلبات — X-SUIT STORE</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#08090b">
-<style>html,body{background:#08090b;color:#f4f1ea}body{margin:0}</style>
+<style>html,body{background:#08090b;color:#f4f1ea}body{margin:0}    .admin-fallback { margin: 26px 0; padding: 18px; border: 1px solid rgba(198,161,91,.35); border-radius: 14px; background: rgba(198,161,91,.05); }
+    .admin-fallback h3 { margin: 0 0 6px; font-size: 1rem; }
+    .fb-item { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.08); }
+    .fb-item:first-child { border-top: 0; }
+    .fb-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; font-size: .85rem; }
+    .fb-item pre { margin: 8px 0 0; white-space: pre-wrap; font-family: inherit; font-size: .82rem; line-height: 1.7; color: var(--muted, #9a9a9a); }
+</style>
 <link rel="icon" href="assets/img/favicon.png" sizes="180x180">
 <link rel="stylesheet" href="assets/css/style.css?v=20261227m">
 <noscript><style>.hero-title span>i,.reveal{opacity:1!important;transform:none!important;animation:none!important}.hero-logo{display:none!important}</style></noscript>
@@ -119,6 +125,12 @@
     <p class="local-note" id="localNote" hidden>
       الداتابيز لسه مش موصولة — اللي ظاهر هنا الطلبات المحفوظة على المتصفح ده بس (نفس الجهاز اللي اتبعت منه الطلب). عشان الطلبات توصلك على طول، لازم الطلب يتبعت من صفحة الشكر أو نوصّل الداتابيز.
     </p>
+
+    <section class="admin-fallback" id="fallbackBox" hidden>
+      <h3>طلبات وصلت من الفورم الاحتياطي</h3>
+      <p class="muted" style="font-size:.8rem;margin:0 0 12px">دي طلبات الداتابيز رفضتها لحظة الإرسال، فاتسجلت على مسار الرسائل. بياناتها كاملة تحت — سجّلها في أنجزني بالطريقة العادية.</p>
+      <div id="fallbackList"></div>
+    </section>
 
     <div class="table-scroll">
       <table class="admin-table" id="adminTable">

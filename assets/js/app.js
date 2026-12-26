@@ -679,6 +679,37 @@
     return Promise.resolve({ mode: "local" });
   }
 
+  function delay(ms) { return new Promise((r) => setTimeout(r, ms)); }
+
+  /* نسخة بأقل بيانات: لو الطلب اتضرب بسبب حقل زيادة، ده بيمشي */
+  function minimalRow(row) {
+    const itemsTxt = (row.items || []).map((i) => i.name + " — " + i.color + " · مقاس " + i.size + " × " + i.qty).join(" | ");
+    return {
+      order_code: row.order_code,
+      name: row.name,
+      phone: row.phone,
+      gov: row.gov,
+      address: row.address,
+      notes: (row.notes ? row.notes + " | " : "") + itemsTxt,
+      total: row.total,
+      status: "new"
+    };
+  }
+
+  /* لو الداتابيز رفضت الطلب: إعادة محاولة، وبعدين بأقل بيانات، وبعدين على جدول
+     الرسائل (نفس مسار فورم التواصل) — عشان مفيش طلب يتوه ومفيش عميل يوصل لطريق مسدود. */
+  function saveFallback(row, data, id) {
+    const attempts = [
+      () => delay(700).then(() => submitSupabase(row)).then(() => "remote"),
+      () => delay(1700).then(() => submitSupabase(row)).then(() => "remote"),
+      () => submitSupabase(minimalRow(row)).then(() => "remote"),
+      () => submitMessage({ name: data.name, phone: data.phone, message: orderMessage(data, id), page: "checkout-fallback" }).then(() => "messages")
+    ];
+    return attempts
+      .reduce((p, fn) => p.catch(fn), Promise.reject(new Error("start")))
+      .catch(() => null);
+  }
+
   function initCheckout() {
     const items = Cart.get();
     if (!items.length) {
@@ -898,16 +929,28 @@
           window.location.href = "thank-you.html?order=" + encodeURIComponent(id);
         })
         .catch((err) => {
-          if (btn) { btn.classList.remove("loading"); btn.disabled = false; }
           const mail = "mailto:" + ((CFG.orders && CFG.orders.email) || "xsuitstore.eg@gmail.com") +
             "?subject=" + encodeURIComponent("طلب جديد " + id + " — " + CFG.storeName) +
             "&body=" + encodeURIComponent(msg);
-          showError(
-            "الطلب ماسجّلش عندنا دلوقتي (" + (err.message || "مشكلة في الاتصال") + ")، فمتحسبهوش طلب مؤكد. " +
-            "جرّب تاني، أو ابعته على إيميل المتجر بالزرار ده وهيتسجل على طول.<br>" +
-            "رقم الطلب: <b>" + id + "</b><br>" +
-            '<a class="btn btn-ghost btn-sm" href="' + mail + '" style="margin-top:12px">ابعته بالإيميل</a>'
-          );
+          const emailBtn = '<a class="btn btn-ghost btn-sm" href="' + mail + '" style="margin-top:12px">ابعته بالإيميل كمان</a>';
+          saveFallback(row, data, id)
+            .then((saved) => {
+              if (!saved) throw new Error("fallback-failed");
+              record.synced = saved === "remote";
+              markLocalSynced(id, saved === "remote");
+              localStorage.setItem("xsuit_last_order", JSON.stringify(record));
+              Cart.clear();
+              window.location.href = "thank-you.html?order=" + encodeURIComponent(id) + (saved === "messages" ? "&fb=1" : "");
+            })
+            .catch(() => {
+              if (btn) { btn.classList.remove("loading"); btn.disabled = false; }
+              showError(
+                "الطلب مش واصل عندنا دلوقتي (" + (err.message || "مشكلة في الاتصال") + "). " +
+                "مفيش حاجة اتضاعت: بيانات طلبك محفوظة على الجهاز ده، ورقمه <b>" + id + "</b>.<br>" +
+                "جرّب تاني بعد شوية، أو ابعته على إيميل المتجر بالزرار ده.<br>" +
+                emailBtn
+              );
+            });
         });
     });
     $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });

@@ -98,6 +98,26 @@
     paintStats();
     const t = new Date().toLocaleTimeString("ar-EG-u-nu-latn", { hour: "2-digit", minute: "2-digit" });
     $("#lastSync") && ($("#lastSync").textContent = "آخر تحديث " + t + " · " + orders.length + " طلب");
+    loadFallback();
+  }
+
+  /* طلبات وصلت من الفورم الاحتياطي (اتسجلت في جدول الرسائل بدل جدول الطلبات) */
+  async function loadFallback() {
+    const box = $("#fallbackBox");
+    const list = $("#fallbackList");
+    if (!box || !list) return;
+    try {
+      const res = await api("/rest/v1/messages?select=id,name,phone,message,created_at&page=eq.checkout-fallback&order=created_at.desc&limit=100");
+      if (!res.ok) { box.hidden = true; list.innerHTML = ""; return; }
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length) { box.hidden = true; list.innerHTML = ""; return; }
+      box.hidden = false;
+      list.innerHTML = rows
+        .map((r) => '<article class="fb-item"><div class="fb-head"><b>' + esc(r.name) + "</b><span>" + esc(r.phone) + '</span><span class="muted">' + dateStr(r.created_at) + "</span></div><pre>" + esc(r.message) + "</pre></article>")
+        .join("");
+    } catch (e) {
+      box.hidden = true;
+    }
   }
 
   function paintStats() {
