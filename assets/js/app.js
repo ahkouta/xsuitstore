@@ -1027,43 +1027,57 @@
       return out;
     };
     let raf = null;
+    const paint = (t) => {
+      /* بنقرأ من الـSVG الحي كل فريم — مفيش أي مرجع قديم */
+      const svg = el.firstElementChild;
+      if (!svg) return;
+      const paths = svg.querySelectorAll('[class^="d"]');
+      const fills = svg.querySelectorAll('[class^="fin"], .store');
+      const groups = svg.querySelectorAll("g[mask]");
+      const byName = {};
+      (timeline || []).forEach((x) => { byName[x.name] = x; });
+      const kOf = (spec, time) => (spec ? (time - spec.delay) / spec.dur : -1);
+      paths.forEach((p) => {
+        const spec = byName[(p.getAttribute("class") || "").split(" ")[0]];
+        if (!spec) { p.style.strokeOpacity = "0"; p.style.strokeDashoffset = "1"; return; }
+        const k = kOf(spec, t);
+        if (k <= 0) { p.style.strokeOpacity = "0"; p.style.strokeDashoffset = "1"; return; }
+        p.style.strokeOpacity = "1";
+        p.style.strokeDashoffset = k >= 1 ? "0" : String(1 - EASE(k));
+      });
+      fills.forEach((f) => {
+        const spec = byName[(f.getAttribute("class") || "").split(" ")[0]];
+        if (!spec) { f.style.opacity = "0"; return; }
+        const k = kOf(spec, t);
+        f.style.opacity = k <= 0 ? "0" : k >= 1 ? "1" : String(EASE(k));
+      });
+      groups.forEach((g) => {
+        const mask = (g.getAttribute("mask") || "").replace(/^url\(#|\)$/g, "").replace(/^m_/, "");
+        const starts = (timeline || []).filter((x) => x.kind === "draw" && x.name.replace(/^d|_\d+$/g, "") === mask);
+        const st = starts.length ? Math.min.apply(null, starts.map((x) => x.delay)) : 0;
+        g.style.opacity = t >= st ? "1" : "0";
+        /* nudge بيجبر WebKit يعيد رسم الـmask كل فريم */
+        if (t >= st) g.style.transform = "translate(0," + (t % 2 < 1 ? "0.001" : "0") + "px)";
+      });
+    };
     const restart = () => {
       const fresh = el.firstElementChild.cloneNode(true);
-      fresh.classList.remove("sig-play");   /* مفيش CSS animation بيشتغل */
+      fresh.classList.remove("sig-play");
       el.replaceChildren(fresh);
       el.classList.remove("fading");
-      el.classList.add("sig-on");
       if (!timeline) timeline = readTimeline(fresh);
-      if (!timeline.length) { fresh.classList.add("sig-play"); return; }   /* احتياطي: لو التوقيتات ما اتقرأتش */
-      const paths = fresh.querySelectorAll('[class^="d"]');
-      const fills = fresh.querySelectorAll('[class^="fin"], .store');
-      const byName = {};
-      timeline.forEach((t) => { byName[t.name] = t; });
-      paths.forEach((p) => { p.style.strokeDashoffset = "1"; p.style.strokeOpacity = "0"; });
-      fills.forEach((f) => { f.style.opacity = "0"; });
+      if (!timeline.length) { fresh.classList.add("sig-play"); el.classList.add("sig-on"); return; }
       if (raf) cancelAnimationFrame(raf);
       const t0 = performance.now();
-      const maxEnd = timeline.reduce((a, t) => Math.max(a, t.delay + t.dur), 3400);
+      const maxEnd = timeline.reduce((a, x) => Math.max(a, x.delay + x.dur), 3400);
       const step = () => {
         if (!running) return;
         const t = performance.now() - t0;
-        paths.forEach((p) => {
-          const spec = byName[(p.getAttribute("class") || "").split(" ")[0]];
-          if (!spec) return;
-          const k = (t - spec.delay) / spec.dur;
-          if (k <= 0) { p.style.strokeOpacity = "0"; p.style.strokeDashoffset = "1"; return; }
-          p.style.strokeOpacity = "1";
-          p.style.strokeDashoffset = k >= 1 ? "0" : String(1 - EASE(k));
-        });
-        fills.forEach((f) => {
-          const spec = byName[(f.getAttribute("class") || "").split(" ")[0]];
-          if (!spec) return;
-          const k = (t - spec.delay) / spec.dur;
-          f.style.opacity = k <= 0 ? "0" : k >= 1 ? "1" : String(EASE(k));
-        });
-        if (t < maxEnd + 80) raf = requestAnimationFrame(step);
+        paint(t);
+        if (t < maxEnd + 60) raf = requestAnimationFrame(step);
       };
-      raf = requestAnimationFrame(step);
+      paint(0);
+      raf = requestAnimationFrame(() => { el.classList.add("sig-on"); step(); });
     };
     const drawMs = () => {
       const list = timeline || [];
