@@ -7,7 +7,7 @@
 <meta name="description" content="X-SUIT STORE — سؤال عن المقاس أو متابعة أوردر؟ ابعتلنا.">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=20261226e">
+<link rel="stylesheet" href="assets/css/style.css?v=20261226f">
 </head>
 <body class="page-sub">
 <header class="site-head" id="head">
@@ -16,7 +16,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7.5h16"/><path d="M4 12h16"/><path d="M4 16.5h10"/></svg>
     </button>
     <a class="brand" href="index.html" aria-label="X-SUIT STORE — الرئيسية">
-      <img src="assets/img/logo-street-gold.svg" alt="X-SUIT STORE" width="120" height="44" onerror="this.onerror=null;this.src='assets/img/logo-street-gold.png'">
+      <img src="assets/img/logo-street-gold.svg" alt="X-SUIT STORE" width="120" height="44" data-fallback="assets/img/logo-street-gold.png">
     </a>
     <div class="head-actions">
       <button class="icon-btn head-search" id="searchBtn" type="button" aria-label="بحث" aria-expanded="false" aria-controls="searchOverlay">
@@ -102,8 +102,14 @@
           <label>رسالتك
             <textarea name="message" rows="5" required placeholder="اكتب رسالتك هنا"></textarea>
           </label>
-          <button class="btn btn-primary btn-block" type="submit">ابعت</button>
-          <p class="form-note">الرسالة هتفتح في تطبيق الإيميل عندك وتتبعت على بريد المتجر.</p>
+          <div class="hp" aria-hidden="true">
+            <label>الشركة (سيبه فاضي)
+              <input type="text" name="company" tabindex="-1" autocomplete="off">
+            </label>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="contactSend">ابعت</button>
+          <p class="form-status" id="contactStatus" role="status" hidden></p>
+          <p class="form-note">الرسالة بتوصلنا على طول. لو حصلت مشكلة في الإرسال، هيظهرلك زرار يبعتها بالإيميل.</p>
         </form>
       </div>
       <div class="contact-side">
@@ -156,8 +162,8 @@
     <div class="foot-owner"><span dir="ltr">X-SUIT STORE is owned by Nady Ahmed</span></div>
   </div>
 </footer>
-<script src="assets/js/data.js?v=20261226e"></script>
-<script src="assets/js/config.js?v=20261226e"></script>
-<script src="assets/js/app.js?v=20261226e"></script>
+<script src="assets/js/data.js?v=20261226f"></script>
+<script src="assets/js/config.js?v=20261226f"></script>
+<script src="assets/js/app.js?v=20261226f"></script>
 </body>
 </html>

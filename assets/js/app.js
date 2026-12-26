@@ -899,9 +899,14 @@
         })
         .catch((err) => {
           if (btn) { btn.classList.remove("loading"); btn.disabled = false; }
+          const mail = "mailto:" + ((CFG.orders && CFG.orders.email) || "xsuitstore.eg@gmail.com") +
+            "?subject=" + encodeURIComponent("طلب جديد " + id + " — " + CFG.storeName) +
+            "&body=" + encodeURIComponent(msg);
           showError(
-            "الطلب ماسجّلش دلوقتي (" + (err.message || "خطأ في الاتصال") + "). " +
-            "جرّب تاني. رقم الطلب " + id + "."
+            "الطلب ماسجّلش عندنا دلوقتي (" + (err.message || "مشكلة في الاتصال") + ")، فمتحسبهوش طلب مؤكد. " +
+            "جرّب تاني، أو ابعته على إيميل المتجر بالزرار ده وهيتسجل على طول.<br>" +
+            "رقم الطلب: <b>" + id + "</b><br>" +
+            '<a class="btn btn-ghost btn-sm" href="' + mail + '" style="margin-top:12px">ابعته بالإيميل</a>'
           );
         });
     });
@@ -1203,19 +1208,75 @@
   }
 
 
-  /* ---------------- contact form (mailto) ---------------- */
+  /* ---------------- contact form: بيكتب في الداتابيز، ولو فشل بيبان زرار إيميل ---------------- */
+  function submitMessage(row) {
+    const db = CFG.db;
+    const base = String(db.url).replace(/\/$/, "");
+    return fetch(base + "/rest/v1/messages", {
+      method: "POST",
+      headers: {
+        apikey: db.anonKey,
+        Authorization: "Bearer " + db.anonKey,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal"
+      },
+      body: JSON.stringify(row)
+    }).then((res) => {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return true;
+    });
+  }
+
   function initContact() {
     const form = $("#contactForm");
     if (!form) return;
-    form.addEventListener("submit", (e) => {
+    const status = $("#contactStatus");
+    const sendBtn = $("#contactSend");
+
+    const setStatus = (html, kind) => {
+      if (!status) return;
+      status.innerHTML = html;
+      status.className = "form-status" + (kind ? " is-" + kind : "");
+      status.hidden = false;
+    };
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const d = new FormData(form);
+      /* مصيدة السبام: الحقل مخفي، والروبوت هو اللي بيملاه */
+      if ((d.get("company") || "").toString().trim()) return;
+
       const name = (d.get("name") || "").toString().trim();
-      const phone = (d.get("phone") || "").toString().trim();
+      const phone = (d.get("phone") || "").toString().replace(/[\s-]/g, "");
       const msg = (d.get("message") || "").toString().trim();
+
+      if (name.length < 2) return setStatus("اكتب اسمك.", "err");
+      if (!/^01[0125][0-9]{8}$/.test(phone)) return setStatus("اكتب رقم مصري صحيح (11 رقم).", "err");
+      if (msg.length < 5) return setStatus("اكتب رسالتك.", "err");
+
       const subject = "رسالة من موقع X-SUIT STORE — " + name;
       const body = "الاسم: " + name + "\nالموبايل: " + phone + "\n\n" + msg;
-      window.location.href = "mailto:xsuitstore.eg@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      const mailto = "mailto:" + ((CFG.orders && CFG.orders.email) || "xsuitstore.eg@gmail.com") +
+        "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+      if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "بيبعت…"; }
+      let saved = false;
+      if (dbReady()) {
+        try { saved = await submitMessage({ name: name, phone: phone, message: msg, page: "contact" }); }
+        catch (err) { saved = false; }
+      }
+      if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "ابعت"; }
+
+      if (saved) {
+        form.reset();
+        setStatus("وصلتنا رسالتك، وهنرد عليك في أقرب وقت.", "ok");
+        return;
+      }
+      setStatus(
+        'مقدرناش نسجّل الرسالة دلوقتي. ابعتلك نسخة على إيميل المتجر بضغطة: ' +
+        '<a class="btn btn-ghost btn-sm" href="' + mailto + '">ابعت بالإيميل</a>',
+        "err"
+      );
     });
   }
 
@@ -1253,6 +1314,15 @@
     vids.forEach((v) => io.observe(v));
   }
 
+  /* ---------------- logo fallback (بدون onerror inline عشان CSP) ---------------- */
+  function initLogoFallback() {
+    $$("img[data-fallback]").forEach((img) => {
+      const swap = () => { img.removeEventListener("error", swap); img.src = img.getAttribute("data-fallback"); };
+      img.addEventListener("error", swap);
+      if (img.complete && img.naturalWidth === 0) swap();
+    });
+  }
+
   /* ---------------- boot ---------------- */
   document.addEventListener("DOMContentLoaded", function () {
     const page = document.body.dataset.page;
@@ -1261,6 +1331,7 @@
     initHeroVideo();
     initHeroLogo();
     initHeader();
+    initLogoFallback();
     initContact();
     initScrollTop();
     window.addEventListener("scroll", onScrollHead, { passive: true });

@@ -892,3 +892,10 @@ body.drawer-open,body.search-open{overflow:hidden}
 .size-row:last-child{border-bottom:0}
 .size-row span:last-child{text-align:end;color:#c9c5be}
 .size-head{background:rgba(198,161,91,.07);color:var(--gold);font-size:.8rem;letter-spacing:.1em}
+
+/* honeypot + حالة فورم التواصل */
+.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;opacity:0;pointer-events:none}
+.form-status{font-size:.84rem;line-height:1.8;margin-top:4px;padding:12px 14px;border-radius:12px;border:1px solid rgba(198,161,91,.35);background:rgba(198,161,91,.06)}
+.form-status.is-ok{border-color:rgba(120,190,140,.45);background:rgba(120,190,140,.08);color:#cfe9d7}
+.form-status.is-err{border-color:rgba(220,120,110,.45);background:rgba(220,120,110,.08);color:#f0d3cf}
+.form-status .btn{margin-top:10px}

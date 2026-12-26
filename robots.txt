@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /checkout
+Disallow: /thank-you
+Allow: /
+
+Sitemap: https://xsuitstore.pages.dev/sitemap.xml

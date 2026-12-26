@@ -14,6 +14,8 @@
   let localMode = false;
   const LOCAL_KEY = "xsuit_orders_local_v1";
 
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
   const ready = () => !!(DB.url && DB.anonKey);
 
   function readLocal() {
@@ -112,7 +114,7 @@
 
   function itemsHTML(items) {
     if (!Array.isArray(items) || !items.length) return "—";
-    return items.map((it) => (it.name || "") + " — " + (it.color || "") + " · مقاس " + (it.size || "") + " · الكمية " + (it.qty || 1)).join("<br>");
+    return items.map((it) => esc(it.name || "") + " — " + esc(it.color || "") + " · مقاس " + esc(it.size || "") + " · الكمية " + esc(it.qty || 1)).join("<br>");
   }
 
   function callCustomer(o) {
@@ -134,11 +136,11 @@
     body.innerHTML = view
       .map((o) => {
         const st = o.status || "new";
-        return `<tr data-code="${o.order_code}">
-          <td><span class="o-code">${o.order_code || "—"}</span></td>
+        return `<tr data-code="${esc(o.order_code)}">
+          <td><span class="o-code">${esc(o.order_code) || "—"}</span></td>
           <td>${dateStr(o.created_at)}</td>
-          <td><span class="o-name">${o.name || "—"}</span><span class="o-phone">${o.phone || ""}</span></td>
-          <td>${o.gov || "—"}<br><span class="o-items">${(o.address || "").slice(0, 46)}${(o.address || "").length > 46 ? "…" : ""}</span></td>
+          <td><span class="o-name">${esc(o.name) || "—"}</span><span class="o-phone">${esc(o.phone)}</span></td>
+          <td>${esc(o.gov) || "—"}<br><span class="o-items">${esc((o.address || "").slice(0, 46))}${(o.address || "").length > 46 ? "…" : ""}</span></td>
           <td class="o-items">${itemsHTML(o.items)}</td>
           <td class="o-total">${money(o.total)}</td>
           <td>
