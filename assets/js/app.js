@@ -1067,6 +1067,85 @@
     });
   }
 
+
+  /* ---------------- header: drawer + search ---------------- */
+  function initHeader() {
+    const drawer = $("#navDrawer"), menuBtn = $("#menuBtn");
+    const overlay = $("#searchOverlay"), searchBtn = $("#searchBtn"), input = $("#searchInput");
+    const results = $("[data-search-results]");
+    const hints = $$(".search-hints a");
+    const closeDrawer = () => {
+      if (!drawer || !drawer.classList.contains("open")) return;
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("drawer-open");
+      if (menuBtn) { menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus({ preventScroll: true }); }
+    };
+    const openDrawer = () => {
+      if (!drawer) return;
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+      document.body.classList.add("drawer-open");
+      if (menuBtn) menuBtn.setAttribute("aria-expanded", "true");
+      const first = drawer.querySelector(".drawer-links a");
+      if (first) setTimeout(() => first.focus({ preventScroll: true }), 60);
+    };
+    if (menuBtn && drawer) menuBtn.addEventListener("click", () => (drawer.classList.contains("open") ? closeDrawer() : openDrawer()));
+    $$("[data-drawer-close]").forEach((b) => b.addEventListener("click", closeDrawer));
+
+    const closeSearch = () => {
+      if (!overlay || !overlay.classList.contains("open")) return;
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("search-open");
+      if (searchBtn) { searchBtn.setAttribute("aria-expanded", "false"); searchBtn.focus({ preventScroll: true }); }
+    };
+    const openSearch = () => {
+      if (!overlay) return;
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.classList.add("search-open");
+      if (searchBtn) searchBtn.setAttribute("aria-expanded", "true");
+      if (input) setTimeout(() => input.focus({ preventScroll: true }), 80);
+    };
+    if (searchBtn && overlay) searchBtn.addEventListener("click", () => (overlay.classList.contains("open") ? closeSearch() : openSearch()));
+    $$("[data-search-close]").forEach((b) => b.addEventListener("click", closeSearch));
+
+    /* بحث بسيط: بيفلتر الاقتراحات، والإنتر يوديك للمجموعة */
+    const pool = hints.map((a) => ({ el: a, text: (a.textContent || "").trim(), href: a.getAttribute("href") }));
+    const render = (q) => {
+      if (!results) return;
+      const term = q.trim();
+      if (!term) { results.hidden = true; results.replaceChildren(); hints.forEach((a) => (a.style.display = "")); return; }
+      hints.forEach((a) => (a.style.display = "none"));
+      const hits = pool.filter((p) => p.text.includes(term) || p.text.replace(/[أإآ]/g, "ا").includes(term.replace(/[أإآ]/g, "ا")));
+      results.replaceChildren();
+      if (!hits.length) {
+        const d = document.createElement("p");
+        d.className = "search-empty";
+        d.textContent = "مفيش نتايج — جرّب «المنتج» أو «المقاسات».";
+        results.appendChild(d);
+      } else {
+        hits.forEach((h) => {
+          const a = document.createElement("a");
+          a.href = h.href; a.textContent = h.text; results.appendChild(a);
+        });
+      }
+      results.hidden = false;
+    };
+    if (input) input.addEventListener("input", () => render(input.value));
+    const form = $(".search-form");
+    if (form) form.addEventListener("submit", (e) => { e.preventDefault(); closeSearch(); location.href = "index.html#collection"; });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      closeSearch(); closeDrawer();
+    });
+    document.addEventListener("click", (e) => {
+      if (overlay && overlay.classList.contains("open") && !overlay.contains(e.target) && !(searchBtn && searchBtn.contains(e.target))) closeSearch();
+    });
+  }
+
   /* ---------------- videos in view ---------------- */
   function initVideos() {
     const vids = $$("video[data-autoplay-onview]");
@@ -1093,6 +1172,7 @@
     onScrollHead();
     initHeroVideo();
     initHeroLogo();
+    initHeader();
     window.addEventListener("scroll", onScrollHead, { passive: true });
     if (page === "home") initHome();
     if (page === "product") { initProduct(); renderGrid(); }
