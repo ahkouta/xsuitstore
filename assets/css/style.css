@@ -57,7 +57,7 @@ body::after{
 @media(min-width:768px){.wrap{width:min(100% - 64px,var(--maxw))}}
 
 /* ============ type helpers ============ */
-.latin{font-family:var(--serif);letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.latin{font-family:var(--serif);letter-spacing:.22em;text-transform:uppercase;font-weight:600}
 .kicker{
   display:inline-flex;align-items:center;gap:14px;
   font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);
@@ -925,3 +925,11 @@ body.drawer-open,body.search-open{overflow:hidden}
 .policy-steps{margin:14px 0 6px;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
 .policy-steps li{font-size:.94rem;line-height:1.9}
 .policy-steps a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+
+/* زرار تشغيل فيديو الخامة (مش بيحمّل الفيديو غير لما يتضغط) */
+.gal-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;
+  border:0;background:linear-gradient(180deg,rgba(8,9,11,.15),rgba(8,9,11,.55));color:#f4f1ea;cursor:pointer}
+.gal-play svg{width:44px;height:44px;padding:10px;border-radius:50%;background:rgba(198,161,91,.92);color:#0a0b0d;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.gal-play span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#e8e3d8}
+.gal-play[hidden]{display:none}
+.gal-video.playing .gal-play{display:none}

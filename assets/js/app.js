@@ -261,7 +261,7 @@
           <a class="card-link" href="product.html?color=${c.id}" aria-label="${p.name} — ${c.name}"></a>
           <div class="card-media">
             <span class="card-tag">${c.name}</span>
-            <img src="${c.img}.webp" alt="${p.name} باللون ${c.name}" loading="lazy" width="1100" height="1464">
+            <img src="${c.card || c.img}.webp" alt="${p.name} باللون ${c.name}" loading="lazy" width="620" height="710">
           </div>
           <div class="card-body">
             <h3 class="card-title">${p.name}</h3>
@@ -1346,6 +1346,22 @@
     sec.hidden = false;
   }
 
+  /* ---------------- فيديو المنتج: بيتحمّل بس لما المستخدم يضغط ---------------- */
+  function initGalVideo() {
+    const box = $("#galVideo");
+    if (!box) return;
+    const v = box.querySelector("video");
+    const btn = box.querySelector(".gal-play");
+    if (!v || !btn) return;
+    btn.addEventListener("click", () => {
+      box.classList.add("playing");
+      v.preload = "auto";
+      const pr = v.play();
+      if (pr && pr.catch) pr.catch(() => box.classList.remove("playing"));
+    });
+    v.addEventListener("click", () => { if (!v.paused) { v.pause(); box.classList.remove("playing"); } });
+  }
+
   /* ---------------- boot ---------------- */
   document.addEventListener("DOMContentLoaded", function () {
     const page = document.body.dataset.page;
@@ -1359,7 +1375,7 @@
     initScrollTop();
     window.addEventListener("scroll", onScrollHead, { passive: true });
     if (page === "home") initHome();
-    if (page === "product") { initProduct(); renderGrid(); initReviews(); }
+    if (page === "product") { initProduct(); renderGrid(); initReviews(); initGalVideo(); }
     if (page === "cart") initCart();
     if (page === "checkout") initCheckout();
     if (page === "thanks") initThanks();

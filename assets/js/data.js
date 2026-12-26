@@ -9,10 +9,10 @@ window.XSUIT_PRODUCTS = [
     badge: "المجموعة الجديدة",
     material: "ميلتون سفنجي قطن لايت — معالجة ضد الوبر والانكماش",
     colors: [
-      { id: "black",  name: "أسود",  hex: "#15161a", img: "assets/img/product-black" },
-      { id: "navy",   name: "كحلي",  hex: "#1e2839", img: "assets/img/product-navy" },
-      { id: "olive",  name: "زيتي",  hex: "#4b503c", img: "assets/img/product-olive" },
-      { id: "silver", name: "فضي",   hex: "#c3c3c3", img: "assets/img/product-silver" }
+      { id: "black",  name: "أسود",  hex: "#15161a", img: "assets/img/product-black", card: "assets/img/product-black-card" },
+      { id: "navy",   name: "كحلي",  hex: "#1e2839", img: "assets/img/product-navy", card: "assets/img/product-navy-card" },
+      { id: "olive",  name: "زيتي",  hex: "#4b503c", img: "assets/img/product-olive", card: "assets/img/product-olive-card" },
+      { id: "silver", name: "فضي",   hex: "#c3c3c3", img: "assets/img/product-silver", card: "assets/img/product-silver-card" }
     ],
     gallery: [
       { img: "assets/img/product-black",       alt: "بوكس فيت وايد ليج أسود — قدام" },
