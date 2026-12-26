@@ -197,7 +197,8 @@ body.is-loading{overflow:hidden}
 }
 body.has-hero-logo .hero-logo{display:grid}
 body.has-hero-logo .hero{flex-direction:column;justify-content:center;gap:0}
-body.has-hero-logo .hero-grid{width:100%}
+/* الهيرو بياخد نفس هوامش .wrap — من غير ما النص يلزق في حرف الشاشة */
+body.has-hero-logo .hero-grid{width:min(100% - 40px,var(--maxw))}
 body.has-hero-logo .hero-logo{width:100%}
 .hero-logo svg{opacity:0;transition:none}          /* مخفي لحد أول فريم رسم */
 .hero-logo.sig-on svg{opacity:1}
