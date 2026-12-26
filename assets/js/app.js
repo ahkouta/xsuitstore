@@ -180,7 +180,15 @@
       },
       { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
     );
-    els.forEach((el) => io.observe(el));
+    /* اللي ظاهر في أول شاشة بيظهر فوراً ومن غير أي انتظار.
+       الحركة بتحصل للحاجات اللي تحت الشاشة بس. */
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    els.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 0.92) { el.classList.add("in"); return; }
+      el.classList.add("armed");
+      io.observe(el);
+    });
   }
 
   /* ---------------- parallax + progress ---------------- */

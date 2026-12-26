@@ -228,13 +228,13 @@ body.hero-logo-play .hero-logo .lchar{
 .eyebrow .dot{opacity:.5}
 .hero-title{font-size:clamp(2.4rem,7.8vw,4.9rem);line-height:1.08;font-weight:800;letter-spacing:-.015em;margin-bottom:26px}
 .hero-title span{display:block;padding-block-end:.04em}
-.hero-title span>i{display:inline-block;font-style:normal;opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease);margin-inline-end:.16em}
+.hero-title span>i{display:inline-block;font-style:normal;margin-inline-end:.16em;animation:heroLineIn .75s var(--ease) both}
+.hero-title span:nth-child(1)>i:nth-child(1){animation-delay:.04s}
+.hero-title span:nth-child(1)>i:nth-child(2){animation-delay:.13s}
+.hero-title span:nth-child(2)>i:nth-child(1){animation-delay:.22s}
+.hero-title span:nth-child(2)>i:nth-child(2){animation-delay:.31s}
+@keyframes heroLineIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero-title span>i:last-child{margin-inline-end:0}
-body.loaded .hero-title span>i{opacity:1;transform:none}
-body.loaded .hero-title span>i:nth-child(1){transition-delay:.04s}
-body.loaded .hero-title span>i:nth-child(2){transition-delay:.15s}
-body.loaded .hero-title span:nth-child(2)>i:nth-child(1){transition-delay:.26s}
-body.loaded .hero-title span:nth-child(2)>i:nth-child(2){transition-delay:.37s}
 .hero-title i.gold{color:var(--gold)}
 .hero-sub{color:var(--muted);max-width:46ch;margin-bottom:34px}
 .hero-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:38px;padding-block:24px;border-block:1px solid var(--line-soft)}
@@ -294,7 +294,8 @@ body.loaded .hero-title span:nth-child(2)>i:nth-child(2){transition-delay:.37s}
 @keyframes marq{from{transform:translateX(0)}to{transform:translateX(50%)}}
 
 /* ============ reveal ============ */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .95s var(--ease),transform .95s var(--ease)}
+.reveal{opacity:1;transform:none;transition:opacity .95s var(--ease),transform .95s var(--ease)}
+.reveal.armed{opacity:0;transform:translateY(28px)}
 .reveal.in{opacity:1;transform:none}
 .reveal[data-d="1"]{transition-delay:.09s}
 .reveal[data-d="2"]{transition-delay:.18s}
@@ -608,7 +609,6 @@ table.sizes td span{color:var(--muted)}
 body.leaving{opacity:0;transform:translateY(-6px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
 body{transition:opacity .45s var(--ease),transform .45s var(--ease)}
 body.ready{opacity:1}
-body:not(.ready){opacity:0}
 
 /* ============ lightbox ============ */
 .lightbox{position:fixed;inset:0;z-index:300;background:rgba(5,6,7,.94);backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
