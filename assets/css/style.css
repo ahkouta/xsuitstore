@@ -831,3 +831,21 @@ body.drawer-open,body.search-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .drawer-panel,.search-overlay{transition:none}
 }
+
+/* ============ collections ============ */
+.coll-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:900px){.coll-grid{grid-template-columns:repeat(2,1fr)}}
+.coll-card{
+  position:relative;display:grid;grid-template-columns:112px 1fr auto;align-items:center;gap:16px;
+  padding:12px;border:1px solid rgba(198,161,91,.18);border-radius:3px;background:rgba(255,255,255,.015);
+  transition:border-color .4s var(--ease),background .4s,transform .4s var(--ease)
+}
+.coll-card:hover{border-color:rgba(198,161,91,.5);background:rgba(198,161,91,.04);transform:translateY(-2px)}
+.coll-media{display:block;overflow:hidden;border-radius:2px;aspect-ratio:3/4;background:#111}
+.coll-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.coll-card:hover .coll-media img{transform:scale(1.04)}
+.coll-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.coll-body strong{font-size:1.02rem;color:var(--ink)}
+.coll-body span{font-size:.82rem;color:#a9a5a0}
+.coll-go{color:var(--gold);font-size:1.1rem;transition:transform .4s var(--ease)}
+.coll-card:hover .coll-go{transform:translateX(-5px)}
