@@ -35,6 +35,14 @@
       status: o.status || "new", local: true, synced: !!o.synced
     };
   }
+  /* النسخة المحلية للطوارئ بس. أي طلب اتسجل في الداتابيز فعلاً بنشيله منها،
+     فمستحيل يظهر في اللوحة كطلب حقيقي وهو مش موجود في الجدول. */
+  function pruneLocal() {
+    const list = readLocal();
+    const keep = list.filter((o) => o && !o.synced);
+    if (keep.length !== list.length) writeLocal(keep);
+  }
+
   function loadLocal() {
     localMode = true;
     orders = readLocal().map(normalizeLocal);
@@ -44,7 +52,7 @@
     const note = $("#localNote");
     if (note) note.hidden = false;
     const ls = $("#lastSync");
-    if (ls) ls.textContent = "طلبات محفوظة على المتصفح · " + orders.length + " طلب";
+    if (ls) ls.textContent = "غير مؤكد · نسخة المتصفح · " + orders.length + " طلب";
     const out = $("#logoutBtn");
     if (out) out.hidden = true;
   }
@@ -93,6 +101,11 @@
     if (!res.ok) throw new Error("HTTP " + res.status);
     orders = await res.json();
     if (!Array.isArray(orders)) orders = [];
+    /* الداتابيز شغالة: الطلبات من الجدول بس، والنسخة المحلية مش بتتقرا خالص */
+    localMode = false;
+    pruneLocal();
+    const localNoteEl = $("#localNote");
+    if (localNoteEl) localNoteEl.hidden = true;
     buildFilters();
     applyFilters();
     paintStats();
@@ -329,7 +342,7 @@
     });
     $("#refreshBtn") && $("#refreshBtn").addEventListener("click", () => {
       if (localMode) { loadLocal(); return; }
-      loadOrders().catch(() => {});
+      loadOrders().catch((e) => { if (e.message !== "auth" && readLocal().length) loadLocal(); });
     });
     $("#exportBtn") && $("#exportBtn").addEventListener("click", exportCSV);
     $("#logoutBtn") && $("#logoutBtn").addEventListener("click", () => { saveSession(null); show("loginBox"); });
@@ -390,10 +403,16 @@
     if (s && s.access_token) {
       show("dashBox");
       try { await loadOrders(); }
-      catch (e) { if (e.message === "auth") show("loginBox"); }
+      catch (e) {
+        if (e.message === "auth") show("loginBox");
+        else if (readLocal().length) loadLocal(); /* الداتابيز مش موصولة: نسخة المتصفح، ومعلّمة إنها غير مؤكدة */
+      }
     } else {
       show("loginBox");
     }
-    setInterval(() => { if (!$("#dashBox").hidden) loadOrders().catch(() => {}); }, 60000);
+    setInterval(() => {
+      if ($("#dashBox").hidden) return;
+      loadOrders().catch((e) => { if (e.message !== "auth" && readLocal().length) loadLocal(); });
+    }, 60000);
   });
 })();
