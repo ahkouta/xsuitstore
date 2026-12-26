@@ -933,3 +933,15 @@ body.drawer-open,body.search-open{overflow:hidden}
 .gal-play span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#e8e3d8}
 .gal-play[hidden]{display:none}
 .gal-video.playing .gal-play{display:none}
+
+/* لوحة الطلبات: فلاتر + ملخص المبيعات */
+.admin-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.admin-filters select,.admin-filters input{min-width:0}
+.admin-breakdown{display:grid;gap:12px;grid-template-columns:1fr;margin:16px 0 4px;
+  border:1px solid var(--line-white);border-radius:var(--r);padding:16px;background:rgba(255,255,255,.02)}
+@media(min-width:760px){.admin-breakdown{grid-template-columns:repeat(3,1fr)}}
+.admin-breakdown h4{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.admin-breakdown ul{display:flex;flex-direction:column;gap:7px}
+.admin-breakdown li{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;color:var(--muted);border-bottom:1px dashed rgba(255,255,255,.07);padding-bottom:6px}
+.admin-breakdown li b{color:var(--ink)}
+.admin-breakdown .bd-empty{color:var(--muted-2)}

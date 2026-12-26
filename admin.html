@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#08090b">
 <style>html,body{background:#08090b;color:#f4f1ea}body{margin:0}</style>
 <link rel="icon" href="assets/img/favicon.png" sizes="180x180">
-<link rel="stylesheet" href="assets/css/style.css?v=20261227c">
+<link rel="stylesheet" href="assets/css/style.css?v=20261227d">
 <noscript><style>.hero-title span>i,.reveal{opacity:1!important;transform:none!important}.hero-logo{display:grid!important}</style></noscript>
 </head>
 <body data-page="admin">
@@ -95,6 +95,25 @@
         <option value="delivered">تم التسليم</option>
         <option value="canceled">ملغي</option>
       </select>
+      <select id="govFilter" aria-label="فلتر المحافظة"><option value="">كل المحافظات</option></select>
+      <select id="colorFilter" aria-label="فلتر اللون"><option value="">كل الألوان</option></select>
+      <select id="sizeFilter" aria-label="فلتر المقاس"><option value="">كل المقاسات</option></select>
+      <button class="btn btn-ghost btn-sm" id="clearFilters" type="button">مسح الفلاتر</button>
+    </div>
+
+    <div class="admin-breakdown" id="breakdown" hidden>
+      <div class="bd-col">
+        <h4>الأكثر مبيعًا — اللون</h4>
+        <ul id="bdColors"></ul>
+      </div>
+      <div class="bd-col">
+        <h4>الأكثر مبيعًا — المقاس</h4>
+        <ul id="bdSizes"></ul>
+      </div>
+      <div class="bd-col">
+        <h4>الأكثر مبيعًا — المحافظة</h4>
+        <ul id="bdGovs"></ul>
+      </div>
     </div>
 
     <p class="local-note" id="localNote" hidden>
@@ -122,7 +141,7 @@
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/app.js?v=20261227c"></script>
+<script src="assets/js/app.js?v=20261227d"></script>
 <script src="assets/js/admin.js"></script>
 </body>
 </html>

@@ -38,6 +38,7 @@
   function loadLocal() {
     localMode = true;
     orders = readLocal().map(normalizeLocal);
+    buildFilters();
     applyFilters();
     paintStats();
     const note = $("#localNote");
@@ -92,6 +93,7 @@
     if (!res.ok) throw new Error("HTTP " + res.status);
     orders = await res.json();
     if (!Array.isArray(orders)) orders = [];
+    buildFilters();
     applyFilters();
     paintStats();
     const t = new Date().toLocaleTimeString("ar-EG-u-nu-latn", { hour: "2-digit", minute: "2-digit" });
@@ -163,15 +165,69 @@
       .join("");
   }
 
+  const itemsOf = (o) => (Array.isArray(o.items) ? o.items : []);
+
+  /* بيجمع الفلاتر من الطلبات نفسها، عشان متبقاش قايمة ثابتة */
+  function fillFilter(sel, values, allLabel) {
+    const el = $(sel);
+    if (!el) return;
+    const cur = el.value;
+    const list = Array.from(new Set(values.filter(Boolean))).sort();
+    el.innerHTML = '<option value="">' + allLabel + "</option>" + list.map((v) => '<option value="' + esc(v) + '">' + esc(v) + "</option>").join("");
+    if (list.indexOf(cur) >= 0) el.value = cur;
+  }
+
+  function buildFilters() {
+    fillFilter("#govFilter", orders.map((o) => o.gov), "كل المحافظات");
+    fillFilter("#colorFilter", [].concat(...orders.map((o) => itemsOf(o).map((i) => i.color))), "كل الألوان");
+    fillFilter("#sizeFilter", [].concat(...orders.map((o) => itemsOf(o).map((i) => i.size))), "كل المقاسات");
+  }
+
   function applyFilters() {
     const q = ($("#q") && $("#q").value.trim().toLowerCase()) || "";
     const st = ($("#statusFilter") && $("#statusFilter").value) || "";
+    const gv = ($("#govFilter") && $("#govFilter").value) || "";
+    const cl = ($("#colorFilter") && $("#colorFilter").value) || "";
+    const sz = ($("#sizeFilter") && $("#sizeFilter").value) || "";
     view = orders.filter((o) => {
       const hitQ = !q || [o.order_code, o.name, o.phone, o.gov, o.address].join(" ").toLowerCase().includes(q);
       const hitS = !st || (o.status || "new") === st;
-      return hitQ && hitS;
+      const hitG = !gv || o.gov === gv;
+      const items = itemsOf(o);
+      const hitC = !cl || items.some((i) => i.color === cl);
+      const hitZ = !sz || items.some((i) => i.size === sz);
+      return hitQ && hitS && hitG && hitC && hitZ;
     });
     render();
+    paintBreakdown();
+  }
+
+  /* ملخص سريع: إيه اللي بيتباع فعلًا (بالقطعة مش بالطلب) */
+  function paintBreakdown() {
+    const box = $("#breakdown");
+    if (!box) return;
+    const count = (getKey) => {
+      const m = {};
+      view.filter((o) => (o.status || "new") !== "canceled").forEach((o) => {
+        itemsOf(o).forEach((it) => {
+          const k = getKey(o, it);
+          if (!k) return;
+          m[k] = (m[k] || 0) + Number(it.qty || 1);
+        });
+      });
+      return Object.entries(m).sort((a, b) => b[1] - a[1]);
+    };
+    const paint = (sel, pairs) => {
+      const el = $(sel);
+      if (!el) return;
+      el.innerHTML = pairs.length
+        ? pairs.slice(0, 6).map(([k, v]) => "<li><span>" + esc(k) + "</span><b>" + v + "</b></li>").join("")
+        : '<li class="bd-empty">مفيش بيانات</li>';
+    };
+    paint("#bdColors", count((o, it) => it.color));
+    paint("#bdSizes", count((o, it) => it.size));
+    paint("#bdGovs", count((o) => o.gov));
+    box.hidden = !view.length;
   }
 
   async function setStatus(code, status, sel) {
@@ -209,12 +265,20 @@
   }
 
   function exportCSV() {
-    const head = ["رقم الطلب", "التاريخ", "الاسم", "الموبايل", "المحافظة", "العنوان", "المنتجات", "الإجمالي الفرعي", "الشحن", "الإجمالي", "الحالة", "ملاحظات"];
-    const rows = view.map((o) => [
-      o.order_code, o.created_at, o.name, o.phone, o.gov, o.address,
-      (o.items || []).map((it) => it.name + " / " + it.color + " / " + it.size + " / ×" + it.qty).join(" | "),
-      o.subtotal, o.shipping, o.total, LABELS[o.status || "new"] || o.status, o.notes
-    ]);
+    const head = ["رقم الطلب", "التاريخ", "الاسم", "الموبايل", "المحافظة", "العنوان", "المنتج", "اللون", "المقاس", "الكمية", "الإجمالي", "الحالة", "ملاحظات"];
+    const rows = [];
+    view.forEach((o) => {
+      const items = itemsOf(o);
+      if (!items.length) {
+        rows.push([o.order_code, o.created_at, o.name, o.phone, o.gov, o.address, "", "", "", "", o.total, LABELS[o.status || "new"] || o.status, o.notes]);
+        return;
+      }
+      items.forEach((it) => {
+        rows.push([o.order_code, o.created_at, o.name, o.phone, o.gov, o.address,
+          it.name || "", it.color || "", it.size || "", it.qty || 1, o.total,
+          LABELS[o.status || "new"] || o.status, o.notes]);
+      });
+    });
     const csv = "\uFEFF" + [head, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const a = document.createElement("a");
@@ -233,8 +297,16 @@
   }
 
   function bindDash() {
-    $("#q") && $("#q").addEventListener("input", applyFilters);
-    $("#statusFilter") && $("#statusFilter").addEventListener("change", applyFilters);
+    ["#q", "#statusFilter", "#govFilter", "#colorFilter", "#sizeFilter"].forEach((sel) => {
+      const el = $(sel);
+      if (!el) return;
+      el.addEventListener(sel === "#q" ? "input" : "change", applyFilters);
+    });
+    const clear = $("#clearFilters");
+    if (clear) clear.addEventListener("click", () => {
+      ["#q", "#statusFilter", "#govFilter", "#colorFilter", "#sizeFilter"].forEach((sel) => { const el = $(sel); if (el) el.value = ""; });
+      applyFilters();
+    });
     $("#refreshBtn") && $("#refreshBtn").addEventListener("click", () => {
       if (localMode) { loadLocal(); return; }
       loadOrders().catch(() => {});
