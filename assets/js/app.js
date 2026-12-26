@@ -111,24 +111,16 @@
     head.classList.toggle("solid", window.scrollY > 24);
   }
 
-  /* ---------------- preloader + page ready ---------------- */
+  /* ---------------- page ready (من غير أي شاشة تحميل) ----------------
+     المحتوى بيظهر مع أول رسم للصفحة. مفيش overlay ولا انتظار لصور أو خطوط:
+     الكلاس loaded بيروح على body أول ما الـDOM يجهز، فالهيرو بيتحرك فوراً. */
   function boot() {
-    const pre = $("#preloader");
-    const minDelay = reduce ? 0 : 850;
-    const t0 = performance.now();
-    const finish = () => {
-      const wait = Math.max(0, minDelay - (performance.now() - t0));
-      setTimeout(() => {
-        if (pre) pre.classList.add("done");
-        document.body.classList.remove("is-loading");
-        document.body.classList.add("loaded", "ready");
-        document.body.classList.remove("leaving");
-        setTimeout(() => { if (pre) pre.remove(); }, 700);
-      }, wait);
+    const go = () => {
+      document.body.classList.add("loaded", "ready");
+      document.body.classList.remove("leaving");
     };
-    if (document.readyState === "complete") finish();
-    else window.addEventListener("load", finish, { once: true });
-    setTimeout(() => { if (!document.body.classList.contains("ready")) finish(); }, 3200);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go, { once: true });
+    else go();
   }
 
   /* ---------------- counters ---------------- */
@@ -1007,6 +999,27 @@
   /* ---------------- hero logo: يشتغل أول ما يبان ---------------- */
   function initHeroLogo() {
     const el = $("#heroLogo");
+    if (!el) return;
+
+    /* التوقيع ملف منفصل: بيتحمّل بعد أول رسم للصفحة.
+       المحتوى مش مستنيه، والمساحة محجوزة عشان مفيش قفزة في الشكل. */
+    const src = el.getAttribute("data-src");
+    if (src && !el.firstElementChild) {
+      document.body.classList.add("has-hero-logo");
+      const load = () => {
+        fetch(src, { credentials: "same-origin" })
+          .then((r) => (r.ok ? r.text() : Promise.reject(new Error("sig " + r.status))))
+          .then((txt) => { el.innerHTML = txt; startHeroLogo(el); })
+          .catch(() => document.body.classList.remove("has-hero-logo"));
+      };
+      if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 700 });
+      else setTimeout(load, 60);
+      return;
+    }
+    startHeroLogo(el);
+  }
+
+  function startHeroLogo(el) {
     if (!el || !el.firstElementChild) return;
     document.body.classList.add("has-hero-logo");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1102,7 +1115,7 @@
     const start = () => { if (running) return; running = true; restart(); schedule(); };
     const stop = () => { running = false; clearTimeout(timer); if (raf) cancelAnimationFrame(raf); };
 
-    /* ما يبدأش الرسم غير بعد ما الـpreloader يمشي، عشان أول حركة تبان للناس */
+    /* الرسم بيبدأ أول ما الصفحة تجهز — مش مستني صور ولا خطوط */
     const readyNow = () => document.body.classList.contains("ready");
     const inView = () => {
       const r = el.getBoundingClientRect();
@@ -1323,6 +1336,16 @@
     });
   }
 
+  /* ---------------- reviews: بتظهر بس لو فيه تقييمات حقيقية ---------------- */
+  function initReviews() {
+    const sec = $("#reviews"), grid = $("#reviewsGrid");
+    const list = window.XSUIT_REVIEWS || [];
+    if (!sec || !grid || !list.length) return;
+    const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    grid.innerHTML = list.map((r) => `<div class="review-card"><b>${esc(r.name)}</b><p>${esc(r.text)}</p><span>${esc(r.color || "")}${r.size ? " · مقاس " + esc(r.size) : ""}</span></div>`).join("");
+    sec.hidden = false;
+  }
+
   /* ---------------- boot ---------------- */
   document.addEventListener("DOMContentLoaded", function () {
     const page = document.body.dataset.page;
@@ -1336,7 +1359,7 @@
     initScrollTop();
     window.addEventListener("scroll", onScrollHead, { passive: true });
     if (page === "home") initHome();
-    if (page === "product") { initProduct(); renderGrid(); }
+    if (page === "product") { initProduct(); renderGrid(); initReviews(); }
     if (page === "cart") initCart();
     if (page === "checkout") initCheckout();
     if (page === "thanks") initThanks();

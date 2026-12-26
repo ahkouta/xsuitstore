@@ -96,7 +96,6 @@ section{position:relative;z-index:2}
 @keyframes preIn{to{opacity:1;transform:none}}
 @keyframes preBar{to{transform:scaleX(1)}}
 #preloader.done{opacity:0;visibility:hidden}
-body.is-loading{overflow:hidden}
 
 /* ============ header ============ */
 .site-head{
@@ -228,10 +227,10 @@ body.hero-logo-play .hero-logo .lchar{
 .eyebrow .line{width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .eyebrow .dot{opacity:.5}
 .hero-title{font-size:clamp(2.4rem,7.8vw,4.9rem);line-height:1.08;font-weight:800;letter-spacing:-.015em;margin-bottom:26px}
-.hero-title span{display:block;overflow:hidden;padding-block-end:.04em}
-.hero-title span>i{display:inline-block;font-style:normal;transform:translateY(112%);transition:transform 1.05s var(--ease);margin-inline-end:.16em}
+.hero-title span{display:block;padding-block-end:.04em}
+.hero-title span>i{display:inline-block;font-style:normal;opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease);margin-inline-end:.16em}
 .hero-title span>i:last-child{margin-inline-end:0}
-body.loaded .hero-title span>i{transform:none}
+body.loaded .hero-title span>i{opacity:1;transform:none}
 body.loaded .hero-title span>i:nth-child(1){transition-delay:.04s}
 body.loaded .hero-title span>i:nth-child(2){transition-delay:.15s}
 body.loaded .hero-title span:nth-child(2)>i:nth-child(1){transition-delay:.26s}
@@ -420,15 +419,37 @@ table.sizes td span{color:var(--muted)}
 .opt-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .opt-label{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .opt-value{font-size:.82rem;color:var(--muted)}
-.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
 .swatch{
-  position:relative;width:46px;height:46px;border-radius:50%;border:1px solid var(--line-white);
-  background-clip:padding-box;transition:transform .4s var(--ease),border-color .4s;
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:7px 10px 6px;border-radius:14px;border:1px solid var(--line-white);background:rgba(255,255,255,.02);
+  transition:transform .4s var(--ease),border-color .4s,background .4s;
 }
-.swatch i{position:absolute;inset:4px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.swatch i{
+  width:34px;height:34px;border-radius:50%;display:block;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 0 1px rgba(0,0,0,.5),inset 0 -8px 12px rgba(0,0,0,.28),inset 0 8px 10px rgba(255,255,255,.08);
+}
+.swatch span{font-size:.62rem;letter-spacing:.02em;color:#a9a5a0;line-height:1}
 .swatch:hover{transform:translateY(-2px)}
-.swatch.on{border-color:var(--gold);box-shadow:none}
-.swatch.on::after{content:"";position:absolute;inset:-5px;border:1px solid var(--gold);border-radius:50%;opacity:.55}
+.swatch.on{border-color:var(--gold);background:rgba(198,161,91,.09)}
+.swatch.on span{color:var(--gold)}
+
+/* فيديو الخامة جوه جاليري المنتج — بدري في الصفحة */
+.gal-video{position:relative;border:1px solid var(--line-white);border-radius:var(--r);overflow:hidden;background:#0b0d10;aspect-ratio:16/10}
+.gal-video video{width:100%;height:100%;object-fit:cover;display:block}
+.gal-video-tag{position:absolute;inset-block-end:12px;inset-inline-start:12px;font-size:.66rem;letter-spacing:.16em;color:#e8e3d8;background:rgba(8,9,11,.62);border:1px solid var(--line);padding:6px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+
+/* سطر السياسة تحت ضمانات المنتج */
+.pdp-policy{margin-top:-6px}
+.pdp-policy a{font-size:.8rem;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+
+/* آراء العملاء (بتظهر بس لما يكون فيه تقييمات حقيقية) */
+.reviews-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.reviews-grid{grid-template-columns:repeat(2,1fr)}}
+.review-card{border:1px solid var(--line-white);border-radius:var(--r);padding:18px;background:rgba(255,255,255,.02)}
+.review-card b{display:block;font-size:.9rem;margin-bottom:6px}
+.review-card p{color:var(--muted);font-size:.88rem;line-height:1.9}
+.review-card span{font-size:.72rem;color:var(--muted-2)}
 .sizes-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .size-btn{
   display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;
@@ -899,3 +920,8 @@ body.drawer-open,body.search-open{overflow:hidden}
 .form-status.is-ok{border-color:rgba(120,190,140,.45);background:rgba(120,190,140,.08);color:#cfe9d7}
 .form-status.is-err{border-color:rgba(220,120,110,.45);background:rgba(220,120,110,.08);color:#f0d3cf}
 .form-status .btn{margin-top:10px}
+
+/* خطوات الاستبدال */
+.policy-steps{margin:14px 0 6px;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+.policy-steps li{font-size:.94rem;line-height:1.9}
+.policy-steps a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
