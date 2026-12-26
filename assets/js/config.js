@@ -32,7 +32,7 @@ window.XSUIT_CONFIG = {
      whatsapp: رقم المتجر بصيغة دولية بدون + (مثال 201234567890) — سيبه فاضي لو مش عايزه
      email: إيميل المتجر اللي بيوصله إشعار الطلبات */
   orders: {
-    whatsapp: "",
+    whatsapp: "201150985510",
     email: "xsuitstore.eg@gmail.com"
   },
 

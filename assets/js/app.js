@@ -560,7 +560,7 @@
       .map((it) => {
         const p = product(it.pid);
         const c = colorOf(p, it.color);
-        return p.name + " — " + c.name + " — مقاس " + it.size + " × " + it.qty + " = " + money(p.price * it.qty);
+        return p.name + " — اللون: " + c.name + " · المقاس: " + it.size + " · الكمية: " + it.qty + " — " + money(p.price * it.qty);
       })
       .join("\n");
   }
