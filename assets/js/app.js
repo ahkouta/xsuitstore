@@ -506,6 +506,8 @@
       layers[0].src = p.gallery[state.idx].img + ".webp";
       layers[0].alt = p.gallery[state.idx].alt;
       layers[0].classList.add("on");
+      /* الطبقة التانية بتاخد نفس الصورة من الأول عشان مايفضلش src فاضي */
+      if (layers[1]) { layers[1].src = layers[0].src; layers[1].alt = layers[0].alt; }
       $$("#galThumbs button").forEach((b, i) => b.classList.toggle("on", i === state.idx));
       main.addEventListener("click", () => openLightbox(layers[front].src, layers[front].alt));
     }
