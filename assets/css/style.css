@@ -1195,3 +1195,7 @@ body.owner-mode .site-foot{padding-block-end:74px}
 section[hidden]{display:none !important}
 #sizes{padding-block-end:0}
 #faq{padding-block-start:clamp(30px,4vw,48px)}
+
+/* الأقسام اللي جوه صفحة المنتج: مفيش فراغ ميت بينها */
+#styling{padding-block-end:0}
+#sizes{padding-block-start:clamp(28px,3.6vw,44px)}
