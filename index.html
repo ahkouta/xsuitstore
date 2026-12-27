@@ -12,7 +12,7 @@
 <link rel="preload" href="assets/fonts/tajawal-6.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bodonimoda-15.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/product-navy-card.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="assets/css/style.css?v=20261227h">
+<link rel="stylesheet" href="assets/css/style.css?v=20261227c">
 <style>
 /* ============================================================
    X-SUIT — بلوكات الرئيسية (ثقة / خطوات الطلب / أسئلة شائعة)
@@ -55,6 +55,12 @@
 .xs-step b{display:block;font-size:.96rem;margin-bottom:7px;line-height:1.5}
 .xs-step p{margin:0;color:var(--muted);font-size:.83rem;line-height:1.85}
 .xs-step .tag{display:inline-block;margin-top:13px;font-size:.71rem;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+
+.xs-sizes{display:grid;gap:10px;margin-bottom:14px}
+@media(min-width:700px){.xs-sizes{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+.xs-size{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:16px 18px;border:1px solid var(--line-white);border-radius:var(--r-sm);background:var(--bg-2)}
+.xs-size .sz{font-family:var(--ar);font-weight:700;font-size:1.05rem;color:var(--gold);letter-spacing:.08em}
+.xs-size .wt{font-size:.9rem;color:var(--muted)}
 
 /* ---------- أسئلة شائعة ---------- */
 .xs-faq{display:grid;gap:9px;max-width:880px}
@@ -477,10 +483,26 @@
     </div>
   </section>
 
-  <section class="xs-sec" id="faq">
+  <section class="xs-sec" id="sizes">
     <div class="wrap">
       <div class="xs-head">
         <span class="section-num">03</span>
+        <h2>المقاس بالوزن</h2>
+        <p>ثلاث مقاسات، وقصة واحدة. اختار من الجدول وانت مطمن.</p>
+      </div>
+      <div class="xs-sizes">
+        <div class="xs-size"><span class="sz">L</span><span class="wt">50 – 70 كجم</span></div>
+        <div class="xs-size"><span class="sz">XL</span><span class="wt">70 – 85 كجم</span></div>
+        <div class="xs-size"><span class="sz">XXL</span><span class="wt">85 – 100 كجم</span></div>
+      </div>
+      <p class="xs-more">بين مقاسين؟ خد الأكبر، القصة واسعة أصلاً. <a href="sizes.html">دليل المقاسات بالتفصيل</a></p>
+    </div>
+  </section>
+
+  <section class="xs-sec" id="faq">
+    <div class="wrap">
+      <div class="xs-head">
+        <span class="section-num">04</span>
         <h2>أسئلة بتتسأل قبل الطلب</h2>
         <p>اللي بنجاوب عليه كل يوم، مجمّع في مكان واحد.</p>
       </div>
@@ -553,6 +575,6 @@
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/app.js?v=20261227f"></script>
+<script src="assets/js/app.js?v=20261227b"></script>
 </body>
 </html>
