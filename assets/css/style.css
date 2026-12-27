@@ -1185,8 +1185,10 @@ html{scroll-padding-top:calc(var(--head-h) + 26px)}
 .owner-bar .ob-out{border:0;background:transparent;color:var(--muted-2);font:inherit;cursor:pointer;padding:4px 2px}
 .owner-bar .ob-out:hover{color:var(--ink)}
 body.owner-mode .site-foot{padding-block-end:74px}
-@media(max-width:600px){
-  .owner-bar{inset-inline:10px;inset-block-end:auto;inset-block-start:calc(var(--head-h) + 8px);justify-content:center;font-size:.74rem;padding:8px 10px}
+@media(max-width:979px){
+  /* على الموبايل الشريط بيقعد فوق شريط الشراء السفلي، ومابيغطيش المحتوى */
+  .owner-bar{inset-inline:10px;inset-block-start:auto;inset-block-end:calc(84px + env(safe-area-inset-bottom));justify-content:center;font-size:.74rem;padding:8px 10px}
+  body.owner-mode .site-foot{padding-block-end:120px}
 }
 
 /* ============ مسافات أقسام صفحة المنتج ============ */
