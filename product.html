@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/img/favicon.png" sizes="180x180">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/tajawal-6.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=20261226c">
+<link rel="stylesheet" href="assets/css/style.css?v=20261227a">
 <meta property="og:type" content="product">
 <meta property="og:title" content="بوكس فيت وايد ليج — X-SUIT STORE">
 <meta property="og:image" content="assets/img/product-navy.jpg">
@@ -24,12 +24,22 @@
     <button class="icon-btn head-menu" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="navDrawer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7.5h16"/><path d="M4 12h16"/><path d="M4 16.5h10"/></svg>
     </button>
+    <nav class="head-nav" aria-label="أقسام المتجر">
+      <a href="index.html#collection">المجموعة</a>
+      <a href="sizes.html">المقاسات</a>
+      <a href="about.html">الحكاية</a>
+      <a href="contact.html">تواصل</a>
+    </nav>
     <a class="brand" href="index.html" aria-label="X-SUIT STORE — الرئيسية">
       <img src="assets/img/logo-street-gold.svg" alt="X-SUIT STORE" width="120" height="44" data-fallback="assets/img/logo-street-gold.png">
     </a>
     <div class="head-actions">
       <button class="icon-btn head-search" id="searchBtn" type="button" aria-label="بحث" aria-expanded="false" aria-controls="searchOverlay">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/></svg>
+      </button>
+      <button class="icon-btn head-wish" id="wishBtn" type="button" aria-label="قائمة الأمنيات" aria-expanded="false" aria-controls="wishDrawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2s-7.2-4.4-7.2-9.3A4.2 4.2 0 0 1 12 8.4a4.2 4.2 0 0 1 7.2 2.5c0 4.9-7.2 9.3-7.2 9.3Z"/></svg>
+        <span class="cart-count wish-count" data-wish-count>0</span>
       </button>
       <a class="icon-btn head-cart" href="cart.html" aria-label="سلة المشتريات">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
@@ -68,6 +78,21 @@
   </nav>
 </div>
 
+<div class="nav-drawer wish-drawer" id="wishDrawer" aria-hidden="true">
+  <button class="drawer-scrim" type="button" data-wish-close aria-label="إغلاق"></button>
+  <aside class="drawer-panel" aria-label="قائمة الأمنيات">
+    <div class="drawer-top">
+      <span class="drawer-label">قائمة الأمنيات</span>
+      <button class="icon-btn drawer-x" type="button" data-wish-close aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="wish-list" data-wish-list></div>
+    <p class="wish-empty" data-wish-empty>لسه مفيش حاجة محفوظة. دوس على القلب اللي في أي لون وهو هيفضل هنا.</p>
+    <a class="wish-cta" href="index.html#collection">شوف القطع</a>
+  </aside>
+</div>
+
 <div class="search-overlay" id="searchOverlay" aria-hidden="true">
   <div class="search-inner">
     <form class="search-form" role="search" autocomplete="off">
@@ -101,6 +126,7 @@
     <div class="gallery reveal">
       <div class="gal-main" id="galMain" data-tilt="3">
         <span class="zoom-hint" id="zoomHint">اضغط للتكبير</span>
+        <span class="sticker sticker-lg" data-pdp-sticker hidden></span>
       </div>
       <div class="gal-video" id="galVideo">
         <video src="assets/video/detail-small.mp4" poster="assets/img/detail-poster.jpg" muted loop playsinline preload="none" aria-label="الخامة والخط الأبيض من قريب"></video>
@@ -120,7 +146,12 @@
 
     <div class="pdp-info reveal" data-d="1">
       <span class="kicker">المجموعة الجديدة</span>
-      <h1 class="pdp-title">بوكس فيت وايد ليج</h1>
+      <div class="pdp-top">
+        <h1 class="pdp-title">بوكس فيت وايد ليج</h1>
+        <button class="wish-btn wish-inline" id="pdpWish" type="button" aria-pressed="false" aria-label="احفظ اللون في قائمة الأمنيات">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.2-4.4-7.2-9.3A4.2 4.2 0 0 1 12 8.4a4.2 4.2 0 0 1 7.2 2.5c0 4.9-7.2 9.3-7.2 9.3Z"/></svg>
+        </button>
+      </div>
       <p class="pdp-sub">طقم جاكيت وبنطلون، قصة وايد ليج، وخامة ميلتون سفنجي قطن لايت ضد الوبر والانكماش.</p>
 
       <div class="pdp-price">
@@ -311,6 +342,6 @@
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/app.js?v=20261226c"></script>
+<script src="assets/js/app.js?v=20261227a"></script>
 </body>
 </html>

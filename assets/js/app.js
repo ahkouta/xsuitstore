@@ -70,6 +70,34 @@
   };
   window.XSUIT_Cart = Cart;
 
+  /* ---------------- wishlist store (قائمة الأمنيات) ---------------- */
+  const WKEY = "xsuit_wish_v1";
+  function readWish() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(WKEY) || "[]");
+      if (!Array.isArray(raw)) return [];
+      const p = PRODUCTS[0];
+      return raw.filter((id) => p && p.colors.some((c) => c.id === id));
+    } catch (e) { return []; }
+  }
+  function writeWish(ids) {
+    localStorage.setItem(WKEY, JSON.stringify(ids));
+    document.dispatchEvent(new CustomEvent("wish:change", { detail: ids }));
+  }
+  const Wish = {
+    get: readWish,
+    count() { return readWish().length; },
+    has(id) { return readWish().indexOf(id) >= 0; },
+    toggle(id) {
+      const ids = readWish();
+      const i = ids.indexOf(id);
+      if (i >= 0) ids.splice(i, 1); else ids.push(id);
+      writeWish(ids);
+      return i < 0;
+    }
+  };
+  window.XSUIT_Wish = Wish;
+
   /* ---------------- toast ---------------- */
   let toastEl, toastTimer;
   function toast(msg) {
@@ -105,6 +133,77 @@
     const b = $("[data-cart-count]");
     if (b) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
   });
+
+  function renderWishList(ids) {
+    const list = $("[data-wish-list]");
+    if (!list) return;
+    const empty = $("[data-wish-empty]");
+    const p = PRODUCTS[0];
+    const rows = ids.map((id) => {
+      const c = p && p.colors.find((x) => x.id === id);
+      if (!c) return "";
+      return (
+        '<div class="wish-item">' +
+        '<img src="' + (c.card || c.img) + '.webp" alt="' + p.name + " " + c.name + '" loading="lazy">' +
+        '<span><b><a href="product.html?color=' + id + '">' + p.name + " — " + c.name + "</a></b>" +
+        '<small class="wish-price">' + money(p.price) + "</small></span>" +
+        '<button class="wish-del" type="button" data-wish-remove="' + id + '">شيله</button>' +
+        "</div>"
+      );
+    }).join("");
+    list.innerHTML = rows;
+    if (empty) empty.hidden = ids.length > 0;
+  }
+
+  function paintWish() {
+    const ids = Wish.get();
+    $$("[data-wish-count]").forEach((el) => {
+      el.textContent = ids.length;
+      el.classList.toggle("on", ids.length > 0);
+    });
+    $$(".wish-btn[data-wish]").forEach((b) => {
+      const on = ids.indexOf(b.dataset.wish) >= 0;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderWishList(ids);
+  }
+  document.addEventListener("wish:change", paintWish);
+
+  function initWishDrawer() {
+    const drawer = $("#wishDrawer"), btn = $("#wishBtn");
+    if (!drawer || !btn) return;
+    const close = () => {
+      if (!drawer.classList.contains("open")) return;
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+      btn.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("drawer-open");
+      btn.focus({ preventScroll: true });
+    };
+    const open = () => {
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+      btn.setAttribute("aria-expanded", "true");
+      document.body.classList.add("drawer-open");
+      const first = drawer.querySelector("[data-wish-list] a");
+      if (first) setTimeout(() => first.focus({ preventScroll: true }), 60);
+    };
+    btn.addEventListener("click", () => (drawer.classList.contains("open") ? close() : open()));
+    $$("[data-wish-close]").forEach((b) => b.addEventListener("click", close));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+    document.addEventListener("click", (e) => {
+      const rm = e.target.closest("[data-wish-remove]");
+      if (rm) { Wish.toggle(rm.dataset.wishRemove); return; }
+      const wb = e.target.closest("[data-wish]");
+      if (wb) {
+        e.preventDefault();
+        e.stopPropagation();
+        const added = Wish.toggle(wb.dataset.wish);
+        toast(added ? "ضفته لقائمة الأمنيات" : "شيلته من قائمة الأمنيات");
+      }
+    });
+  }
 
   function onScrollHead() {
     if (!head) return;
@@ -257,19 +356,65 @@
     });
   }
 
+  /* ---------------- hero slider (٣ ألوان) ---------------- */
+  function initHeroSlider() {
+    const root = $("[data-hero-slider]");
+    if (!root) return;
+    const slides = $$(".hs-slide", root);
+    const dots = $$(".hs-dot", root);
+    const chip = $("[data-hs-chip]", root);
+    if (slides.length < 2) return;
+    let i = 0, timer = null;
+    const go = (n) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle("on", k === i));
+      dots.forEach((d, k) => {
+        d.classList.toggle("on", k === i);
+        d.setAttribute("aria-selected", k === i ? "true" : "false");
+      });
+      if (chip) chip.textContent = slides[i].dataset.name || "";
+    };
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+    const play = () => { if (reduce) return; stop(); timer = setInterval(() => go(i + 1), 5200); };
+    dots.forEach((d, k) => d.addEventListener("click", () => { go(k); play(); }));
+    $$(".hs-nav", root).forEach((b) => b.addEventListener("click", () => { go(i + (b.dataset.dir === "next" ? 1 : -1)); play(); }));
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", play);
+    root.addEventListener("focusin", stop);
+    root.addEventListener("focusout", play);
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : play()));
+    let x0 = null;
+    root.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+    root.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.touches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+      x0 = null; play();
+    }, { passive: true });
+    go(0); play();
+  }
+
   /* ---------------- product grid ---------------- */
   function renderGrid() {
     const grid = $("#collection-grid");
     const p = PRODUCTS[0];
     if (grid && p) {
+      const off = p.compare ? Math.round((1 - p.price / p.compare) * 100) : 0;
       grid.innerHTML = p.colors
-        .map(
-          (c, i) => `
-        <article class="card reveal" data-d="${i + 1}" data-tilt="4">
+        .map((c, i) => {
+          const saved = Wish.has(c.id);
+          return `
+        <article class="card reveal" data-d="${i + 1}" data-tilt="4" style="--c:${c.hex}">
           <a class="card-link" href="product.html?color=${c.id}" aria-label="${p.name} — ${c.name}"></a>
+          <span class="card-colorbar" aria-hidden="true"></span>
           <div class="card-media">
             <span class="card-tag">${c.name}</span>
+            ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ""}
+            ${off > 0 ? `<span class="sticker" aria-label="خصم ${off}%">-${off}%<small>خصم</small></span>` : ""}
             <img src="${c.card || c.img}.webp" alt="${p.name} باللون ${c.name}" loading="lazy" width="620" height="710">
+            <button class="wish-btn${saved ? " on" : ""}" type="button" data-wish="${c.id}" aria-pressed="${saved ? "true" : "false"}" aria-label="احفظ ${c.name} في قائمة الأمنيات">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.2-4.4-7.2-9.3A4.2 4.2 0 0 1 12 8.4a4.2 4.2 0 0 1 7.2 2.5c0 4.9-7.2 9.3-7.2 9.3Z"/></svg>
+            </button>
           </div>
           <div class="card-body">
             <h3 class="card-title">${p.name} — ${c.name}</h3>
@@ -279,8 +424,8 @@
               <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
             </div>
           </div>
-        </article>`
-        )
+        </article>`;
+        })
         .join("");
     }
   }
@@ -329,6 +474,14 @@
       if (moveImage !== false) setImage(p.colors.indexOf(c));
       const sb = $("#stickyColor");
       if (sb) sb.textContent = c.name;
+      const pw = $("#pdpWish");
+      if (pw) {
+        pw.dataset.wish = c.id;
+        const on = Wish.has(c.id);
+        pw.classList.toggle("on", on);
+        pw.setAttribute("aria-pressed", on ? "true" : "false");
+        pw.setAttribute("aria-label", "احفظ " + c.name + " في قائمة الأمنيات");
+      }
     }
     function setSize(id) {
       state.size = id;
@@ -413,6 +566,11 @@
         { threshold: 0 }
       );
       if (anchor) io.observe(anchor);
+    }
+    const stk = $("[data-pdp-sticker]");
+    if (stk && p.compare) {
+      const off = Math.round((1 - p.price / p.compare) * 100);
+      if (off > 0) { stk.innerHTML = "-" + off + "%<small>خصم</small>"; stk.hidden = false; }
     }
     setColor(state.color, false);
     setQty(1);
@@ -1433,6 +1591,9 @@
   document.addEventListener("DOMContentLoaded", function () {
     const page = document.body.dataset.page;
     paintBadge();
+    paintWish();
+    initWishDrawer();
+    initHeroSlider();
     onScrollHead();
     initHeroVideo();
     initHeroLogo();
