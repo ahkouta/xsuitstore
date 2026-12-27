@@ -8,6 +8,7 @@
   const money = (n) => Number(n || 0).toLocaleString("en-US") + " " + CFG.currency;
   const TOKEN_KEY = "xsuit_admin_session";
   const LABELS = { new: "جديد", confirmed: "تم التأكيد", shipped: "تم الشحن", delivered: "تم التسليم", canceled: "ملغي" };
+  const DOT = { new: "#39d98a", confirmed: "#c6a15b", shipped: "#5b9cff", delivered: "#39d98a", canceled: "#ff6b6b" };
 
   let orders = [];
   let view = [];
@@ -171,31 +172,107 @@
     body.innerHTML = view
       .map((o) => {
         const st = o.status || "new";
-        return `<tr data-code="${esc(o.order_code)}">
-          <td><span class="o-code">${esc(o.order_code) || "—"}</span></td>
-          <td>${dateStr(o.created_at)}</td>
-          <td><span class="o-name">${esc(o.name) || "—"}</span><span class="o-phone">${esc(o.phone)}</span></td>
-          <td>${esc(o.gov) || "—"}<br><span class="o-items">${esc((o.address || "").slice(0, 46))}${(o.address || "").length > 46 ? "…" : ""}</span></td>
-          <td class="o-items">${itemsHTML(o.items)}</td>
-          <td class="o-total">${money(o.total)}</td>
-          <td>
+        const dot = DOT[st] || "#39d98a";
+        const items = itemsOf(o);
+        const first = items[0];
+        const itemsLine = first
+          ? esc(first.name || "") + " — " + esc(first.color || "") + " · مقاس " + esc(first.size || "") + " · الكمية " + esc(first.qty || 1) +
+            (items.length > 1 ? " · +" + (items.length - 1) + " تاني" : "")
+          : "مفيش تفاصيل منتج";
+        const addr = String(o.address || "");
+        return `<article class="adm-card adm-order" data-code="${esc(o.order_code)}">
+          <div class="adm-order-top">
+            <span class="adm-tile" style="--tint:${dot}" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+            </span>
+            <div class="adm-order-main">
+              <h3 class="adm-name o-name">${esc(o.name) || "—"}</h3>
+              <p class="adm-status"><i class="dot" style="--dot:${dot}"></i><span>${LABELS[st] || st}</span><span>·</span><span>${dateStr(o.created_at)}</span></p>
+            </div>
+            <span class="adm-amount o-total">${money(o.total)}</span>
+          </div>
+          <div class="adm-meta">
+            <span class="adm-pill adm-pill-code o-code">${esc(o.order_code) || "—"}</span>
+            ${o.gov ? `<span class="adm-pill">${esc(o.gov)}</span>` : ""}
+            <span class="adm-pill o-phone">${esc(o.phone) || "—"}</span>
+          </div>
+          <p class="adm-items-line o-items">${itemsLine}</p>
+          ${addr ? `<p class="adm-items-line">${esc(addr.slice(0, 90))}${addr.length > 90 ? "…" : ""}</p>` : ""}
+          <div class="adm-order-actions">
             <select class="status-select" data-status="${st}" data-act="status" aria-label="حالة الطلب">
               ${Object.keys(LABELS).map((k) => `<option value="${k}"${k === st ? " selected" : ""}>${LABELS[k]}</option>`).join("")}
             </select>
-          </td>
-          <td>
-            <div class="row-actions">
-              <a href="${callCustomer(o)}" title="اتصال بالعميل" aria-label="اتصال بالعميل">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 12l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4 5.2 2 2 0 0 1 6 3Z"/></svg>
-              </a>
-              <button type="button" data-act="copy" title="انسخ رقم الطلب" aria-label="انسخ رقم الطلب">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-              </button>
-            </div>
-          </td>
-        </tr>`;
+            <a class="adm-mini" href="${callCustomer(o)}" aria-label="اتصال بالعميل" title="اتصال بالعميل">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 12l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4 5.2 2 2 0 0 1 6 3Z"/></svg>
+              اتصال
+            </a>
+            <button class="adm-mini" type="button" data-act="copy" aria-label="انسخ رقم الطلب" title="انسخ رقم الطلب">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              انسخ
+            </button>
+          </div>
+        </article>`;
       })
       .join("");
+  }
+
+  /* تبويب المنتجات: كروت من data.js نفسه، فمفيش نسخة تانية من البيانات */
+  function renderProducts() {
+    const box = $("#productList");
+    if (!box) return;
+    const list = Array.isArray(window.XSUIT_PRODUCTS) ? window.XSUIT_PRODUCTS : [];
+    if (!list.length) {
+      box.innerHTML = '<div class="adm-empty"><p>مفيش منتجات مسجلة في data.js.</p></div>';
+      return;
+    }
+    box.innerHTML = list
+      .map((p) => {
+        const colors = (p.colors || [])
+          .map((c) => `<span class="adm-pill"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${esc(c.hex)};margin-inline-end:6px;vertical-align:middle"></i>${esc(c.name)}</span>`)
+          .join("");
+        const sizes = (p.sizes || []).map((s) => `<span class="adm-pill">${esc(s.label)} · ${esc(s.weight || "")}</span>`).join("");
+        const first = (p.colors || [])[0] || {};
+        const img = first.card || first.img || "";
+        return `<article class="adm-card adm-order">
+          <div class="adm-order-top">
+            <span class="adm-tile adm-tile-img">${img ? `<img src="${esc(img)}.webp" alt="${esc(p.name)}" loading="lazy">` : ""}</span>
+            <div class="adm-order-main">
+              <h3 class="adm-name">${esc(p.name)}</h3>
+              <p class="adm-status">${esc(p.sub || "")}</p>
+            </div>
+            <span class="adm-amount">${money(p.price)}</span>
+          </div>
+          <div class="adm-meta">${colors}${sizes}</div>
+          <p class="adm-items-line">${esc(p.material || "")}</p>
+          <div class="adm-order-actions">
+            <a class="adm-mini" href="product.html">صفحة المنتج</a>
+            <a class="adm-mini" href="index.html#collection">الألوان في المتجر</a>
+          </div>
+        </article>`;
+      })
+      .join("");
+  }
+
+  /* التابات السفلية */
+  function initTabs() {
+    const tabs = $$(".adm-tab");
+    const views = $$(".adm-view");
+    if (!tabs.length) return;
+    const titles = { orders: "الطلبات", products: "المنتجات", numbers: "الأرقام" };
+    const go = (name) => {
+      tabs.forEach((t) => {
+        const on = t.dataset.tab === name;
+        t.classList.toggle("on", on);
+        if (on) t.setAttribute("aria-current", "page");
+        else t.removeAttribute("aria-current");
+      });
+      views.forEach((v) => { v.hidden = v.dataset.view !== name; });
+      const tt = $("#viewTitle");
+      if (tt) tt.textContent = titles[name] || "";
+    };
+    tabs.forEach((t) => t.addEventListener("click", () => go(t.dataset.tab)));
+    renderProducts();
+    go("orders");
   }
 
   const itemsOf = (o) => (Array.isArray(o.items) ? o.items : []);
@@ -351,12 +428,12 @@
       rows.addEventListener("change", (e) => {
         const sel = e.target.closest("select[data-act='status']");
         if (!sel) return;
-        setStatus(sel.closest("tr").dataset.code, sel.value, sel);
+        setStatus(sel.closest("[data-code]").dataset.code, sel.value, sel);
       });
       rows.addEventListener("click", async (e) => {
         const btn = e.target.closest("button[data-act='copy']");
         if (!btn) return;
-        const code = btn.closest("tr").dataset.code;
+        const code = btn.closest("[data-code]").dataset.code;
         try { await navigator.clipboard.writeText(code); window.XSUIT_toast && window.XSUIT_toast("تم نسخ رقم الطلب"); }
         catch (err) { window.XSUIT_toast && window.XSUIT_toast("النسخ مش متاح"); }
       });
@@ -391,6 +468,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", async function () {
+    initTabs();
     bindDash();
     if (!ready()) {
       show("setupBox");
