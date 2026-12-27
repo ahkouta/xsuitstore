@@ -5,5 +5,7 @@
   <url><loc>https://xsuitstore.pages.dev/about</loc><priority>0.6</priority></url>
   <url><loc>https://xsuitstore.pages.dev/sizes</loc><priority>0.6</priority></url>
   <url><loc>https://xsuitstore.pages.dev/shipping-returns</loc><priority>0.7</priority><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://xsuitstore.pages.dev/privacy</loc><priority>0.3</priority><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://xsuitstore.pages.dev/terms</loc><priority>0.3</priority><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://xsuitstore.pages.dev/contact</loc><priority>0.5</priority></url>
 </urlset>

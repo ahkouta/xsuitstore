@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>X-SUIT STORE — بوكس فيت وايد ليج</title>
+<meta name="description" content="X-SUIT STORE — طقم وايد ليج، 4 ألوان، 3 مقاسات، ودفع عند الاستلام. براند مصري، قطعة واحدة وبس.">
+<meta name="theme-color" content="#08090b">
+<style>html,body{background:#08090b;color:#f4f1ea}body{margin:0}</style>
+<link rel="icon" href="assets/img/favicon.png" sizes="180x180">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/tajawal-6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bodonimoda-15.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/product-navy-card.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="assets/css/style.css?v=20261227c">
+<style>
+/* ============================================================
+   X-SUIT — بلوكات الرئيسية (ثقة / خطوات الطلب / أسئلة شائعة)
+   ملف مستقل عشان مايتعارضش مع style.css
+   ============================================================ */
+
+.xs-sec{position:relative;z-index:2;padding-block:clamp(52px,6.5vw,92px);border-top:1px solid var(--line-soft)}
+.xs-head{display:flex;flex-direction:column;gap:10px;margin-bottom:clamp(22px,3vw,36px)}
+.xs-head h2{font-size:clamp(1.45rem,4.2vw,2.3rem);line-height:1.25;margin:0;font-weight:600;letter-spacing:-.01em}
+.xs-head p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.9;max-width:56ch}
+
+/* ---------- شريط الثقة ---------- */
+.xs-trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:900px){.xs-trust{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.xs-trust a{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:15px 14px;border:1px solid var(--line-white);border-radius:var(--r-sm);
+  background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0));
+  text-decoration:none;color:inherit;
+  transition:border-color .35s var(--ease),transform .35s var(--ease)
+}
+.xs-trust a:hover{border-color:var(--line);transform:translateY(-2px)}
+.xs-trust .ic{
+  flex:0 0 auto;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid var(--line);color:var(--gold)
+}
+.xs-trust .ic svg{width:17px;height:17px}
+.xs-trust b{display:block;font-size:.88rem;font-weight:600;margin-bottom:4px;line-height:1.5}
+.xs-trust em{display:block;font-style:normal;font-size:.76rem;color:var(--muted);line-height:1.7}
+
+/* ---------- خطوات الطلب ---------- */
+.xs-steps{display:grid;gap:12px}
+@media(min-width:820px){.xs-steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.xs-step{
+  position:relative;padding:20px 16px 18px;
+  border:1px solid var(--line-white);border-radius:var(--r-sm);
+  background:linear-gradient(180deg,var(--bg-2),#090b0d)
+}
+.xs-step .n{display:block;font-family:var(--ar);font-size:1.02rem;font-weight:600;letter-spacing:.14em;line-height:1;color:var(--gold);margin-bottom:12px}
+.xs-step b{display:block;font-size:.96rem;margin-bottom:7px;line-height:1.5}
+.xs-step p{margin:0;color:var(--muted);font-size:.83rem;line-height:1.85}
+.xs-step .tag{display:inline-block;margin-top:13px;font-size:.71rem;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+
+.xs-sizes{display:grid;gap:10px;margin-bottom:14px}
+@media(min-width:700px){.xs-sizes{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+.xs-size{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:16px 18px;border:1px solid var(--line-white);border-radius:var(--r-sm);background:var(--bg-2)}
+.xs-size .sz{font-family:var(--ar);font-weight:700;font-size:1.05rem;color:var(--gold);letter-spacing:.08em}
+.xs-size .wt{font-size:.9rem;color:var(--muted)}
+
+/* ---------- أسئلة شائعة ---------- */
+.xs-faq{display:grid;gap:9px;max-width:880px}
+.xs-faq details{border:1px solid var(--line-white);border-radius:var(--r-sm);background:var(--bg-2);overflow:hidden}
+.xs-faq details[open]{border-color:var(--line)}
+.xs-faq summary{
+  cursor:pointer;list-style:none;padding:15px 16px;font-size:.93rem;font-weight:600;
+  display:flex;align-items:center;justify-content:space-between;gap:14px
+}
+.xs-faq summary::-webkit-details-marker{display:none}
+.xs-faq summary::after{content:"+";color:var(--gold);font-size:1.15rem;line-height:1;transition:transform .3s var(--ease)}
+.xs-faq details[open] summary::after{transform:rotate(45deg)}
+.xs-faq .a{padding:0 16px 16px;color:var(--muted);font-size:.86rem;line-height:1.95}
+.xs-faq .a a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line)}
+.xs-more{margin-top:16px;font-size:.85rem;color:var(--muted)}
+.xs-more a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line)}
+
+/* ---------- فوتر بأربع أعمدة ---------- */
+@media(min-width:820px){.foot-grid--four{grid-template-columns:1.4fr 1fr 1fr 1fr!important}}
+.foot-col--help a{display:block}
+</style>
+<link rel="canonical" href="https://xsuitstore.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="X-SUIT STORE">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://xsuitstore.pages.dev/">
+<meta property="og:title" content="X-SUIT STORE — بوكس فيت وايد ليج">
+<meta property="og:description" content="قصة واحدة، أربع ألوان، ودفع عند الاستلام. شحن 80 ج.م لكل محافظات مصر.">
+<meta property="og:image" content="https://xsuitstore.pages.dev/assets/img/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="X-SUIT STORE — بوكس فيت وايد ليج">
+<meta name="twitter:description" content="قصة واحدة، أربع ألوان، ودفع عند الاستلام.">
+<meta name="twitter:image" content="https://xsuitstore.pages.dev/assets/img/cover.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://xsuitstore.pages.dev/#org",
+   "name": "X-SUIT STORE",
+   "url": "https://xsuitstore.pages.dev/",
+   "logo": "https://xsuitstore.pages.dev/assets/img/logo-street-gold.png",
+   "email": "xsuitstore.official@gmail.com",
+   "sameAs": [
+    "https://www.instagram.com/xsuitstore/",
+    "https://www.facebook.com/xsuitstore/"
+   ]
+  },
+  {
+   "@type": "Product",
+   "@id": "https://xsuitstore.pages.dev/product#product",
+   "name": "بوكس فيت وايد ليج",
+   "image": [
+    "https://xsuitstore.pages.dev/assets/img/product-navy.webp",
+    "https://xsuitstore.pages.dev/assets/img/product-black.webp",
+    "https://xsuitstore.pages.dev/assets/img/product-olive.webp",
+    "https://xsuitstore.pages.dev/assets/img/product-silver.webp"
+   ],
+   "description": "طقم جاكيت وبنطلون بقصة وايد ليج، خامة ميلتون سفنجي قطن لايت ضد الوبر والانكماش. أربع ألوان وثلاث مقاسات، والدفع عند الاستلام.",
+   "sku": "3049",
+   "brand": {
+    "@type": "Brand",
+    "name": "X-SUIT STORE"
+   },
+   "color": [
+    "أسود",
+    "كحلي",
+    "زيتي",
+    "فضي"
+   ],
+   "material": "ميلتون سفنجي قطن لايت",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://xsuitstore.pages.dev/product",
+    "priceCurrency": "EGP",
+    "price": "885",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
+    "seller": {
+     "@id": "https://xsuitstore.pages.dev/#org"
+    },
+    "shippingDetails": {
+     "@type": "OfferShippingDetails",
+     "shippingRate": {
+      "@type": "MonetaryAmount",
+      "value": "80",
+      "currency": "EGP"
+     },
+     "shippingDestination": {
+      "@type": "DefinedRegion",
+      "addressCountry": "EG"
+     }
+    }
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://xsuitstore.pages.dev/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "بدفع إزاي؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "كاش عند الاستلام. مفيش دفع أونلاين ومفيش مقدم، بتدفع لما الطلب يوصلك في إيدك."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "الشحن بكام؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "شحن 80 ج.م على الطلب، مرة واحدة مهما كان عدد القطع، وبنشحن لكل محافظات مصر."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "الطلب بيوصل إمتى؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أول ما الطلب يتسجل، بنكلمك على رقمك نأكد الطلب والعنوان، وبنحدد معاك ميعاد التوصيل في نفس المكالمة."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "أعرف مقاسي إزاي؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "المقاس بالوزن: L من 50 لـ 70 كجم، XL من 70 لـ 85 كجم، XXL من 85 لـ 100 كجم. لو بين مقاسين، خد الأكبر."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "إيه اللي في الطقم؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "جاكيت بسحاب وكابوشون، وبنطلون بحزام مطاطي وجراب، بخامة ميلتون سفنجي قطن لايت، وفيه خط أبيض على الجاكيت والبنطلون."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<noscript><style>.hero-title span>i,.reveal{opacity:1!important;transform:none!important;animation:none!important}.hero-logo{display:none!important}</style></noscript>
+</head>
+<body data-page="home">
+
+
+<header class="site-head" id="head">
+  <div class="head-inner">
+    <button class="icon-btn head-menu" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="navDrawer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7.5h16"/><path d="M4 12h16"/><path d="M4 16.5h10"/></svg>
+    </button>
+    <nav class="head-nav" aria-label="أقسام المتجر">
+      <a href="index.html#collection">المجموعة</a>
+      <a href="sizes.html">المقاسات</a>
+      <a href="about.html">الحكاية</a>
+      <a href="contact.html">تواصل</a>
+    </nav>
+    <a class="brand" href="index.html" aria-label="X-SUIT STORE — الرئيسية">
+      <img src="assets/img/logo-street-gold.svg" alt="X-SUIT STORE" width="120" height="44" data-fallback="assets/img/logo-street-gold.png">
+    </a>
+    <div class="head-actions">
+      <button class="icon-btn head-search" id="searchBtn" type="button" aria-label="بحث" aria-expanded="false" aria-controls="searchOverlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/></svg>
+      </button>
+      <button class="icon-btn head-wish" id="wishBtn" type="button" aria-label="قائمة الأمنيات" aria-expanded="false" aria-controls="wishDrawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2s-7.2-4.4-7.2-9.3A4.2 4.2 0 0 1 12 8.4a4.2 4.2 0 0 1 7.2 2.5c0 4.9-7.2 9.3-7.2 9.3Z"/></svg>
+        <span class="cart-count wish-count" data-wish-count>0</span>
+      </button>
+      <a class="icon-btn head-cart" href="cart.html" aria-label="سلة المشتريات">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="cart-count" data-cart-count>0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="nav-drawer" id="navDrawer" aria-hidden="true">
+  <button class="drawer-scrim" type="button" data-drawer-close aria-label="إغلاق"></button>
+  <nav class="drawer-panel" aria-label="التنقل الرئيسي">
+    <div class="drawer-top">
+      <span class="drawer-label">القائمة</span>
+      <button class="icon-btn drawer-x" type="button" data-drawer-close aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-links">
+      <a href="index.html" aria-current="page">الرئيسية</a>
+      <a href="index.html#collections">المجموعة</a>
+      <a href="product.html">المنتجات</a>
+      <a href="sizes.html">المقاسات</a>
+      <a href="about.html">الحكاية</a>
+      <a href="contact.html">تواصل</a>
+      <a href="cart.html">السلة</a>
+    </div>
+    <a class="btn btn-primary drawer-cta" href="product.html">اطلب الآن</a>
+    <div class="drawer-foot">
+      <a class="icon-btn" href="https://www.instagram.com/xsuitstore/" target="_blank" rel="noopener" aria-label="انستجرام">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      </a>
+      <a class="icon-btn" href="https://www.facebook.com/xsuitstore/" target="_blank" rel="noopener" aria-label="فيسبوك">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M14 9V7.5A1.5 1.5 0 0 1 15.5 6H17V3h-2.5A4.5 4.5 0 0 0 10 7.5V9H8v3h2v9h4v-9h2.2l.8-3Z"/></svg>
+      </a>
+    </div>
+  </nav>
+</div>
+
+<div class="nav-drawer wish-drawer" id="wishDrawer" aria-hidden="true">
+  <button class="drawer-scrim" type="button" data-wish-close aria-label="إغلاق"></button>
+  <aside class="drawer-panel" aria-label="قائمة الأمنيات">
+    <div class="drawer-top">
+      <span class="drawer-label">قائمة الأمنيات</span>
+      <button class="icon-btn drawer-x" type="button" data-wish-close aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="wish-list" data-wish-list></div>
+    <p class="wish-empty" data-wish-empty>لسه مفيش حاجة محفوظة. دوس على القلب اللي في أي لون وهو هيفضل هنا.</p>
+    <a class="wish-cta" href="index.html#collection">شوف القطع</a>
+  </aside>
+</div>
+
+<div class="search-overlay" id="searchOverlay" aria-hidden="true">
+  <div class="search-inner">
+    <form class="search-form" role="search" autocomplete="off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر على المنتج أو المقاس…" aria-label="بحث في الموقع">
+      <button class="search-x" type="button" data-search-close aria-label="إغلاق البحث">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </form>
+    <div class="search-hints">
+      <a href="product.html">بوكس فيت وايد ليج</a>
+      <a href="sizes.html">المقاسات والوزن</a>
+      <a href="product.html#details">الخامة والتفاصيل</a>
+      <a href="cart.html">السلة</a>
+    </div>
+    <div class="search-results" data-search-results hidden></div>
+  </div>
+</div>
+
+<main>
+  <section class="hero">
+    <!-- مكان لوجو الهيرو المتحرك: بيتفعّل بكلاس has-hero-logo على body (شوف setup/hero-logo.md) -->
+    <div class="hero-logo" id="heroLogo" data-hero-logo data-src="assets/img/signature.svg"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="line"></span> ستريت وير <span class="dot">·</span> ٢٠٢٦</p>
+        <h1 class="hero-title">
+          <span><i>قصة</i><i>واحدة</i></span>
+          <span><i class="gold">بتظبط</i><i class="gold">كل يوم</i></span>
+        </h1>
+        <p class="hero-sub">براند مصري، قطعة واحدة، وبس. طقم وايد ليج بأربع ألوان ومقاسات بالوزن. تلبسه وتخرج، من غير تفكير.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#collection">
+            شوف القطع
+          </a>
+          <a class="btn btn-ghost" href="about.html">الحكاية</a>
+        </div>
+      </div>
+
+            <div class="hero-product">
+        <div class="media-frame hero-slider" data-hero-slider aria-label="بوكس فيت وايد ليج — الألوان">
+          <span class="corner tl"></span><span class="corner br"></span>
+          <span class="hs-track">
+            <a class="hs-slide on" href="product.html?color=navy" data-name="كحلي" aria-label="بوكس فيت وايد ليج كحلي">
+              <img src="assets/img/product-navy-card.webp" alt="طقم وايد ليج باللون الكحلي" width="620" height="825" fetchpriority="high" decoding="async">
+            </a>
+            <a class="hs-slide" href="product.html?color=black" data-name="أسود" aria-label="بوكس فيت وايد ليج أسود">
+              <img src="assets/img/product-black-card.webp" alt="طقم وايد ليج باللون الأسود" width="620" height="825" loading="lazy" decoding="async">
+            </a>
+            <a class="hs-slide" href="product.html?color=silver" data-name="فضي" aria-label="بوكس فيت وايد ليج فضي">
+              <img src="assets/img/product-silver-card.webp" alt="طقم وايد ليج باللون الفضي" width="620" height="825" loading="lazy" decoding="async">
+            </a>
+          </span>
+          <span class="media-badge"><i></i> على الطبيعة</span>
+          <span class="hs-chip" data-hs-chip>كحلي</span>
+          <button class="hs-nav hs-prev" type="button" data-dir="prev" aria-label="اللون السابق">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <button class="hs-nav hs-next" type="button" data-dir="next" aria-label="اللون التالي">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+          <span class="hs-ctl" role="tablist" aria-label="ألوان المنتج">
+            <button class="hs-dot on" type="button" role="tab" aria-selected="true" aria-label="كحلي"></button>
+            <button class="hs-dot" type="button" role="tab" aria-selected="false" aria-label="أسود"></button>
+            <button class="hs-dot" type="button" role="tab" aria-selected="false" aria-label="فضي"></button>
+          </span>
+        </div>
+        <div class="hp-body">
+          <a class="hp-name" href="product.html">بوكس فيت وايد ليج</a>
+          <span class="hp-price">885 <i>ج.م</i></span>
+          <a class="hp-go" href="product.html">شوف التفاصيل
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </a>
+        </div>
+      </div>
+    <div class="scroll-cue"><span>انزل</span><i></i></div>
+  </section>
+
+<div class="marquee" role="region" aria-label="مميزات المتجر">
+  <div class="marquee-track" data-marquee>
+    <span class="marquee-row">
+      <b>الدفع عند الاستلام</b><i>◆</i>
+      <b>٤ ألوان · ٣ مقاسات</b><i>◆</i>
+      <b>براند مصري</b><i>◆</i>
+      <b>قطعة واحدة بتظبط كل يوم</b><i>◆</i>
+      <b>X-SUIT STORE</b><i>◆</i>
+    </span>
+    <span class="marquee-row" aria-hidden="true">
+      <b>الدفع عند الاستلام</b><i>◆</i>
+      <b>٤ ألوان · ٣ مقاسات</b><i>◆</i>
+      <b>براند مصري</b><i>◆</i>
+      <b>قطعة واحدة بتظبط كل يوم</b><i>◆</i>
+      <b>X-SUIT STORE</b><i>◆</i>
+    </span>
+  </div>
+</div>
+
+
+  <section class="xs-sec" id="why" aria-label="ليه تشتري من X-SUIT">
+    <div class="wrap">
+      <div class="xs-trust">
+        <a href="shipping-returns.html">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5h10v8h-10z"/><path d="M12.5 10.5h4l3 3v2h-7z"/><circle cx="6.5" cy="17.8" r="1.6"/><circle cx="17.5" cy="17.8" r="1.6"/></svg></span>
+          <span><b>شحن ٨٠ ج.م لكل المحافظات</b><em>مرة واحدة على الطلب، مهما كان عدد القطع.</em></span>
+        </a>
+        <a href="shipping-returns.html">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.2"/><path d="M2.5 10.2h19"/><circle cx="17" cy="14.4" r="1.1"/></svg></span>
+          <span><b>الدفع عند الاستلام</b><em>مفيش دفع أونلاين ومفيش مقدم.</em></span>
+        </a>
+        <a href="product.html">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8z"/><path d="M12 12.2 20 8"/><path d="M12 12.2 4 8"/><path d="M12 12.2v8.3"/></svg></span>
+          <span><b>٤ ألوان · ٣ مقاسات</b><em>قصة واحدة، واختار مقاسك بالوزن.</em></span>
+        </a>
+        <a href="shipping-returns.html">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.6h3.2l1.5 3.9-2 1.5a10.5 10.5 0 0 0 5 5l1.5-2 3.9 1.5v3.2a2.1 2.1 0 0 1-2.3 2.1A15.6 15.6 0 0 1 4.9 5.9 2.1 2.1 0 0 1 7 3.6Z"/></svg></span>
+          <span><b>بنأكد الطلب بالتليفون</b><em>بنكلمك ونحدد ميعاد التوصيل قبل الشحن.</em></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="collection">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal">
+          <span class="section-num">01</span>
+          <h2 class="h2" style="margin-top:10px">القطع</h2>
+        </div>
+        <p class="lead reveal" data-d="1">أربع ألوان، قصة واحدة. اختار لونك وادخل.</p>
+      </div>
+      <div class="grid-products" id="collection-grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="collections">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal">
+          <h2 class="h2">المجموعات</h2>
+        </div>
+        <p class="lead reveal" data-d="1">مجموعة واحدة نزلت لحد دلوقتي، وكل حاجة فيها متظبطة.</p>
+      </div>
+      <div class="coll-grid reveal" data-d="1">
+        <a class="coll-card" href="#collection">
+          <span class="coll-media"><img src="assets/img/product-navy.webp" alt="مجموعة وايد ليج" loading="lazy" width="900" height="1200"></span>
+          <span class="coll-body">
+            <strong>طقم وايد ليج</strong>
+            <span>٤ ألوان · ٣ مقاسات · يبدأ من 885 ج.م</span>
+          </span>
+          <span class="coll-go" aria-hidden="true">←</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <section class="xs-sec" id="how">
+    <div class="wrap">
+      <div class="xs-head">
+        <span class="section-num">02</span>
+        <h2>إزاي الطلب بيمشي</h2>
+        <p>من أول ما تختار لحد ما تستلم، من غير حساب ومن غير دفع أونلاين.</p>
+      </div>
+      <div class="xs-steps">
+        <div class="xs-step">
+          <span class="n">01</span>
+          <b>اختار اللون والمقاس</b>
+          <p>أربع ألوان وثلاث مقاسات. المقاس بالوزن، ولو بين مقاسين خد الأكبر.</p>
+          <span class="tag">دليل المقاسات</span>
+        </div>
+        <div class="xs-step">
+          <span class="n">02</span>
+          <b>ابعت الطلب</b>
+          <p>اسمك ورقمك وعنوانك بس. مفيش تسجيل حساب ومفيش دفع على الموقع.</p>
+          <span class="tag">من غير تسجيل</span>
+        </div>
+        <div class="xs-step">
+          <span class="n">03</span>
+          <b>بنكلمك نأكد</b>
+          <p>بنكلمك على رقمك نأكد الطلب والعنوان، ونحدد معاك ميعاد التوصيل في نفس المكالمة.</p>
+          <span class="tag">تأكيد قبل الشحن</span>
+        </div>
+        <div class="xs-step">
+          <span class="n">04</span>
+          <b>استلم وادفع</b>
+          <p>الطلب يوصلك على عنوانك، وتدفع كاش في إيد المندوب. شحن ٨٠ ج.م على الطلب.</p>
+          <span class="tag">الدفع عند الاستلام</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="xs-sec" id="sizes">
+    <div class="wrap">
+      <div class="xs-head">
+        <span class="section-num">03</span>
+        <h2>المقاس بالوزن</h2>
+        <p>ثلاث مقاسات، وقصة واحدة. اختار من الجدول وانت مطمن.</p>
+      </div>
+      <div class="xs-sizes">
+        <div class="xs-size"><span class="sz">L</span><span class="wt">50 – 70 كجم</span></div>
+        <div class="xs-size"><span class="sz">XL</span><span class="wt">70 – 85 كجم</span></div>
+        <div class="xs-size"><span class="sz">XXL</span><span class="wt">85 – 100 كجم</span></div>
+      </div>
+      <p class="xs-more">بين مقاسين؟ خد الأكبر، القصة واسعة أصلاً. <a href="sizes.html">دليل المقاسات بالتفصيل</a></p>
+    </div>
+  </section>
+
+  <section class="xs-sec" id="faq">
+    <div class="wrap">
+      <div class="xs-head">
+        <span class="section-num">04</span>
+        <h2>أسئلة بتتسأل قبل الطلب</h2>
+        <p>اللي بنجاوب عليه كل يوم، مجمّع في مكان واحد.</p>
+      </div>
+      <div class="xs-faq">
+        <details open>
+          <summary>بدفع إزاي؟</summary>
+          <div class="a">كاش عند الاستلام. مفيش دفع أونلاين ومفيش مقدم، بتدفع لما الطلب يوصلك في إيدك.</div>
+        </details>
+        <details>
+          <summary>الشحن بكام؟</summary>
+          <div class="a">شحن 80 ج.م على الطلب، مرة واحدة مهما كان عدد القطع، وبنشحن لكل محافظات مصر.</div>
+        </details>
+        <details>
+          <summary>الطلب بيوصل إمتى؟</summary>
+          <div class="a">أول ما الطلب يتسجل، بنكلمك على رقمك نأكد الطلب والعنوان، وبنحدد معاك ميعاد التوصيل في نفس المكالمة.</div>
+        </details>
+        <details>
+          <summary>أعرف مقاسي إزاي؟</summary>
+          <div class="a">المقاس بالوزن: L من 50 لـ 70 كجم، XL من 70 لـ 85 كجم، XXL من 85 لـ 100 كجم. لو بين مقاسين، خد الأكبر.</div>
+        </details>
+        <details>
+          <summary>إيه اللي في الطقم؟</summary>
+          <div class="a">جاكيت بسحاب وكابوشون، وبنطلون بحزام مطاطي وجراب، بخامة ميلتون سفنجي قطن لايت، وفيه خط أبيض على الجاكيت والبنطلون.</div>
+        </details>
+      </div>
+      <p class="xs-more">لسه في سؤال تاني؟ <a href="contact.html">كلّمنا من صفحة التواصل</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div class="foot-grid foot-grid--four">
+      <div class="foot-brand">
+        <img src="assets/img/logo.webp" alt="X-SUIT STORE" width="64" height="64">
+        <p>X-SUIT STORE — قصة واحدة، أربع ألوان، ودفع عند الاستلام.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/xsuitstore/" target="_blank" rel="noopener" aria-label="انستجرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+          <a href="https://www.facebook.com/xsuitstore/" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1Z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>المتجر</h4>
+        <a href="index.html">الرئيسية</a>
+        <a href="product.html">المنتجات</a>
+        <a href="cart.html">السلة</a>
+        <a href="shipping-returns.html">الشحن والدفع</a>
+        <a href="checkout.html">كمّل الطلب</a>
+      </div>
+      <div class="foot-col foot-col--help">
+        <h4>المساعدة</h4>
+        <a href="sizes.html">دليل المقاسات</a>
+        <a href="shipping-returns.html">الشحن والدفع</a>
+        <a href="index.html#faq">أسئلة شائعة</a>
+        <a href="privacy.html">الخصوصية</a>
+        <a href="terms.html">الشروط</a>
+        <a href="contact.html">تواصل معانا</a>
+      </div>
+      <div class="foot-col">
+        <h4>تواصل</h4>
+        <a href="https://www.instagram.com/xsuitstore/" target="_blank" rel="noopener">انستجرام · <bdi dir="ltr">@xsuitstore</bdi></a>
+        <a href="https://www.facebook.com/xsuitstore/" target="_blank" rel="noopener">فيسبوك · <bdi dir="ltr">facebook.com/xsuitstore</bdi></a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> X-SUIT STORE — كل الحقوق محفوظة.</span>
+      <span class="latin">Made in Egypt</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js?v=20261227b"></script>
+</body>
+</html>
