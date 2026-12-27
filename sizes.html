@@ -8,6 +8,28 @@
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/css/style.css?v=20261227c">
+<style>
+.sz-steps{display:grid;gap:10px;margin:16px 0 10px}
+.sz-step{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line-white);border-radius:var(--r-sm);background:var(--bg-2);padding:14px 16px}
+.sz-step .sz-n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);color:var(--gold);display:grid;place-items:center;font-size:.82rem;font-weight:600}
+.sz-step b{display:block;font-size:.92rem;margin-bottom:4px}
+.sz-step p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.85}
+.xs-faq{display:grid;gap:9px;max-width:880px;margin-block:8px 18px}
+.xs-faq details{border:1px solid var(--line-white);border-radius:var(--r-sm);background:var(--bg-2);overflow:hidden}
+.xs-faq details[open]{border-color:var(--line)}
+.xs-faq summary{cursor:pointer;list-style:none;padding:15px 16px;font-size:.93rem;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.xs-faq summary::-webkit-details-marker{display:none}
+.xs-faq summary::after{content:"+";color:var(--gold);font-size:1.15rem;line-height:1;transition:transform .3s var(--ease)}
+.xs-faq details[open] summary::after{transform:rotate(45deg)}
+.xs-faq .a{padding:0 16px 16px;color:var(--muted);font-size:.86rem;line-height:1.95}
+</style>
+<link rel="canonical" href="https://xsuitstore.pages.dev/sizes">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X-SUIT STORE">
+<meta property="og:url" content="https://xsuitstore.pages.dev/sizes">
+<meta property="og:title" content="المقاسات — X-SUIT STORE">
+<meta property="og:description" content="المقاس بالوزن: L من 50 لـ 70 كجم، XL من 70 لـ 85 كجم، XXL من 85 لـ 100 كجم.">
+<meta property="og:image" content="https://xsuitstore.pages.dev/assets/img/cover.jpg">
 </head>
 <body class="page-sub">
 <header class="site-head" id="head">
@@ -109,9 +131,10 @@
     <div class="wrap">
       <span class="eyebrow">المقاسات</span>
       <h1 class="page-title">اختار مقاسك</h1>
-      <p class="page-lead">المقاس بالوزن. بين مقاسين؟ خد الأكبر.</p>
+      <p class="page-lead">المقاس عندنا بالوزن. بين مقاسين؟ خد الأكبر، القصة واسعة أصلاً.</p>
     </div>
   </section>
+
   <section class="sec page-sec">
     <div class="wrap narrow">
       <div class="size-table">
@@ -120,7 +143,36 @@
         <div class="size-row"><span>XL</span><span>70 – 85 كجم</span></div>
         <div class="size-row"><span>XXL</span><span>85 – 100 كجم</span></div>
       </div>
-      <p class="page-note">الشحن 80 ج.م، والدفع عند الاستلام.</p>
+
+      <h2 class="h3">ليه المقاس بالوزن؟</h2>
+      <p>لأن القصة وايد ليج واسعة من تحت، اللي بيفرق في اللبس هو عرض الجسم أكتر من الطول. والوزن أسهل حاجة تعرفها من غير شريط قياس، وبيشتغل مع القصة دي أحسن من الأرقام.</p>
+
+      <h2 class="h3">قيس نفسك في دقيقة</h2>
+      <p>لو وزنك واقع على الحد بين مقاسين، القياسين دول بيحسموا الاختيار:</p>
+      <div class="sz-steps">
+        <div class="sz-step"><span class="sz-n">1</span><div><b>الصدر</b><p>لف شريط القياس حوالين أوسع حتة في صدرك، والشريط مستوي ومش مشدود.</p></div></div>
+        <div class="sz-step"><span class="sz-n">2</span><div><b>الوسط</b><p>قيس حوالين الوسط عند أعلى عظمة الحوض، من غير ما تشد بطنك.</p></div></div>
+        <div class="sz-step"><span class="sz-n">3</span><div><b>الكتف</b><p>من نهاية كتفك اليمين لنهاية كتفك الشمال، من ورا.</p></div></div>
+      </div>
+      <p>لو لسه مش متأكد، ابعت وزنك والقياسات من صفحة <a href="contact.html">التواصل</a> وهنرد عليك بالمقاس المناسب.</p>
+
+      <h2 class="h3">أسئلة عن المقاس</h2>
+      <div class="xs-faq">
+        <details open>
+          <summary>وزني ٧٢ كجم، آخد إيه؟</summary>
+          <div class="a">XL، لأن مداه من 70 لـ 85 كجم.</div>
+        </details>
+        <details>
+          <summary>وزني على الحد بالظبط، آخد إيه؟</summary>
+          <div class="a">خد الأكبر. القصة واسعة من تحت، والأكبر بيقع أنضف من الضيق.</div>
+        </details>
+        <details>
+          <summary>المقاس بيتغير بعد الغسيل؟</summary>
+          <div class="a">الخامة معالجة ضد الوبر والانكماش، فالمقاس بيفضل زي ما هو لو غسلتها بالمقلوب على برنامج هادي.</div>
+        </details>
+      </div>
+
+      <p class="page-note">الشحن 80 ج.م لكل محافظات مصر، والدفع كاش عند الاستلام.</p>
       <div class="cta-row"><a class="btn btn-primary" href="product.html">اطلب الآن</a></div>
     </div>
   </section>
@@ -142,7 +194,7 @@
         <a href="index.html">الرئيسية</a>
         <a href="product.html">المنتجات</a>
         <a href="cart.html">السلة</a>
-        <a href="shipping-returns.html">التوصيل والاستبدال</a>
+        <a href="shipping-returns.html">الشحن والدفع</a>
         <a href="checkout.html">كمّل الطلب</a>
       </div>
       <div class="foot-col">
@@ -155,7 +207,6 @@
       <span>© <span data-year>2026</span> X-SUIT STORE — كل الحقوق محفوظة.</span>
       <span class="latin">Made in Egypt</span>
     </div>
-    <div class="foot-owner"><span dir="ltr">X-SUIT STORE is owned by Nady Ahmed</span></div>
   </div>
 </footer>
 <script src="assets/js/data.js?v=20261226b"></script>
