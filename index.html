@@ -448,6 +448,45 @@
 
 
 
+  <style>
+  /* ---- سكشن الفيديو (ريل القطعة) ---- */
+  .xs-reel{display:grid;gap:clamp(18px,3vw,40px);align-items:center}
+  @media(min-width:820px){.xs-reel{grid-template-columns:1fr 300px;gap:clamp(32px,4vw,64px);max-width:1020px;margin-inline:auto}}
+  .xs-reel-frame{width:100%;max-width:320px;margin-inline:auto;border-radius:20px;overflow:hidden;border:1px solid var(--line-white);background:#000;box-shadow:0 24px 60px -30px rgba(0,0,0,.9);order:-1}
+  @media(min-width:820px){.xs-reel-frame{order:0;max-width:300px;margin-inline:0}}
+  .xs-reel-frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000}
+  .xs-reel-body h2{font-size:clamp(1.45rem,4.2vw,2.3rem);line-height:1.25;margin:0 0 10px;font-weight:600;letter-spacing:-.01em}
+  .xs-reel-body h2 em{font-style:normal;color:var(--gold)}
+  .xs-reel-body>p{margin:0 0 clamp(16px,2.5vw,22px);color:var(--muted);font-size:.94rem;line-height:1.9;max-width:52ch}
+  .xs-reel-list{list-style:none;margin:0 0 clamp(18px,3vw,26px);padding:0;display:grid;gap:10px}
+  .xs-reel-list li{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;line-height:1.85;color:var(--muted)}
+  .xs-reel-list b{color:#f4f1ea;font-weight:600}
+  .xs-reel-list i{color:var(--gold);font-style:normal;flex:0 0 auto;margin-top:1px}
+  </style>
+
+  <section class="xs-sec" id="reel" aria-label="شوف القطعة في فيديو">
+    <div class="wrap">
+      <div class="xs-reel">
+        <div class="xs-reel-body reveal">
+          <h2>شوف <em>الحركة</em></h2>
+          <p>١٨ ثانية من الفيديو: القصة وهي ماشية، الخط الأبيض على الجنب، والخامة من قريب.</p>
+          <ul class="xs-reel-list">
+            <li><i>—</i><div><b>القصة وايد ليج</b> واسعة من تحت ومريحة في الحركة.</div></li>
+            <li><i>—</i><div><b>الخط الأبيض</b> على الجنب وفي الأكمام هو اللي بيحدد الشكل.</div></li>
+            <li><i>—</i><div><b>الخامة ميلتون سفنجي قطن لايت</b>، ضد الوبر والانكماش.</div></li>
+            <li><i>—</i><div><b>٤ ألوان و٣ مقاسات</b>: 885 ج.م + شحن 80 ج.م، والدفع عند الاستلام.</div></li>
+          </ul>
+          <a class="btn btn-primary" href="product.html">شوف القطعة</a>
+        </div>
+        <div class="xs-reel-frame reveal" data-d="1">
+          <video controls playsinline preload="none" muted loop poster="assets/img/reel-poster.jpg" aria-label="فيديو طقم وايد ليج — X-SUIT STORE">
+            <source src="media/suit-reel-web.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="xs-sec" id="how">
     <div class="wrap">
       <div class="xs-head">
