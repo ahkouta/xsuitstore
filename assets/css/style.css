@@ -1121,3 +1121,48 @@ body.drawer-open,body.search-open{overflow:hidden}
 .wish-del{border:0;background:transparent;color:var(--gold);font-size:.76rem;padding:8px 4px;
   text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 .wish-del:hover{color:#e8d3a3}
+
+/* ============ COD badge + buy now + FAQ + bundle + search suggestions ============ */
+.pdp-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cod-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(198,165,91,.10);color:#e6d3a8;font-size:.74rem;font-weight:700;line-height:1}
+.cod-badge svg{width:15px;height:15px;flex:none;color:var(--gold)}
+.cod-badge--soft{border-color:var(--line-white);background:rgba(255,255,255,.03);color:var(--muted)}
+.cod-badge--soft svg{color:var(--muted)}
+.buy-now{width:100%;margin-bottom:10px}
+.sticky-buy .sb-cod{font-size:.6rem;color:var(--gold);font-style:normal;line-height:1.5;white-space:nowrap}
+.sum-cod{margin-bottom:14px}
+
+/* أسئلة شائعة */
+.faq{border-top:1px solid var(--line-white);margin-top:8px}
+.faq .acc-panel>div a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+
+/* اشتري معاه */
+.bundle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,18px)}
+@media(min-width:820px){.bundle-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bundle-card{display:flex;flex-direction:column;background:linear-gradient(180deg,#0d1013,#090b0d);border:1px solid var(--line-white);border-radius:var(--r);overflow:hidden;transition:border-color .4s var(--ease)}
+.bundle-card:hover{border-color:var(--line)}
+.bundle-media{position:relative;aspect-ratio:849/1130;overflow:hidden;background:#0c0e11}
+.bundle-media img{width:100%;height:100%;object-fit:cover}
+.bundle-body{display:flex;flex-direction:column;gap:6px;padding:12px 12px 14px}
+.bundle-name{font-size:.8rem;font-weight:700;display:flex;align-items:center;gap:7px}
+.bundle-name i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(255,255,255,.25);flex:none}
+.bundle-price{font-family:var(--serif);font-size:1rem;color:var(--ink)}
+.bundle-price small{font-family:var(--ar);font-size:.68rem;color:var(--gold);font-weight:700;margin-inline-start:2px}
+.bundle-add{margin-top:6px;width:100%;font-size:.76rem;padding:9px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:rgba(198,165,91,.08);color:var(--gold);font-weight:700;transition:background .3s,color .3s}
+.bundle-add:hover{background:var(--gold);color:#0a0a0a}
+.bundle-add:disabled{opacity:.6;cursor:default}
+
+/* اقتراحات البحث */
+.search-results{display:flex;flex-direction:column;gap:2px}
+.search-results a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:var(--r-sm);font-size:.9rem;color:var(--ink);transition:background .25s}
+.search-results a:hover,.search-results a.on{background:rgba(198,165,91,.10);color:var(--gold)}
+.search-results .sr-tag{margin-inline-start:auto;font-size:.62rem;letter-spacing:.06em;color:var(--muted-2);border:1px solid var(--line-white);border-radius:999px;padding:3px 8px;flex:none}
+.search-results a.on .sr-tag{color:var(--gold);border-color:var(--line)}
+.search-results .sr-more{color:var(--muted);font-size:.8rem;padding:8px 12px}
+
+/* بحث: من غير × بتاع المتصفح، ونتايج طويلة بتسكرول جوه نفسها */
+.search-form input::-webkit-search-cancel-button,
+.search-form input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.search-results{max-height:min(58vh,420px);overflow:auto;padding-bottom:4px}
+/* شارة الدفع عند الاستلام في ملخص السلة: على أول السطر */
+.sum-cod{display:flex;width:max-content;margin-inline:0 auto}

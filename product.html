@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/img/favicon.png" sizes="180x180">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/tajawal-6.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=20261227a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261227c">
 <meta property="og:type" content="product">
 <meta property="og:title" content="بوكس فيت وايد ليج — X-SUIT STORE">
 <meta property="og:image" content="assets/img/product-navy.jpg">
@@ -154,6 +154,11 @@
       </div>
       <p class="pdp-sub">طقم جاكيت وبنطلون، قصة وايد ليج، وخامة ميلتون سفنجي قطن لايت ضد الوبر والانكماش.</p>
 
+      <div class="pdp-badges">
+        <span class="cod-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/></svg> الدفع عند الاستلام</span>
+        <span class="cod-badge cod-badge--soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg> شحن 80 ج.م لكل المحافظات</span>
+      </div>
+
       <div class="pdp-price">
         <span class="price-num">885</span>
         <span class="cur">ج.م</span>
@@ -185,13 +190,18 @@
         </div>
       </div>
 
+      <button class="btn btn-primary buy-now" id="buyNow" type="button">
+        اشتري دلوقتي
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+
       <div class="buy-row" id="buyRow">
         <div class="qty">
           <button type="button" id="qtyMinus" aria-label="تقليل الكمية">−</button>
           <span id="qtyVal">1</span>
           <button type="button" id="qtyPlus" aria-label="زيادة الكمية">+</button>
         </div>
-        <button class="btn btn-primary" id="addBtn" type="button">
+        <button class="btn btn-ghost" id="addBtn" type="button">
           ضيفه للسلة
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         </button>
@@ -209,20 +219,20 @@
 
       <p class="pdp-policy"><a href="shipping-returns.html">التوصيل والاستبدال — كل التفاصيل</a></p>
 
-      <div class="acc">
-        <div class="acc-item">
-          <button class="acc-btn" type="button" data-acc>الخامة والتفاصيل<span class="plus"></span></button>
-          <div class="acc-panel"><div><b>ميلتون سفنجي قطن لايت</b>، ضد الوبر والانكماش. جاكيت بسحاب وكابوشون، بنطلون بحزام مطاطي وجراب، وقصة واسعة من تحت.</div></div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="bundle" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal">
+          <span class="section-num">02</span>
+          <h2 class="h2" style="margin-top:10px">اشتري <em>معاه</em></h2>
         </div>
-        <div class="acc-item">
-          <button class="acc-btn" type="button" data-acc>المقاسات والوزن<span class="plus"></span></button>
-          <div class="acc-panel"><div><b>L</b> من 50 لـ 70 كجم · <b>XL</b> من 70 لـ 85 كجم · <b>XXL</b> من 85 لـ 100 كجم. بين مقاسين؟ خد الأكبر.</div></div>
-        </div>
-        <div class="acc-item">
-          <button class="acc-btn" type="button" data-acc>الشحن والدفع<span class="plus"></span></button>
-          <div class="acc-panel"><div>شحن <b>80 ج.م</b> على الطلب، والدفع <b>عند الاستلام</b>. بتكتب بياناتك، وبنكلمك على رقمك ونأكد.</div></div>
-        </div>
+        <p class="lead reveal" data-d="1">نفس القطعة بلون تاني. اختار مقاسك فوق وضيف اللون اللي عاجبك على طول.</p>
       </div>
+      <div class="bundle-grid" id="bundleGrid"></div>
     </div>
   </section>
 
@@ -242,29 +252,17 @@
           <li><b>القطع</b><span>جاكيت + بنطلون</span></li>
         </ul>
         <div style="margin-top:24px">
-          <a class="btn btn-primary" href="#buyRow">ضيفه للسلة</a>
+          <a class="btn btn-ghost" href="#sizesRow">اختار مقاسك</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="reveal">
-          <span class="section-num">04</span>
-          <h2 class="h2" style="margin-top:10px">نفس المقاس، <em>لون تاني</em></h2>
-        </div>
-        <p class="lead reveal" data-d="1">دوس على اللون وشوفه عليه على طول.</p>
-      </div>
-      <div class="grid-products" id="collection-grid"></div>
-    </div>
-  </section>
   <section class="sec" id="sizes" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
         <div class="reveal">
-          <span class="section-num">05</span>
+          <span class="section-num">04</span>
           <h2 class="h2" style="margin-top:10px">المقاسات</h2>
         </div>
         <p class="lead reveal" data-d="1">المقاس بالوزن. بين مقاسين؟ خد الأكبر، القصة واسعة أصلاً.</p>
@@ -280,6 +278,44 @@
         </table>
       </div>
       <div class="cta-row" style="margin-top:26px"><a class="btn btn-ghost" href="sizes.html">دليل المقاسات بالتفصيل</a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal">
+          <span class="section-num">05</span>
+          <h2 class="h2" style="margin-top:10px">أسئلة <em>شائعة</em></h2>
+        </div>
+        <p class="lead reveal" data-d="1">كل اللي بيتسأل قبل الطلب، في مكان واحد.</p>
+      </div>
+      <div class="acc faq">
+        <div class="acc-item">
+          <button class="acc-btn" type="button" data-acc>بدفع إزاي؟<span class="plus"></span></button>
+          <div class="acc-panel"><div>كاش <b>عند الاستلام</b>. مفيش دفع أونلاين ومفيش مقدم، بتدفع لما الطلب يوصلك في إيدك.</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" type="button" data-acc>الشحن بكام؟<span class="plus"></span></button>
+          <div class="acc-panel"><div>شحن <b>80 ج.م</b> على الطلب، مرة واحدة مهما كان عدد القطع، وبنشحن لكل محافظات مصر.</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" type="button" data-acc>الطلب بيوصل إمتى؟<span class="plus"></span></button>
+          <div class="acc-panel"><div>أول ما الطلب يتسجل، بنكلمك على رقمك نأكد الطلب والعنوان، وبنحدد معاك ميعاد التوصيل في نفس المكالمة. مفيش طلب بيطلع من غير تأكيد.</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" type="button" data-acc>أعرف مقاسي إزاي؟<span class="plus"></span></button>
+          <div class="acc-panel"><div>المقاس بالوزن: <b>L</b> من 50 لـ 70 كجم، <b>XL</b> من 70 لـ 85 كجم، <b>XXL</b> من 85 لـ 100 كجم. لو بين مقاسين، خد الأكبر — القصة واسعة أصلاً. <a href="sizes.html">دليل المقاسات بالتفصيل</a></div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" type="button" data-acc>لو المقاس مش مريح؟<span class="plus"></span></button>
+          <div class="acc-panel"><div>كلّمنا. القطعة تكون بحالتها زي ما وصلتك، وإحنا نرتب معاك <b>الاستبدال أو الإرجاع</b>. بنحتاج رقم الطلب، وصورة سريعة للقطعة لو فيها عيب. <a href="shipping-returns.html">التوصيل والاستبدال</a></div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" type="button" data-acc>أقدر أعدّل أو ألغي الطلب؟<span class="plus"></span></button>
+          <div class="acc-panel"><div>أي تعديل في <b>مكالمة التأكيد</b> قبل ما الطلب يتشحن، أو ابعتلنا رقم الطلب من <a href="contact.html">صفحة التواصل</a>.</div></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -303,6 +339,7 @@
   <div class="sb-price">
     <b>885 ج.م</b>
     <span id="stickyColor">أسود</span>
+    <em class="sb-cod">دفع عند الاستلام</em>
   </div>
   <button class="btn btn-primary" id="stickyAdd" type="button">ضيفه للسلة</button>
 </div>
@@ -342,6 +379,6 @@
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/app.js?v=20261227a"></script>
+<script src="assets/js/app.js?v=20261227b"></script>
 </body>
 </html>

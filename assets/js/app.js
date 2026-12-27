@@ -474,6 +474,7 @@
       if (moveImage !== false) setImage(p.colors.indexOf(c));
       const sb = $("#stickyColor");
       if (sb) sb.textContent = c.name;
+      if (typeof renderBundle === "function") renderBundle();
       const pw = $("#pdpWish");
       if (pw) {
         pw.dataset.wish = c.id;
@@ -541,6 +542,49 @@
     }
     $("#addBtn") && $("#addBtn").addEventListener("click", (e) => addToCart(e.currentTarget));
     $("#stickyAdd") && $("#stickyAdd").addEventListener("click", (e) => { addToCart(e.currentTarget); });
+
+    /* اشتري دلوقتي: بيضيف المقاس واللون المختارين وبيمشي على صفحة الطلب */
+    $("#buyNow") && $("#buyNow").addEventListener("click", () => {
+      if (!requireSize()) return;
+      Cart.add(p.id, state.color, state.size, state.qty);
+      location.href = "checkout.html";
+    });
+
+    /* اشتري معاه: باقي الألوان، وبياخد نفس المقاس اللي اختاره فوق */
+    function renderBundle() {
+      const grid = $("#bundleGrid");
+      if (!grid) return;
+      grid.replaceChildren();
+      p.colors
+        .filter((c) => c.id !== state.color)
+        .forEach((c) => {
+          const card = document.createElement("article");
+          card.className = "bundle-card reveal";
+          card.innerHTML =
+            '<div class="bundle-media"><img src="' + (c.card || c.img) + '.webp" alt="' + p.name + " — " + c.name + '" loading="lazy" width="620" height="710"></div>' +
+            '<div class="bundle-body">' +
+            '<span class="bundle-name"><i style="background:' + c.hex + '"></i>' + c.name + "</span>" +
+            '<span class="bundle-price">' + fmt(p.price) + " <small>" + CFG.currency + "</small></span>" +
+            '<button class="bundle-add" type="button" data-add-color="' + c.id + '">ضيفه للسلة</button>' +
+            "</div>";
+          grid.appendChild(card);
+        });
+    }
+    renderBundle();
+    const bundleGrid = $("#bundleGrid");
+    if (bundleGrid) {
+      bundleGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-add-color]");
+        if (!btn) return;
+        if (!requireSize()) return;
+        Cart.add(p.id, btn.dataset.addColor, state.size, 1);
+        const name = (p.colors.find((c) => c.id === btn.dataset.addColor) || {}).name || "";
+        toast("ضفت " + name + " للسلة");
+        btn.textContent = "في السلة ✓";
+        btn.disabled = true;
+        setTimeout(() => { btn.textContent = "ضيفه للسلة"; btn.disabled = false; }, 1600);
+      });
+    }
     $$("[data-acc]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const item = btn.closest(".acc-item");
@@ -1410,31 +1454,112 @@
     if (searchBtn && overlay) searchBtn.addEventListener("click", () => (overlay.classList.contains("open") ? closeSearch() : openSearch()));
     $$("[data-search-close]").forEach((b) => b.addEventListener("click", closeSearch));
 
-    /* بحث بسيط: بيفلتر الاقتراحات، والإنتر يوديك للمجموعة */
-    const pool = hints.map((a) => ({ el: a, text: (a.textContent || "").trim(), href: a.getAttribute("href") }));
+    /* بحث باقتراحات: بيدوّر في المنتج والألوان والمقاسات وصفحات المتجر */
+    const norm = (t) =>
+      String(t || "")
+        .replace(/[\u064B-\u0652\u0640]/g, "")
+        .replace(/[أإآٱ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+
+    function buildPool() {
+      const out = [];
+      const p = PRODUCTS[0];
+      if (p) {
+        out.push({ text: p.name + " — " + p.sub, label: "المنتج", href: "product.html" });
+        p.colors.forEach((c) => out.push({ text: p.name + " — " + c.name, label: "لون", href: "product.html?color=" + c.id }));
+        p.sizes.forEach((z) => out.push({ text: "مقاس " + z.label + " — " + z.weight, label: "مقاس", href: "sizes.html" }));
+        out.push({ text: "الخامة والتفاصيل — " + p.material, label: "تفاصيل", href: "product.html#details" });
+        out.push({ text: "أسئلة شائعة — الدفع والشحن والاستبدال", label: "أسئلة", href: "product.html#faq" });
+      }
+      [
+        { text: "المقاسات والوزن", label: "صفحة", href: "sizes.html" },
+        { text: "التوصيل والاستبدال", label: "صفحة", href: "shipping-returns.html" },
+        { text: "الحكاية — عن البراند", label: "صفحة", href: "about.html" },
+        { text: "تواصل معانا", label: "صفحة", href: "contact.html" },
+        { text: "السلة", label: "صفحة", href: "cart.html" },
+        { text: "المجموعة — كل الألوان", label: "صفحة", href: "index.html#collection" }
+      ].forEach((x) => out.push(x));
+      out.forEach((x) => { x.n = norm(x.text); });
+      return out;
+    }
+    const pool = buildPool();
+    let active = -1;
+    let shown = [];
+
     const render = (q) => {
       if (!results) return;
-      const term = q.trim();
-      if (!term) { results.hidden = true; results.replaceChildren(); hints.forEach((a) => (a.style.display = "")); return; }
-      hints.forEach((a) => (a.style.display = "none"));
-      const hits = pool.filter((p) => p.text.includes(term) || p.text.replace(/[أإآ]/g, "ا").includes(term.replace(/[أإآ]/g, "ا")));
+      const term = norm(q);
+      active = -1;
       results.replaceChildren();
+      if (!term) {
+        shown = [];
+        results.hidden = true;
+        hints.forEach((a) => (a.style.display = ""));
+        return;
+      }
+      hints.forEach((a) => (a.style.display = "none"));
+      const words = term.split(" ").filter(Boolean);
+      const hits = pool
+        .map((item) => {
+          if (!words.every((w) => item.n.indexOf(w) >= 0)) return null;
+          const rank = item.n.indexOf(term) === 0 ? 0 : item.n.indexOf(term) > 0 ? 1 : 2;
+          return { item, rank };
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.rank - b.rank || a.item.n.length - b.item.n.length)
+        .slice(0, 7)
+        .map((h) => h.item);
+
+      shown = hits;
       if (!hits.length) {
         const d = document.createElement("p");
         d.className = "search-empty";
-        d.textContent = "مفيش نتايج — جرّب «المنتج» أو «المقاسات».";
+        d.textContent = "مفيش نتايج — جرّب «كحلي» أو «مقاس» أو «الشحن».";
         results.appendChild(d);
-      } else {
-        hits.forEach((h) => {
-          const a = document.createElement("a");
-          a.href = h.href; a.textContent = h.text; results.appendChild(a);
-        });
+        results.hidden = false;
+        return;
       }
+      hits.forEach((h, i) => {
+        const a = document.createElement("a");
+        a.href = h.href;
+        a.dataset.i = i;
+        a.innerHTML = "<span>" + h.text + '</span><span class="sr-tag">' + h.label + "</span>";
+        results.appendChild(a);
+      });
+      const more = document.createElement("a");
+      more.href = "index.html#collection";
+      more.className = "sr-more";
+      more.textContent = "شوف المجموعة كلها";
+      results.appendChild(more);
       results.hidden = false;
     };
-    if (input) input.addEventListener("input", () => render(input.value));
+
+    const mark = () => {
+      $$("a[data-i]", results).forEach((a) => a.classList.toggle("on", Number(a.dataset.i) === active));
+    };
+
+    if (input) {
+      input.addEventListener("input", () => render(input.value));
+      input.addEventListener("keydown", (e) => {
+        if (!shown.length) return;
+        if (e.key === "ArrowDown") { e.preventDefault(); active = Math.min(shown.length - 1, active + 1); mark(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); active = Math.max(0, active - 1); mark(); }
+        else if (e.key === "Enter" && active >= 0) { e.preventDefault(); closeSearch(); location.href = shown[active].href; }
+      });
+    }
+    if (results) results.addEventListener("click", (e) => { if (e.target.closest("a")) closeSearch(); });
+
     const form = $(".search-form");
-    if (form) form.addEventListener("submit", (e) => { e.preventDefault(); closeSearch(); location.href = "index.html#collection"; });
+    if (form) form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const first = shown[active >= 0 ? active : 0];
+      closeSearch();
+      location.href = first ? first.href : "index.html#collection";
+    });
 
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
