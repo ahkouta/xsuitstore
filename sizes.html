@@ -9,6 +9,14 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/css/style.css?v=20261227i">
 <style>
+.wf{margin:22px 0 6px;padding:18px;border:1px solid var(--line-white);border-radius:var(--r-sm);background:var(--bg-2)}
+.wf label{display:block;font-size:.88rem;margin-bottom:12px;color:var(--ink)}
+.wf input[type=range]{width:100%;accent-color:var(--gold);height:26px}
+.wf-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:10px}
+.wf-w{font-size:.92rem;color:var(--muted)}
+.wf-res{font-size:1.6rem;font-weight:700;color:var(--gold);line-height:1}
+.wf-note{font-size:.8rem;color:var(--muted-2);min-height:1.3em;margin:8px 0 0}
+.wf .btn{margin-top:14px}
 .sz-steps{display:grid;gap:10px;margin:16px 0 10px}
 .sz-step{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line-white);border-radius:var(--r-sm);background:var(--bg-2);padding:14px 16px}
 .sz-step .sz-n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);color:var(--gold);display:grid;place-items:center;font-size:.82rem;font-weight:600}
@@ -144,6 +152,17 @@
         <div class="size-row"><span>XXL</span><span>85 – 100 كجم</span></div>
       </div>
 
+      <div class="wf" id="finder">
+        <label for="wRange">حرّك المؤشر على وزنك، والمقاس هيظهر على طول</label>
+        <input id="wRange" type="range" min="40" max="120" step="1" value="65" aria-describedby="wNote">
+        <div class="wf-row">
+          <span class="wf-w" id="wVal">65 كجم</span>
+          <span class="wf-res" id="wSize" aria-live="polite">L</span>
+        </div>
+        <p class="wf-note" id="wNote"></p>
+        <a class="btn btn-primary" href="product.html">روح للقطعة واختار المقاس</a>
+      </div>
+
       <h2 class="h3">ليه المقاس بالوزن؟</h2>
       <p>لأن القصة وايد ليج واسعة من تحت، اللي بيفرق في اللبس هو عرض الجسم أكتر من الطول. والوزن أسهل حاجة تعرفها من غير شريط قياس، وبيشتغل مع القصة دي أحسن من الأرقام.</p>
 
@@ -213,5 +232,31 @@
 <script src="assets/js/data.js?v=20261226b"></script>
 <script src="assets/js/config.js?v=20261226b"></script>
 <script src="assets/js/app.js?v=20261227b"></script>
+<script>
+(function () {
+  var r = document.getElementById('wRange');
+  if (!r) return;
+  var out = document.getElementById('wVal'),
+      res = document.getElementById('wSize'),
+      note = document.getElementById('wNote');
+  function sizeOf(w) {
+    if (w < 70) return 'L';
+    if (w < 85) return 'XL';
+    return 'XXL';
+  }
+  function update() {
+    var w = Number(r.value);
+    out.textContent = w + ' كجم';
+    res.textContent = sizeOf(w);
+    var n = '';
+    if (w < 50) n = 'وزنك أقل من أول مقاس عندنا، وأقرب مقاس ليك هو L.';
+    else if (w > 100) n = 'وزنك فوق آخر مقاس عندنا، وأقرب مقاس ليك هو XXL.';
+    else if (w === 70 || w === 85) n = 'وزنك على الحد بالظبط، خد الأكبر.';
+    note.textContent = n;
+  }
+  r.addEventListener('input', update);
+  update();
+})();
+</script>
 </body>
 </html>
