@@ -1473,11 +1473,11 @@
         p.colors.forEach((c) => out.push({ text: p.name + " — " + c.name, label: "لون", href: "product.html?color=" + c.id }));
         p.sizes.forEach((z) => out.push({ text: "مقاس " + z.label + " — " + z.weight, label: "مقاس", href: "sizes.html" }));
         out.push({ text: "الخامة والتفاصيل — " + p.material, label: "تفاصيل", href: "product.html#details" });
-        out.push({ text: "أسئلة شائعة — الدفع والشحن والاستبدال", label: "أسئلة", href: "product.html#faq" });
+        out.push({ text: "أسئلة شائعة — الدفع والشحن", label: "أسئلة", href: "product.html#faq" });
       }
       [
         { text: "المقاسات والوزن", label: "صفحة", href: "sizes.html" },
-        { text: "التوصيل والاستبدال", label: "صفحة", href: "shipping-returns.html" },
+        { text: "الشحن والدفع", label: "صفحة", href: "shipping-returns.html" },
         { text: "الحكاية — عن البراند", label: "صفحة", href: "about.html" },
         { text: "تواصل معانا", label: "صفحة", href: "contact.html" },
         { text: "السلة", label: "صفحة", href: "cart.html" },
