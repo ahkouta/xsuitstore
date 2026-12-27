@@ -8,8 +8,14 @@
 <meta name="theme-color" content="#070b14">
 <style>html,body{background:#070b14;color:#eaf0ff}body{margin:0}</style>
 <link rel="icon" href="assets/img/favicon.png" sizes="180x180">
-<link rel="stylesheet" href="assets/css/style.css?v=20261227d">
+<link rel="stylesheet" href="assets/css/style.css?v=20261227e">
 <link rel="stylesheet" href="assets/css/admin.css?v=20261227c">
+<style>
+.adm-or{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:var(--muted-2);font-size:.76rem}
+.adm-or::before,.adm-or::after{content:"";height:1px;flex:1;background:var(--line-white)}
+.adm-hint{margin:10px 0 0;font-size:.78rem;line-height:1.8;color:var(--muted)}
+.adm-owner-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(198,161,91,.1);font-size:.78rem;color:var(--gold)}
+</style>
 </head>
 <body data-page="admin" class="adm-body">
 
@@ -37,15 +43,18 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
       </span>
       <h1 class="adm-h1">لوحة الطلبات</h1>
-      <p class="adm-lead">دخول محمي بإيميل المتجر والباسورد بتاعه.</p>
+      <p class="adm-lead">دخول محمي بإيميل المتجر. تقدر تدخل بلينك على البريد من غير باسورد.</p>
       <form id="loginForm" novalidate>
         <label class="adm-label" for="adminEmail">الإيميل</label>
         <input class="adm-input" id="adminEmail" type="email" autocomplete="username" placeholder="xsuitstore.official@gmail.com" required>
         <label class="adm-label" for="adminPass">الباسورد</label>
         <input class="adm-input" id="adminPass" type="password" autocomplete="current-password" placeholder="••••••••" required>
         <p class="adm-error" id="loginError" role="alert" hidden></p>
-        <button class="adm-btn" type="submit" id="loginBtn">دخول</button>
+        <button class="adm-btn" type="submit" id="loginBtn">دخول بالباسورد</button>
       </form>
+      <div class="adm-or"><span>أو</span></div>
+      <button class="adm-btn adm-btn-ghost" id="magicBtn" type="button">ابعتلي لينك دخول على البريد</button>
+      <p class="adm-hint" id="magicNote" hidden>بعتنالك لينك على بريد المتجر. افتحه من نفس الجهاز وهتدخل على طول.</p>
       <a class="adm-link" href="index.html">رجوع للمتجر</a>
     </div>
   </section>
@@ -177,7 +186,7 @@
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/app.js?v=20261227d"></script>
-<script src="assets/js/admin.js?v=20261227b"></script>
+<script src="assets/js/app.js?v=20261227e"></script>
+<script src="assets/js/admin.js?v=20261227c"></script>
 </body>
 </html>

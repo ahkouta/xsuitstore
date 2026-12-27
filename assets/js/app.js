@@ -1715,6 +1715,45 @@
   }
 
   /* ---------------- boot ---------------- */
+  /* ---------------- وضع صاحب المتجر ----------------
+     بيظهر بس لو فيه جلسة دخول صالحة لصاحب المتجر، وبيتأكد من الداتابيز
+     بسؤال مسموح لصاحب المتجر فقط. الزائر مابيشوفش أي حاجة. */
+  function initOwnerMode() {
+    const KEY = "xsuit_admin_session";
+    const db = CFG.db || {};
+    if (!db.url || !db.anonKey) return;
+    let sess = null;
+    try { sess = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) { return; }
+    if (!sess || !sess.access_token) return;
+    const base = String(db.url).replace(/\/$/, "");
+    fetch(base + "/rest/v1/orders?select=id&limit=1", {
+      headers: { apikey: db.anonKey, Authorization: "Bearer " + sess.access_token }
+    }).then(function (res) {
+      if (!res.ok) { sessionStorage.removeItem(KEY); return; }
+      paintOwnerBar(sess);
+    }).catch(function () {});
+  }
+
+  function paintOwnerBar(sess) {
+    if (document.getElementById("ownerBar")) return;
+    const bar = document.createElement("div");
+    bar.id = "ownerBar";
+    bar.className = "owner-bar";
+    bar.innerHTML =
+      '<span class="ob-dot" aria-hidden="true"></span>' +
+      '<span class="ob-txt">انت داخل كصاحب المتجر</span>' +
+      '<a class="ob-admin" href="admin.html">لوحة المتجر</a>' +
+      '<button class="ob-out" type="button">خروج</button>';
+    document.body.appendChild(bar);
+    document.body.classList.add("owner-mode");
+    bar.querySelector(".ob-out").addEventListener("click", function () {
+      sessionStorage.removeItem(KEY);
+      document.body.classList.remove("owner-mode");
+      bar.remove();
+      if (window.XSUIT_toast) window.XSUIT_toast("خرجت من وضع صاحب المتجر");
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     const page = document.body.dataset.page;
     paintBadge();
@@ -1741,6 +1780,7 @@
     initParallax();
     initTilt();
     initTransitions();
+    initOwnerMode();
     boot();
     document.addEventListener("cart:change", paintTotals);
   });

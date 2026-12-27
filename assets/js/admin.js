@@ -93,8 +93,59 @@
     return data;
   }
 
+  /* لينك دخول على البريد: مفيش باسورد بيتولد ولا بيتخزن */
+  async function sendMagicLink(email) {
+    const res = await fetch(base() + "/auth/v1/otp", {
+      method: "POST",
+      headers: { apikey: DB.anonKey, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: email,
+        create_user: false,
+        options: { email_redirect_to: location.origin + "/admin" }
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.msg || data.error_description || "مقدرناش نبعت اللينك");
+    return true;
+  }
+
+  /* بعد ما يدوس على اللينك، Supabase بيرجع التوكن في الهاش */
+  function consumeHashSession() {
+    const h = location.hash || "";
+    if (h.indexOf("access_token=") < 0) return false;
+    const p = new URLSearchParams(h.replace(/^#/, ""));
+    const at = p.get("access_token");
+    if (!at) return false;
+    let email = "";
+    try {
+      const payload = JSON.parse(atob(at.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+      email = payload.email || "";
+    } catch (e) {}
+    saveSession({ access_token: at, refresh_token: p.get("refresh_token") || "", email: email, at: Date.now() });
+    history.replaceState(null, "", location.pathname);
+    return true;
+  }
+
+  async function refreshSession(s) {
+    if (!s || !s.refresh_token) return null;
+    const res = await fetch(base() + "/auth/v1/token?grant_type=refresh_token", {
+      method: "POST",
+      headers: { apikey: DB.anonKey, "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh_token: s.refresh_token })
+    });
+    if (!res.ok) return null;
+    const d = await res.json().catch(() => null);
+    if (!d || !d.access_token) return null;
+    saveSession({ access_token: d.access_token, refresh_token: d.refresh_token || s.refresh_token, email: (d.user && d.user.email) || s.email, at: Date.now() });
+    return d.access_token;
+  }
+
   async function loadOrders() {
-    const res = await api("/rest/v1/" + table() + "?select=*&order=created_at.desc&limit=500");
+    let res = await api("/rest/v1/" + table() + "?select=*&order=created_at.desc&limit=500");
+    if (res.status === 401 || res.status === 403) {
+      const fresh = await refreshSession(session());
+      if (fresh) res = await api("/rest/v1/" + table() + "?select=*&order=created_at.desc&limit=500");
+    }
     if (res.status === 401 || res.status === 403) {
       saveSession(null);
       throw new Error("auth");
@@ -440,6 +491,31 @@
     }
   }
 
+  function bindMagic() {
+    const btn = $("#magicBtn");
+    if (!btn) return;
+    btn.addEventListener("click", async () => {
+      const emailEl = $("#adminEmail");
+      const note = $("#magicNote");
+      const err = $("#loginError");
+      const email = (emailEl && emailEl.value.trim()) || "xsuitstore.official@gmail.com";
+      if (emailEl && !emailEl.value.trim()) emailEl.value = email;
+      if (err) err.hidden = true;
+      btn.disabled = true;
+      const old = btn.textContent;
+      btn.textContent = "بيبعت…";
+      try {
+        await sendMagicLink(email);
+        if (note) { note.textContent = "بعتنا لينك دخول على " + email + ". افتحه من نفس الجهاز وهتدخل على طول."; note.hidden = false; }
+      } catch (ex) {
+        if (err) { err.textContent = ex.message; err.hidden = false; }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = old;
+      }
+    });
+  }
+
   function bindLogin() {
     const form = $("#loginForm");
     if (!form) return;
@@ -477,6 +553,8 @@
       return;
     }
     bindLogin();
+    bindMagic();
+    consumeHashSession();
     const s = session();
     if (s && s.access_token) {
       show("dashBox");
