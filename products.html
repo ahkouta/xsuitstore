@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كل المنتجات — X-SUIT STORE</title>
+<meta name="description" content="كل منتجات X-SUIT STORE في مكان واحد: 12 ترنج وأطقم أوفر سايز بألوان ومقاسات مختلفة، والدفع عند الاستلام.">
+<meta name="theme-color" content="#08090b">
+<style>html,body{background:#08090b;color:#f4f1ea}body{margin:0}</style>
+<link rel="icon" href="assets/img/favicon.png" sizes="180x180">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/tajawal-6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bodonimoda-15.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/product-navy-card.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="assets/css/style.css?v=20261228b">
+<style>
+/* ============================================================
+   X-SUIT — بلوكات الرئيسية (ثقة / خطوات الطلب / أسئلة شائعة)
+   ملف مستقل عشان مايتعارضش مع style.css
+   ============================================================ */
+
+.xs-sec{position:relative;z-index:2;padding-block:clamp(52px,6.5vw,92px);border-top:1px solid var(--line-soft)}
+.xs-head{display:flex;flex-direction:column;gap:10px;margin-bottom:clamp(22px,3vw,36px)}
+.xs-head h2{font-size:clamp(1.45rem,4.2vw,2.3rem);line-height:1.25;margin:0;font-weight:600;letter-spacing:-.01em}
+.xs-head p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.9;max-width:56ch}
+
+/* ---------- شريط الثقة ---------- */
+.xs-trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:900px){.xs-trust{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.xs-trust a{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:15px 14px;border:1px solid var(--line-white);border-radius:var(--r-sm);
+  background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0));
+  text-decoration:none;color:inherit;
+  transition:border-color .35s var(--ease),transform .35s var(--ease)
+}
+.xs-trust a:hover{border-color:var(--line);transform:translateY(-2px)}
+.xs-trust .ic{
+  flex:0 0 auto;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid var(--line);color:var(--gold)
+}
+.xs-trust .ic svg{width:17px;height:17px}
+.xs-trust b{display:block;font-size:.88rem;font-weight:600;margin-bottom:4px;line-height:1.5}
+.xs-trust em{display:block;font-style:normal;font-size:.76rem;color:var(--muted);line-height:1.7}
+
+/* ---------- خطوات الطلب ---------- */
+.xs-steps{display:grid;gap:12px}
+@media(min-width:820px){.xs-steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.xs-step{
+  position:relative;padding:20px 16px 18px;
+  border:1px solid var(--line-white);border-radius:var(--r-sm);
+  background:linear-gradient(180deg,var(--bg-2),#090b0d)
+}
+.xs-step .n{display:block;font-family:var(--ar);font-size:1.02rem;font-weight:600;letter-spacing:.14em;line-height:1;color:var(--gold);margin-bottom:12px}
+.xs-step b{display:block;font-size:.96rem;margin-bottom:7px;line-height:1.5}
+.xs-step p{margin:0;color:var(--muted);font-size:.83rem;line-height:1.85}
+.xs-step .tag{display:inline-block;margin-top:13px;font-size:.71rem;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+
+.xs-sizes{display:grid;gap:10px;margin-bottom:14px}
+@media(min-width:700px){.xs-sizes{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+.xs-size{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:16px 18px;border:1px solid var(--line-white);border-radius:var(--r-sm);background:var(--bg-2)}
+.xs-size .sz{font-family:var(--ar);font-weight:700;font-size:1.05rem;color:var(--gold);letter-spacing:.08em}
+.xs-size .wt{font-size:.9rem;color:var(--muted)}
+
+/* ---------- أسئلة شائعة ---------- */
+.xs-faq{display:grid;gap:9px;max-width:880px}
+.xs-faq details{border:1px solid var(--line-white);border-radius:var(--r-sm);background:var(--bg-2);overflow:hidden}
+.xs-faq details[open]{border-color:var(--line)}
+.xs-faq summary{
+  cursor:pointer;list-style:none;padding:15px 16px;font-size:.93rem;font-weight:600;
+  display:flex;align-items:center;justify-content:space-between;gap:14px
+}
+.xs-faq summary::-webkit-details-marker{display:none}
+.xs-faq summary::after{content:"+";color:var(--gold);font-size:1.15rem;line-height:1;transition:transform .3s var(--ease)}
+.xs-faq details[open] summary::after{transform:rotate(45deg)}
+.xs-faq .a{padding:0 16px 16px;color:var(--muted);font-size:.86rem;line-height:1.95}
+.xs-faq .a a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line)}
+.xs-more{margin-top:16px;font-size:.85rem;color:var(--muted)}
+.xs-more a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line)}
+
+/* ---------- فوتر بأربع أعمدة ---------- */
+@media(min-width:820px){.foot-grid--four{grid-template-columns:1.4fr 1fr 1fr 1fr!important}}
+.foot-col--help a{display:block}
+</style>
+<link rel="canonical" href="https://xsuitstore.pages.dev/products">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="X-SUIT STORE">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://xsuitstore.pages.dev/products">
+<meta property="og:title" content="كل المنتجات — X-SUIT STORE">
+<meta property="og:description" content="كل منتجات X-SUIT STORE في مكان واحد: 12 ترنج وأطقم أوفر سايز بألوان ومقاسات مختلفة، والدفع عند الاستلام.">
+<meta property="og:image" content="https://xsuitstore.pages.dev/assets/img/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="X-SUIT STORE — قصة واحدة، أربع ألوان، ودفع عند الاستلام">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="كل المنتجات — X-SUIT STORE">
+<meta name="twitter:image" content="https://xsuitstore.pages.dev/assets/img/share-card.jpg">
+<meta name="twitter:image:alt" content="X-SUIT STORE — قصة واحدة، أربع ألوان، ودفع عند الاستلام">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {"@type": "CollectionPage", "@id": "https://xsuitstore.pages.dev/products#page", "name": "كل المنتجات — X-SUIT STORE", "url": "https://xsuitstore.pages.dev/products"},
+  {"@type": "BreadcrumbList", "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://xsuitstore.pages.dev/"},
+    {"@type": "ListItem", "position": 2, "name": "المنتجات", "item": "https://xsuitstore.pages.dev/products"}]}
+ ]
+}
+</script>
+<noscript><style>.hero-title span>i,.reveal{opacity:1!important;transform:none!important;animation:none!important}.hero-logo{display:none!important}</style></noscript>
+</head>
+<body data-page="products">
+<a class="skip-link" href="#main">تخطي للمحتوى</a>
+
+
+<header class="site-head" id="head">
+  <div class="head-inner">
+    <button class="icon-btn head-menu" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="navDrawer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7.5h16"/><path d="M4 12h16"/><path d="M4 16.5h10"/></svg>
+    </button>
+    <nav class="head-nav" aria-label="أقسام المتجر">
+      <a href="products.html">المنتجات</a>
+      <a href="sizes.html">المقاسات</a>
+      <a href="about.html">الحكاية</a>
+      <a href="faq.html">الأسئلة</a>
+      <a href="contact.html">تواصل</a>
+    </nav>
+    <a class="brand" href="index.html" aria-label="X-SUIT STORE — الرئيسية">
+      <img src="assets/img/logo-street-gold.svg" alt="X-SUIT STORE" width="120" height="44" data-fallback="assets/img/logo-street-gold.png">
+    </a>
+    <div class="head-actions">
+      <button class="icon-btn head-search" id="searchBtn" type="button" aria-label="بحث" aria-expanded="false" aria-controls="searchOverlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/></svg>
+      </button>
+      <button class="icon-btn head-wish" id="wishBtn" type="button" aria-label="قائمة الأمنيات" aria-expanded="false" aria-controls="wishDrawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2s-7.2-4.4-7.2-9.3A4.2 4.2 0 0 1 12 8.4a4.2 4.2 0 0 1 7.2 2.5c0 4.9-7.2 9.3-7.2 9.3Z"/></svg>
+        <span class="cart-count wish-count" data-wish-count>0</span>
+      </button>
+      <a class="icon-btn head-cart" href="cart.html" aria-label="سلة المشتريات">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="cart-count" data-cart-count>0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="nav-drawer" id="navDrawer" aria-hidden="true">
+  <button class="drawer-scrim" type="button" data-drawer-close aria-label="إغلاق"></button>
+  <nav class="drawer-panel" aria-label="التنقل الرئيسي">
+    <div class="drawer-top">
+      <span class="drawer-label">القائمة</span>
+      <button class="icon-btn drawer-x" type="button" data-drawer-close aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-links">
+      <a href="index.html" aria-current="page">الرئيسية</a>
+      <a href="index.html#collections">المجموعة</a>
+      <a href="products.html">المنتجات</a>
+      <a href="sizes.html">المقاسات</a>
+      <a href="about.html">الحكاية</a>
+      <a href="contact.html">تواصل</a>
+      <a href="cart.html">السلة</a>
+    </div>
+    <a class="btn btn-primary drawer-cta" href="product.html">اطلب الآن</a>
+    <div class="drawer-foot">
+      <a class="icon-btn" href="https://www.instagram.com/xsuitstore/" target="_blank" rel="noopener" aria-label="انستجرام">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      </a>
+      <a class="icon-btn" href="https://www.facebook.com/xsuitstore/" target="_blank" rel="noopener" aria-label="فيسبوك">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M14 9V7.5A1.5 1.5 0 0 1 15.5 6H17V3h-2.5A4.5 4.5 0 0 0 10 7.5V9H8v3h2v9h4v-9h2.2l.8-3Z"/></svg>
+      </a>
+    </div>
+  </nav>
+</div>
+
+<div class="nav-drawer wish-drawer" id="wishDrawer" aria-hidden="true">
+  <button class="drawer-scrim" type="button" data-wish-close aria-label="إغلاق"></button>
+  <aside class="drawer-panel" aria-label="قائمة الأمنيات">
+    <div class="drawer-top">
+      <span class="drawer-label">قائمة الأمنيات</span>
+      <button class="icon-btn drawer-x" type="button" data-wish-close aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="wish-list" data-wish-list></div>
+    <p class="wish-empty" data-wish-empty>لسه مفيش حاجة محفوظة. دوس على القلب اللي في أي لون وهو هيفضل هنا.</p>
+    <a class="wish-cta" href="index.html#collection">شوف القطع</a>
+  </aside>
+</div>
+
+<div class="search-overlay" id="searchOverlay" aria-hidden="true">
+  <div class="search-inner">
+    <form class="search-form" role="search" autocomplete="off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر على المنتج أو المقاس…" aria-label="بحث في الموقع">
+      <button class="search-x" type="button" data-search-close aria-label="إغلاق البحث">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+    </form>
+    <div class="search-hints">
+      <a href="product.html">بوكس فيت وايد ليج</a>
+      <a href="sizes.html">المقاسات والوزن</a>
+      <a href="product.html#details">الخامة والتفاصيل</a>
+      <a href="cart.html">السلة</a>
+    </div>
+    <div class="search-results" data-search-results hidden></div>
+  </div>
+</div>
+
+<main id="main">
+  <div class="page-top wrap">
+    <div class="crumbs">
+      <a href="index.html">الرئيسية</a><span>/</span>
+      <span style="color:var(--ink)">المنتجات</span>
+    </div>
+  </div>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal">
+          <span class="kicker">كل المنتجات</span>
+          <h1 class="h2" style="margin-top:10px">المجموعة <em>كاملة</em></h1>
+        </div>
+        <p class="lead reveal" data-d="1">كل قطعة بألوانها ومقاساتها وسعرها. ادخل على القطعة اللي عاجبتك وشوف التفاصيل.</p>
+      </div>
+      <div class="grid-products" id="catalog-grid"></div>
+      <ul class="catalog-note reveal" data-d="2" style="margin-top:26px">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/></svg> الدفع عند الاستلام</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg> شحن 80 ج.م لكل طلب</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> بنكلمك نأكد الطلب قبل الشحن</li>
+      </ul>
+      <div class="catalog-help reveal" data-d="2">
+        <div>
+          <h2 class="h3" style="margin:0 0 6px">محتاج مساعدة تختار؟</h2>
+          <p class="lead" style="margin:0">لو محتار بين مقاسين أو عايز تعرف تفاصيل قطعة، كلّمنا وهنساعدك.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-ghost" href="sizes.html">دليل المقاسات</a>
+          <a class="btn btn-ghost" href="contact.html">تواصل معانا</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div class="foot-grid foot-grid--four">
+      <div class="foot-brand">
+        <img src="assets/img/logo.webp" alt="X-SUIT STORE" width="64" height="64">
+        <p>X-SUIT STORE — قصة واحدة، أربع ألوان، ودفع عند الاستلام.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/xsuitstore/" target="_blank" rel="noopener" aria-label="انستجرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+          <a href="https://www.facebook.com/xsuitstore/" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1Z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>المتجر</h4>
+        <a href="index.html">الرئيسية</a>
+        <a href="products.html">المنتجات</a>
+        <a href="cart.html">السلة</a>
+        <a href="shipping-returns.html">الشحن والدفع</a>
+        <a href="faq.html">الأسئلة الشائعة</a>
+        <a href="checkout.html">كمّل الطلب</a>
+      </div>
+      <div class="foot-col foot-col--help">
+        <h4>المساعدة</h4>
+        <a href="sizes.html">دليل المقاسات</a>
+        <a href="shipping-returns.html">الشحن والدفع</a>
+        <a href="faq.html">الأسئلة الشائعة</a>
+        <a href="index.html#faq">أسئلة شائعة</a>
+        <a href="privacy.html">الخصوصية</a>
+        <a href="terms.html">الشروط</a>
+        <a href="contact.html">تواصل معانا</a>
+      </div>
+      <div class="foot-col">
+        <h4>تواصل</h4>
+        <a href="https://www.instagram.com/xsuitstore/" target="_blank" rel="noopener">انستجرام · <bdi dir="ltr">@xsuitstore</bdi></a>
+        <a href="https://www.facebook.com/xsuitstore/" target="_blank" rel="noopener">فيسبوك · <bdi dir="ltr">facebook.com/xsuitstore</bdi></a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> X-SUIT STORE — كل الحقوق محفوظة.</span>
+      <span class="latin">Made in Egypt</span>
+    </div>
+    <div class="foot-owner"><span dir="ltr">X-SUIT STORE is owned by Nady Ahmed</span></div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js?v=20261227b"></script>
+</body>
+</html>
