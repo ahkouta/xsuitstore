@@ -16,6 +16,14 @@
   const KEY = "xsuit_cart_v1";
   const product = (id) => PRODUCTS.find((p) => p.id === id);
   const colorOf = (p, id) => (p ? p.colors.find((c) => c.id === id) || p.colors[0] : null);
+  const PAGE = (p) => (p && p.page) || "product.html";
+  const colorOwner = (id) => {
+    for (let i = 0; i < PRODUCTS.length; i++) {
+      const c = PRODUCTS[i].colors.find((x) => x.id === id);
+      if (c) return { p: PRODUCTS[i], c: c };
+    }
+    return null;
+  };
 
   function readCart() {
     try {
@@ -76,8 +84,7 @@
     try {
       const raw = JSON.parse(localStorage.getItem(WKEY) || "[]");
       if (!Array.isArray(raw)) return [];
-      const p = PRODUCTS[0];
-      return raw.filter((id) => p && p.colors.some((c) => c.id === id));
+      return raw.filter((id) => !!colorOwner(id));
     } catch (e) { return []; }
   }
   function writeWish(ids) {
@@ -138,14 +145,14 @@
     const list = $("[data-wish-list]");
     if (!list) return;
     const empty = $("[data-wish-empty]");
-    const p = PRODUCTS[0];
     const rows = ids.map((id) => {
-      const c = p && p.colors.find((x) => x.id === id);
-      if (!c) return "";
+      const own = colorOwner(id);
+      if (!own) return "";
+      const p = own.p, c = own.c;
       return (
         '<div class="wish-item">' +
         '<img src="' + (c.card || c.img) + '.webp" alt="' + p.name + " " + c.name + '" loading="lazy">' +
-        '<span><b><a href="product.html?color=' + id + '">' + p.name + " — " + c.name + "</a></b>" +
+        '<span><b><a href="' + PAGE(p) + '?color=' + id + '">' + p.name + " — " + c.name + "</a></b>" +
         '<small class="wish-price">' + money(p.price) + "</small></span>" +
         '<button class="wish-del" type="button" data-wish-remove="' + id + '">شيله</button>' +
         "</div>"
@@ -397,7 +404,7 @@
   /* ---------------- product grid ---------------- */
   function renderGrid() {
     const grid = $("#collection-grid");
-    const p = PRODUCTS[0];
+    const p = product("3049") || PRODUCTS[0];
     if (grid && p) {
       const off = p.compare ? Math.round((1 - p.price / p.compare) * 100) : 0;
       grid.innerHTML = p.colors
@@ -430,6 +437,40 @@
     }
   }
 
+  /* ---------------- صفحة كل المنتجات ---------------- */
+  function initProductsPage() {
+    const grid = $("#catalog-grid");
+    if (!grid) return;
+    grid.innerHTML = PRODUCTS.map((p, i) => {
+      const c0 = p.colors[0];
+      const chips = p.colors
+        .map((c) => '<i style="background:' + c.hex + '" title="' + c.name + '"></i>')
+        .join("");
+      return `
+        <article class="card reveal" data-d="${i + 1}" style="--c:${c0.hex}">
+          <a class="card-link" href="${PAGE(p)}" aria-label="${p.name}"></a>
+          <span class="card-colorbar" aria-hidden="true"></span>
+          <div class="card-media">
+            ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ""}
+            <img src="${c0.card || c0.img}.webp" alt="${p.name}" loading="lazy" width="620" height="710">
+          </div>
+          <div class="card-body">
+            <span class="card-code">موديل ${p.code}</span>
+            <h2 class="card-title">${p.name}</h2>
+            <p class="card-sub">${p.sub}</p>
+            <div class="catalog-chips" aria-label="${p.colors.length} ألوان">${chips}</div>
+            <p class="catalog-meta">${p.colors.length} ألوان · مقاسات ${p.sizes[0].label} — ${p.sizes[p.sizes.length - 1].label}</p>
+            <div class="card-foot">
+              <span class="card-price">${fmt(p.price)} <small>${CFG.currency}</small></span>
+              <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+            </div>
+            <a class="card-cta" href="${PAGE(p)}">اطلب</a>
+          </div>
+        </article>`;
+    }).join("");
+    $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
+  }
+
   function initHome() {
     renderGrid();
     $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
@@ -437,12 +478,59 @@
 
   /* ---------------- product ---------------- */
   function initProduct() {
-    const p = PRODUCTS[0];
-    if (!p) return;
     const params = new URLSearchParams(location.search);
+    const p = product(document.body.dataset.product || params.get("p")) || PRODUCTS[0];
+    if (!p) return;
     const startColor = p.colors.some((c) => c.id === params.get("color")) ? params.get("color") : p.colors[0].id;
 
     const state = { color: startColor, size: null, qty: 1, idx: Math.max(0, p.colors.findIndex((c) => c.id === startColor)) };
+
+    /* ---- كل حاجة في الصفحة بتترسم من بيانات المنتج ---- */
+    const swWrap = $(".swatches");
+    if (swWrap) {
+      swWrap.replaceChildren();
+      p.colors.forEach((c) => {
+        const b = document.createElement("button");
+        b.className = "swatch";
+        b.type = "button";
+        b.dataset.color = c.id;
+        b.setAttribute("aria-label", c.name);
+        b.innerHTML = '<i style="background:' + c.hex + '"></i><span>' + c.name + "</span>";
+        swWrap.appendChild(b);
+      });
+    }
+    const sizeWrap = $("#sizesRow");
+    if (sizeWrap) {
+      sizeWrap.replaceChildren();
+      p.sizes.forEach((z) => {
+        const b = document.createElement("button");
+        b.className = "size-btn";
+        b.type = "button";
+        b.dataset.size = z.id;
+        b.innerHTML = "<b>" + z.label + "</b>" + (z.weight ? "<span>" + z.weight + "</span>" : "");
+        sizeWrap.appendChild(b);
+      });
+    }
+    const thumbWrap = $("#galThumbs");
+    if (thumbWrap) {
+      thumbWrap.replaceChildren();
+      p.gallery.forEach((g) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", g.alt);
+        b.innerHTML = '<img src="' + (g.thumb || g.card || g.img) + '.webp" alt="' + g.alt + '" loading="lazy">';
+        thumbWrap.appendChild(b);
+      });
+    }
+    const pNum = $(".price-num");
+    if (pNum) pNum.textContent = fmt(p.price);
+    const pNote = $(".price-note");
+    if (pNote) pNote.innerHTML = "شحن " + fmt(CFG.shippingFlat) + " ج.م لكل طلب<br>الإجمالي بيظهر في السلة";
+    const sbPrice = $(".sb-price b");
+    if (sbPrice) sbPrice.textContent = money(p.price);
+    const gv = $("#galVideo");
+    if (gv && !p.video) gv.remove();
+
 
     const main = $("#galMain");
     const layers = main ? $$("img", main) : [];
@@ -471,7 +559,7 @@
       $$(".swatch").forEach((s) => s.classList.toggle("on", s.dataset.color === c.id));
       const nameEl = $("#colorName");
       if (nameEl) nameEl.textContent = c.name;
-      if (moveImage !== false) setImage(p.colors.indexOf(c));
+      if (moveImage !== false && p.gallery[p.colors.indexOf(c)]) setImage(p.colors.indexOf(c));
       const sb = $("#stickyColor");
       if (sb) sb.textContent = c.name;
       if (typeof renderBundle === "function") renderBundle();
@@ -573,6 +661,8 @@
         });
     }
     renderBundle();
+    const bundleSec = $("#bundle");
+    if (bundleSec && (!p.gallery || p.gallery.length < 2)) bundleSec.remove();
     const bundleGrid = $("#bundleGrid");
     if (bundleGrid) {
       bundleGrid.addEventListener("click", (e) => {
@@ -1469,14 +1559,15 @@
 
     function buildPool() {
       const out = [];
-      const p = PRODUCTS[0];
-      if (p) {
-        out.push({ text: p.name + " — " + p.sub, label: "المنتج", href: "product.html" });
-        p.colors.forEach((c) => out.push({ text: p.name + " — " + c.name, label: "لون", href: "product.html?color=" + c.id }));
-        p.sizes.forEach((z) => out.push({ text: "مقاس " + z.label + " — " + z.weight, label: "مقاس", href: "sizes.html" }));
-        out.push({ text: "الخامة والتفاصيل — " + p.material, label: "تفاصيل", href: "product.html#details" });
-        out.push({ text: "أسئلة شائعة — الدفع والشحن", label: "أسئلة", href: "product.html#faq" });
-      }
+      PRODUCTS.forEach((p) => {
+        const pg = PAGE(p);
+        out.push({ text: p.name + " — " + p.sub, label: "المنتج", href: pg });
+        p.colors.forEach((c) => out.push({ text: p.name + " — " + c.name, label: "لون", href: pg + "?color=" + c.id }));
+        p.sizes.forEach((z) => out.push({ text: p.name + " — مقاس " + z.label + (z.weight ? " — " + z.weight : ""), label: "مقاس", href: pg + "#sizesRow" }));
+        if (p.material) out.push({ text: "الخامة والتفاصيل — " + p.material, label: "تفاصيل", href: pg + "#details" });
+      });
+      out.push({ text: "كل المنتجات", label: "المتجر", href: "products.html" });
+      out.push({ text: "أسئلة شائعة — الدفع والشحن", label: "أسئلة", href: "faq.html" });
       [
         { text: "المقاسات والوزن", label: "صفحة", href: "sizes.html" },
         { text: "الشحن والدفع", label: "صفحة", href: "shipping-returns.html" },
@@ -1769,6 +1860,7 @@
     initScrollTop();
     window.addEventListener("scroll", onScrollHead, { passive: true });
     if (page === "home") initHome();
+    if (page === "products") initProductsPage();
     if (page === "product") { initProduct(); renderGrid(); initReviews(); initGalVideo(); }
     if (page === "cart") initCart();
     if (page === "checkout") initCheckout();
