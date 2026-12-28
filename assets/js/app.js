@@ -530,6 +530,17 @@
     if (sbPrice) sbPrice.textContent = money(p.price);
     const gv = $("#galVideo");
     if (gv && !p.video) gv.remove();
+    function paintColorNote() {
+      const el = $("#galColorNote");
+      if (!el) return;
+      const c = colorOf(p, state.color);
+      const idx = p.colors.indexOf(c);
+      const hasPhoto = !!(p.gallery && p.gallery[idx] && p.gallery.length >= p.colors.length);
+      if (hasPhoto) { el.hidden = true; el.textContent = ""; return; }
+      el.hidden = false;
+      el.textContent = "اللون المختار: " + c.name + " — صورة اللون لسه مش متاحة";
+    }
+    paintColorNote();
 
 
     const main = $("#galMain");
@@ -560,6 +571,7 @@
       const nameEl = $("#colorName");
       if (nameEl) nameEl.textContent = c.name;
       if (moveImage !== false && p.gallery[p.colors.indexOf(c)]) setImage(p.colors.indexOf(c));
+      paintColorNote();
       const sb = $("#stickyColor");
       if (sb) sb.textContent = c.name;
       if (typeof renderBundle === "function") renderBundle();
