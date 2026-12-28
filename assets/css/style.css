@@ -1455,3 +1455,46 @@ code{background:rgba(16,16,16,.06)!important;color:var(--gold)!important}
 /* hero card: frame matches the photo ratio so the model shows head to foot */
 .hero-product .media-frame{aspect-ratio:620/710!important;max-height:none!important;background:#eceae3!important}
 .hero-product .media-frame img{object-fit:cover!important;object-position:center top!important}
+
+
+/* ================= P0 motion + conversion additions ================= */
+/* 04 — scroll progress bar (2px gold line) */
+.scroll-bar{position:fixed;inset-block-start:0;inset-inline-start:0;width:100%;height:2px;
+  transform-origin:right center;transform:scaleX(0);z-index:200;
+  background:linear-gradient(90deg,#b7955c,#e8d3a3);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.scroll-bar{transition:none}}
+
+/* 01 — hero entrance, staggered (image stays untouched) */
+@keyframes xsRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero h1,.hero .hero-sub,.hero .btn{animation:xsRise .6s cubic-bezier(.22,1,.36,1) both}
+.hero h1{animation-delay:.05s}
+.hero .hero-sub{animation-delay:.16s}
+.hero .btn{animation-delay:.28s}
+.hero .btn:nth-of-type(2){animation-delay:.36s}
+@media (prefers-reduced-motion:reduce){.hero h1,.hero .hero-sub,.hero .btn{animation:none}}
+
+/* 05 — header shrinks and goes glassy after 48px */
+.site-head{transition:padding .3s var(--ease),background .3s,border-color .3s,box-shadow .3s}
+.site-head.small{padding-block:6px!important}
+.site-head.small .brand img{height:34px!important}
+.site-head.small{background:rgba(247,246,242,.72)!important;background-image:none!important;
+  backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);
+  border-bottom-color:rgba(16,16,16,.10)!important;box-shadow:0 8px 24px -22px rgba(0,0,0,.5)!important}
+@media (prefers-reduced-motion:reduce){.site-head{transition:none}}
+
+/* floating WhatsApp — hidden until a real number is configured */
+.wa-float{position:fixed;inset-block-end:18px;inset-inline-end:16px;z-index:150;display:inline-flex;
+  align-items:center;gap:9px;padding:11px 15px;border-radius:999px;background:#25d366;color:#fff;
+  font-size:.82rem;font-weight:700;text-decoration:none;box-shadow:0 12px 26px -12px rgba(0,0,0,.45);
+  transform:translateY(14px);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
+.wa-float.on{opacity:1;transform:none;pointer-events:auto}
+.wa-float svg{width:20px;height:20px;flex:0 0 auto}
+.wa-float:hover{background:#1fb857}
+@media (max-width:520px){.wa-float span{display:none}.wa-float{padding:13px;inset-block-end:14px;inset-inline-end:14px}}
+
+/* delivery time table (rendered only when real times are configured) */
+.delivery-table{margin-block-start:clamp(18px,3vw,26px);border:1px solid rgba(16,16,16,.12);border-radius:10px;overflow:hidden;background:#fff}
+.delivery-table table{width:100%;border-collapse:collapse;font-size:.88rem}
+.delivery-table th,.delivery-table td{padding:11px 14px;text-align:start;border-bottom:1px solid rgba(16,16,16,.08)}
+.delivery-table tr:last-child td{border-bottom:0}
+.delivery-table th{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:rgba(198,165,91,.05)}

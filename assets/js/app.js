@@ -124,6 +124,94 @@
   }
   window.XSUIT_toast = toast;
 
+  /* ---------------- P0: scroll progress bar ---------------- */
+  (function scrollBar(){
+    const bar = document.createElement("div");
+    bar.className = "scroll-bar";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    let ticking = false;
+    const paint = () => {
+      const d = document.documentElement;
+      const max = d.scrollHeight - d.clientHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, d.scrollTop / max)) : 0;
+      bar.style.transform = "scaleX(" + p + ")";
+      ticking = false;
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+    paint();
+  })();
+
+  /* ---------------- P0: header shrink + glass ---------------- */
+  (function headShrink(){
+    const h = document.getElementById("head");
+    if (!h) return;
+    let last = 0;
+    addEventListener("scroll", () => {
+      const y = scrollY;
+      if ((y > 48) !== (last > 48)) h.classList.toggle("small", y > 48);
+      last = y;
+    }, { passive: true });
+  })();
+
+  /* ---------------- P0: numbers count up once ---------------- */
+  (function counters(){
+    const els = $$("[data-count]");
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window) || reduce) {
+      els.forEach((el) => { el.textContent = (+el.dataset.count).toLocaleString("ar-EG") + (el.dataset.suffix || ""); });
+      return;
+    }
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target, to = +el.dataset.count, suffix = el.dataset.suffix || "";
+      const t0 = performance.now(), dur = 900;
+      const step = (t) => {
+        const p = Math.min(1, (t - t0) / dur);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString("ar-EG") + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }), { threshold: 0.5 });
+    els.forEach((el) => io.observe(el));
+  })();
+
+  /* ---------------- P0: floating WhatsApp ----------------
+     TODO(Nady): حط رقم واتساب بالصيغة الدولية بدون + (مثال: 201150985510).
+     طول ما الرقم فاضي الزرار مش بيظهر خالص — مفيش رقم وهمي على الموقع. */
+  const WA_NUMBER = "";
+  const WA_TEXT = "أهلاً X-SUIT 👋 عندي سؤال على المقاس";
+  (function waFloat(){
+    if (!WA_NUMBER) return;
+    const a = document.createElement("a");
+    a.className = "wa-float";
+    a.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(WA_TEXT);
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.setAttribute("aria-label", "كلّمنا واتساب");
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.5-.7-2.6-1.8-3.3-3.2-.2-.3 0-.5.1-.6.2-.2.5-.6.6-.8.1-.2.1-.4 0-.6-.1-.2-.7-1.7-.9-2.1-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.4 1.9.8 2.6.8 3.5.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4z"/><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span>كلّمنا واتساب</span>';
+    document.body.appendChild(a);
+    const show = () => {
+      const p = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      a.classList.toggle("on", p > 0.25);
+    };
+    addEventListener("scroll", show, { passive: true });
+    show();
+  })();
+
+  /* ---------------- delivery time table (needs real times) ----------------
+     TODO(Nady): املا المواعيد الحقيقية هنا. طول ما القايمة فاضية الجدول مش بيظهر. */
+  const DELIVERY_TIMES = [];
+  (function deliveryTable(){
+    if (!DELIVERY_TIMES.length) return;
+    const host = document.querySelector("[data-delivery-table]");
+    if (!host) return;
+    const rows = DELIVERY_TIMES.map((r) => '<tr><td>' + r.area + '</td><td>' + r.time + '</td><td>' + r.cost + '</td></tr>').join("");
+    host.innerHTML = '<div class="delivery-table"><table><thead><tr><th>المنطقة</th><th>وقت التوصيل</th><th>الشحن</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  })();
+
+
   /* ---------------- header + cart badge ---------------- */
   const head = $("#head");
   function paintBadge() {
