@@ -7,7 +7,7 @@
   --bg-3:#101317;
   --ink:#f4f1ea;
   --muted:#a3a5a8;
-  --muted-2:#71757a;
+  --muted-2:#83878d;
   --gold:#c6a15b;
   --gold-2:#c6a15b;
   --line:rgba(198,165,106,.22);
@@ -1199,3 +1199,18 @@ section[hidden]{display:none !important}
 /* الأقسام اللي جوه صفحة المنتج: مفيش فراغ ميت بينها */
 #styling{padding-block-end:0}
 #sizes{padding-block-start:clamp(28px,3.6vw,44px)}
+
+/* ============ وصولية: فوكس واضح، تخطي للمحتوى، مساحات لمس ============ */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--gold);outline-offset:3px
+}
+.skip-link{
+  position:fixed;inset-inline-start:14px;inset-block-start:-80px;z-index:9999;
+  background:var(--gold);color:#0b0d10;font-weight:700;font-size:.88rem;
+  padding:11px 18px;border-radius:10px;text-decoration:none;
+  transition:inset-block-start .22s var(--ease)
+}
+.skip-link:focus{inset-block-start:14px;outline:2px solid #0b0d10;outline-offset:2px}
+@media (max-width:820px){
+  .icon-btn{min-width:44px;min-height:44px}
+}
