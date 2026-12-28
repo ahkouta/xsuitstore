@@ -441,7 +441,12 @@
   function initProductsPage() {
     const grid = $("#catalog-grid");
     if (!grid) return;
-    grid.innerHTML = PRODUCTS.map((p, i) => {
+    const tools = $("#catalog-tools");
+    const state = { size: "all", sort: "default" };
+    const allSizes = [];
+    PRODUCTS.forEach((p) => p.sizes.forEach((z) => { if (allSizes.indexOf(z.label) < 0) allSizes.push(z.label); }));
+
+    const cardHTML = (p, i) => {
       const c0 = p.colors[0];
       const chips = p.colors
         .map((c) => '<i style="background:' + c.hex + '" title="' + c.name + '"></i>')
@@ -467,7 +472,44 @@
             <a class="card-cta" href="${PAGE(p)}">اطلب</a>
           </div>
         </article>`;
-    }).join("");
+    };
+
+    function paint() {
+      let list = PRODUCTS.filter((p) => state.size === "all" || p.sizes.some((z) => z.label === state.size));
+      if (state.sort === "price-asc") list = list.slice().sort((a, b) => a.price - b.price);
+      if (state.sort === "price-desc") list = list.slice().sort((a, b) => b.price - a.price);
+      grid.innerHTML = list.map(cardHTML).join("");
+      const count = $("#catalog-count");
+      if (count) count.textContent = list.length + " منتج";
+      if (tools) {
+        $$("[data-size]", tools).forEach((b) => {
+          const on = b.dataset.size === state.size;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+    }
+
+    if (tools && !tools.dataset.ready) {
+      tools.dataset.ready = "1";
+      tools.innerHTML = '<div class="tool-row">' +
+        '<div class="tool-group"><span class="tool-label">المقاس</span><div class="tool-chips">' +
+        ["all"].concat(allSizes).map((z) => '<button class="chip-btn" type="button" data-size="' + z + '" aria-pressed="false">' + (z === "all" ? "الكل" : z) + "</button>").join("") +
+        '</div></div>' +
+        '<div class="tool-group tool-group--sort"><label class="tool-label" for="catalogSort">الترتيب</label>' +
+        '<select id="catalogSort"><option value="default">الافتراضي</option><option value="price-asc">الأرخص الأول</option><option value="price-desc">الأغلى الأول</option></select></div>' +
+        '</div><p class="catalog-count" id="catalog-count"></p>';
+      tools.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-size]");
+        if (!b) return;
+        state.size = b.dataset.size;
+        paint();
+      });
+      tools.addEventListener("change", (e) => {
+        if (e.target.id === "catalogSort") { state.sort = e.target.value; paint(); }
+      });
+    }
+    paint();
     $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
   }
 
@@ -479,8 +521,7 @@
   /* ---------------- product ---------------- */
   function initProduct() {
     const params = new URLSearchParams(location.search);
-    const fromPath = (location.pathname.match(/product-(\d+)/) || [])[1];
-    const p = product(fromPath || document.body.dataset.product || params.get("p")) || PRODUCTS[0];
+    const p = product(document.body.dataset.product || params.get("p")) || PRODUCTS[0];
     if (!p) return;
     const startColor = p.colors.some((c) => c.id === params.get("color")) ? params.get("color") : p.colors[0].id;
 
