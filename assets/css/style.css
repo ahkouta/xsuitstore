@@ -1452,6 +1452,6 @@ code{background:rgba(16,16,16,.06)!important;color:var(--gold)!important}
 .gal-main:hover img{animation-play-state:paused}
 @keyframes xsSlowZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
 @media(prefers-reduced-motion:reduce){.gal-main img{animation:none}}
-/* hero card: show the whole photo, never crop */
-.hero-product .media-frame{background:#eceae3!important}
-.hero-product .media-frame img{object-fit:contain!important;object-position:center center!important}
+/* hero card: frame matches the photo ratio so the model shows head to foot */
+.hero-product .media-frame{aspect-ratio:620/710!important;max-height:none!important;background:#eceae3!important}
+.hero-product .media-frame img{object-fit:cover!important;object-position:center top!important}
