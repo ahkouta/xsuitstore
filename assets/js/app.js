@@ -3,6 +3,7 @@
    ============================================================ */
 (function () {
   "use strict";
+  /* deploy-path marker: pushed via branch merge, no downtime */
 
   const CFG = window.XSUIT_CONFIG;
   const PRODUCTS = window.XSUIT_PRODUCTS;
