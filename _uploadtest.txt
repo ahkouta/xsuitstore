@@ -1,2 +1,0 @@
-test A line one
-test A line two
