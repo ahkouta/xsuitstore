@@ -1231,3 +1231,4 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   border:1px solid var(--line);border-radius:2px;color:var(--gold);font-size:.88rem;font-weight:700;
   text-decoration:none;transition:background .3s,color .3s,border-color .3s}
 .card-cta:hover{background:rgba(198,165,91,.1);color:var(--gold-2,#e3c98a)}
+.gal-color{margin:8px 0 0;font-size:.78rem;color:var(--muted-2);letter-spacing:.02em}
