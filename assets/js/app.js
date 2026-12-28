@@ -405,37 +405,127 @@
   /* ---------------- product grid ---------------- */
   function renderGrid() {
     const grid = $("#collection-grid");
-    const p = product("3049") || PRODUCTS[0];
-    if (grid && p) {
-      const off = p.compare ? Math.round((1 - p.price / p.compare) * 100) : 0;
-      grid.innerHTML = p.colors
-        .map((c, i) => {
-          const saved = Wish.has(c.id);
-          return `
-        <article class="card reveal" data-d="${i + 1}" data-tilt="4" style="--c:${c.hex}">
-          <a class="card-link" href="product.html?color=${c.id}" aria-label="${p.name} — ${c.name}"></a>
-          <span class="card-colorbar" aria-hidden="true"></span>
-          <div class="card-media">
-            <span class="card-tag">${c.name}</span>
-            ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ""}
-            ${off > 0 ? `<span class="sticker" aria-label="خصم ${off}%">-${off}%<small>خصم</small></span>` : ""}
-            <img src="${c.card || c.img}.webp" alt="${p.name} باللون ${c.name}" loading="lazy" width="620" height="710">
-            <button class="wish-btn${saved ? " on" : ""}" type="button" data-wish="${c.id}" aria-pressed="${saved ? "true" : "false"}" aria-label="احفظ ${c.name} في قائمة الأمنيات">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.2-4.4-7.2-9.3A4.2 4.2 0 0 1 12 8.4a4.2 4.2 0 0 1 7.2 2.5c0 4.9-7.2 9.3-7.2 9.3Z"/></svg>
-            </button>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">${p.name} — ${c.name}</h3>
-            <p class="card-sub">${p.sub}</p>
-            <div class="card-foot">
-              <span class="card-price">${fmt(p.price)} <small>${CFG.currency}</small></span>
-              <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
-            </div>
-          </div>
-        </article>`;
-        })
-        .join("");
+    if (!grid) return;
+    const c0Of = (p) => p.colors[0];
+    grid.className = "rack-track";
+    grid.innerHTML = PRODUCTS.map((p, i) => {
+      const c0 = c0Of(p);
+      return '<article class="rack-item" data-d="' + (i + 1) + '" style="--c:' + c0.hex + '">' +
+        '<a class="rack-hang" href="' + PAGE(p) + '" aria-label="' + p.name + '">' +
+        '<img src="' + (c0.card || c0.img) + '.webp" alt="' + p.name + '" loading="lazy" width="620" height="710">' +
+        "</a>" +
+        '<div class="rack-body">' +
+        '<span class="rack-code">موديل ' + p.code + "</span>" +
+        '<h3 class="rack-title">' + p.name + "</h3>" +
+        '<div class="rack-foot"><span class="rack-price">' + fmt(p.price) + " <small>" + CFG.currency + "</small></span>" +
+        '<a class="rack-cta" href="' + PAGE(p) + '">اطلب</a></div>' +
+        "</div></article>";
+    }).join("");
+    const wrap = grid.parentNode;
+    if (wrap && !wrap.querySelector(".rack-rail")) {
+      const rail = document.createElement("div");
+      rail.className = "rack-rail";
+      rail.setAttribute("aria-hidden", "true");
+      wrap.insertBefore(rail, grid);
     }
+    grid.addEventListener("click", (e) => {
+      const item = e.target.closest(".rack-item");
+      if (!item) return;
+      if (e.target.closest("a")) {
+        const on = item.classList.contains("on");
+        if (!on) {
+          e.preventDefault();
+          $$(".rack-item.on", grid).forEach((x) => x.classList.remove("on"));
+          item.classList.add("on");
+        }
+        return;
+      }
+      $$(".rack-item.on", grid).forEach((x) => x.classList.remove("on"));
+      item.classList.add("on");
+    });
+
+    /* كل المنتجات في شبكة تحت الحاملة — كل حاجة ظاهرة من غير سحب */
+    let allGrid = $("#collection-all");
+    if (!allGrid) {
+      allGrid = document.createElement("div");
+      allGrid.className = "grid-products";
+      allGrid.id = "collection-all";
+      grid.parentNode.insertBefore(allGrid, grid.nextSibling);
+    }
+    allGrid.innerHTML = PRODUCTS.map(productCard).join("");
+  }
+
+  /* ---- quick add sheet: works on any page that renders product cards ---- */
+  let quickReady = false;
+  function initQuickSheet() {
+    if (quickReady || !PRODUCTS || !PRODUCTS.length) return;
+    quickReady = true;
+  /* ---- ضيف بسرعة: شيت اختيار اللون والمقاس من غير ما تسيب الصفحة ---- */
+  const qs = document.createElement("div");
+  qs.setAttribute("data-qs", "");
+  qs.style.cssText = "position:fixed;inset:0;z-index:120;display:none";
+  qs.innerHTML =
+    '<div data-qs-close style="position:absolute;inset:0;background:rgba(0,0,0,.62)"></div>' +
+    '<div role="dialog" aria-modal="true" aria-label="ضيف للسلة" style="position:absolute;left:0;right:0;bottom:0;background:#0c0e11;border-top:1px solid rgba(255,255,255,.14);border-radius:16px 16px 0 0;padding:18px 16px 24px;max-height:82vh;overflow:auto;box-shadow:0 -18px 40px rgba(0,0,0,.5)">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">' +
+    '<strong data-qs-title style="font-size:1rem;font-weight:600"></strong>' +
+    '<button type="button" data-qs-close aria-label="اقفل" style="background:none;border:0;color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;padding:4px 6px">×</button></div>' +
+    '<p class="tool-label" style="margin:14px 0 8px">اللون</p>' +
+    '<div data-qs-colors style="display:flex;flex-wrap:wrap;gap:8px"></div>' +
+    '<p class="tool-label" style="margin:16px 0 8px">المقاس</p>' +
+    '<div data-qs-sizes style="display:flex;flex-wrap:wrap;gap:8px"></div>' +
+    '<p data-qs-hint style="margin:14px 0 0;font-size:.78rem;color:var(--muted)">اختار مقاسك الأول.</p>' +
+    '<button type="button" class="btn btn-primary" data-qs-add style="width:100%;margin-top:14px" disabled>ضيفه للسلة</button>' +
+    "</div>";
+  document.body.appendChild(qs);
+  const qsState = { pid: null, color: null, size: null };
+  const qsTitle = $("[data-qs-title]", qs);
+  const qsColors = $("[data-qs-colors]", qs);
+  const qsSizes = $("[data-qs-sizes]", qs);
+  const qsAdd = $("[data-qs-add]", qs);
+  const qsHint = $("[data-qs-hint]", qs);
+  const closeQs = () => { qs.style.display = "none"; };
+  const syncQs = () => {
+    $$("[data-qs-color]", qs).forEach((b) => b.classList.toggle("on", b.dataset.qsColor === qsState.color));
+    $$("[data-qs-size]", qs).forEach((b) => b.classList.toggle("on", b.dataset.qsSize === qsState.size));
+    qsAdd.disabled = !qsState.size;
+    qsHint.textContent = qsState.size ? "دوس ضيفه للسلة وهتلاقيه في السلة." : "اختار مقاسك الأول.";
+  };
+  const openQs = (pid) => {
+    const p = product(pid);
+    if (!p) return;
+    qsState.pid = pid;
+    qsState.color = p.colors[0].id;
+    qsState.size = null;
+    qsTitle.textContent = p.name;
+    qsColors.innerHTML = p.colors.map((c) => '<button class="chip-btn" type="button" data-qs-color="' + c.id + '">' +
+      '<i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + c.hex + ';margin-inline-end:7px;vertical-align:middle"></i>' + c.name + "</button>").join("");
+    qsSizes.innerHTML = p.sizes.map((z) => '<button class="chip-btn" type="button" data-qs-size="' + z.label + '">' + z.label + "</button>").join("");
+    syncQs();
+    qs.style.display = "block";
+    const first = $("[data-qs-size]", qs);
+    if (first) setTimeout(() => first.focus({ preventScroll: true }), 60);
+  };
+  qs.addEventListener("click", (e) => {
+    if (e.target.closest("[data-qs-close]")) return closeQs();
+    const cb = e.target.closest("[data-qs-color]");
+    if (cb) { qsState.color = cb.dataset.qsColor; syncQs(); return; }
+    const sb = e.target.closest("[data-qs-size]");
+    if (sb) { qsState.size = sb.dataset.qsSize; syncQs(); return; }
+    if (e.target.closest("[data-qs-add]")) {
+      if (!qsState.size) return;
+      Cart.add(qsState.pid, qsState.color, qsState.size, 1);
+      toast("اتضاف للسلة — مقاس " + qsState.size);
+      closeQs();
+    }
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && qs.style.display === "block") closeQs(); });
+    document.addEventListener("click", (e) => {
+      const qb = e.target.closest("[data-quick]");
+      if (!qb) return;
+      e.preventDefault();
+      openQs(qb.dataset.quick);
+    });
   }
 
   const productCard = (p, i) => {
@@ -539,69 +629,7 @@
       tools.addEventListener("input", (e) => {
         if (e.target.id === "catalogSearch") { state.q = e.target.value; paint(); }
       });
-      /* ---- ضيف بسرعة: شيت اختيار اللون والمقاس من غير ما تسيب الصفحة ---- */
-      const qs = document.createElement("div");
-      qs.setAttribute("data-qs", "");
-      qs.style.cssText = "position:fixed;inset:0;z-index:120;display:none";
-      qs.innerHTML =
-        '<div data-qs-close style="position:absolute;inset:0;background:rgba(0,0,0,.62)"></div>' +
-        '<div role="dialog" aria-modal="true" aria-label="ضيف للسلة" style="position:absolute;left:0;right:0;bottom:0;background:#0c0e11;border-top:1px solid rgba(255,255,255,.14);border-radius:16px 16px 0 0;padding:18px 16px 24px;max-height:82vh;overflow:auto;box-shadow:0 -18px 40px rgba(0,0,0,.5)">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">' +
-        '<strong data-qs-title style="font-size:1rem;font-weight:600"></strong>' +
-        '<button type="button" data-qs-close aria-label="اقفل" style="background:none;border:0;color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;padding:4px 6px">×</button></div>' +
-        '<p class="tool-label" style="margin:14px 0 8px">اللون</p>' +
-        '<div data-qs-colors style="display:flex;flex-wrap:wrap;gap:8px"></div>' +
-        '<p class="tool-label" style="margin:16px 0 8px">المقاس</p>' +
-        '<div data-qs-sizes style="display:flex;flex-wrap:wrap;gap:8px"></div>' +
-        '<p data-qs-hint style="margin:14px 0 0;font-size:.78rem;color:var(--muted)">اختار مقاسك الأول.</p>' +
-        '<button type="button" class="btn btn-primary" data-qs-add style="width:100%;margin-top:14px" disabled>ضيفه للسلة</button>' +
-        "</div>";
-      document.body.appendChild(qs);
-      const qsState = { pid: null, color: null, size: null };
-      const qsTitle = $("[data-qs-title]", qs);
-      const qsColors = $("[data-qs-colors]", qs);
-      const qsSizes = $("[data-qs-sizes]", qs);
-      const qsAdd = $("[data-qs-add]", qs);
-      const qsHint = $("[data-qs-hint]", qs);
-      const closeQs = () => { qs.style.display = "none"; };
-      const syncQs = () => {
-        $$("[data-qs-color]", qs).forEach((b) => b.classList.toggle("on", b.dataset.qsColor === qsState.color));
-        $$("[data-qs-size]", qs).forEach((b) => b.classList.toggle("on", b.dataset.qsSize === qsState.size));
-        qsAdd.disabled = !qsState.size;
-        qsHint.textContent = qsState.size ? "دوس ضيفه للسلة وهتلاقيه في السلة." : "اختار مقاسك الأول.";
-      };
-      const openQs = (pid) => {
-        const p = product(pid);
-        if (!p) return;
-        qsState.pid = pid;
-        qsState.color = p.colors[0].id;
-        qsState.size = null;
-        qsTitle.textContent = p.name;
-        qsColors.innerHTML = p.colors.map((c) => '<button class="chip-btn" type="button" data-qs-color="' + c.id + '">' +
-          '<i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + c.hex + ';margin-inline-end:7px;vertical-align:middle"></i>' + c.name + "</button>").join("");
-        qsSizes.innerHTML = p.sizes.map((z) => '<button class="chip-btn" type="button" data-qs-size="' + z.label + '">' + z.label + "</button>").join("");
-        syncQs();
-        qs.style.display = "block";
-        const first = $("[data-qs-size]", qs);
-        if (first) setTimeout(() => first.focus({ preventScroll: true }), 60);
-      };
-      qs.addEventListener("click", (e) => {
-        if (e.target.closest("[data-qs-close]")) return closeQs();
-        const cb = e.target.closest("[data-qs-color]");
-        if (cb) { qsState.color = cb.dataset.qsColor; syncQs(); return; }
-        const sb = e.target.closest("[data-qs-size]");
-        if (sb) { qsState.size = sb.dataset.qsSize; syncQs(); return; }
-        if (e.target.closest("[data-qs-add]")) {
-          if (!qsState.size) return;
-          Cart.add(qsState.pid, qsState.color, qsState.size, 1);
-          toast("اتضاف للسلة — مقاس " + qsState.size);
-          closeQs();
-        }
-      });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && qs.style.display === "block") closeQs(); });
       grid.addEventListener("click", (e) => {
-        const qb = e.target.closest("[data-quick]");
-        if (qb) { e.preventDefault(); openQs(qb.dataset.quick); return; }
         if (!e.target.closest("[data-clear-search]")) return;
         state.q = "";
         const inp = $("#catalogSearch");
@@ -672,6 +700,37 @@
     if (sbPrice) sbPrice.textContent = money(p.price);
     const gv = $("#galVideo");
     if (gv && !p.video) gv.remove();
+    /* تلوين صورة المنتج بدرجة لون القماش لما اللون ملوش صورة لوحده */
+    function hexHue(hex) {
+      const h = String(hex || "").replace("#", "");
+      if (h.length !== 6) return null;
+      const r = parseInt(h.slice(0, 2), 16) / 255;
+      const g = parseInt(h.slice(2, 4), 16) / 255;
+      const b = parseInt(h.slice(4, 6), 16) / 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+      const l = (max + min) / 2;
+      if (d < 0.06 || l < 0.10) return null;            /* أبيض/أسود/رمادي فاتح: مفيش تلوين */
+      let hue;
+      if (max === r) hue = ((g - b) / d) % 6;
+      else if (max === g) hue = (b - r) / d + 2;
+      else hue = (r - g) / d + 4;
+      hue = Math.round(hue * 60);
+      if (hue < 0) hue += 360;
+      return { hue: hue, sat: Math.min(1, d / max), light: l };
+    }
+    function tintImage(c) {
+      const img = $(".gal-main img.on") || $(".gal-main img");
+      if (!img) return;
+      const info = hexHue(c && c.hex);
+      const idx = p.colors.indexOf(c);
+      const hasPhoto = !!(p.gallery && p.gallery[idx] && p.gallery.length >= p.colors.length);
+      if (!info || hasPhoto) { img.style.filter = ""; return; }
+      const rot = Math.round(info.hue - 45);
+      const sat = (1.02 + info.sat * 0.45).toFixed(2);
+      const bright = info.light > 0.62 ? 1.06 : info.light < 0.22 ? 0.9 : 1;
+      img.style.filter = "sepia(.18) saturate(" + sat + ") hue-rotate(" + rot + "deg) brightness(" + bright + ")";
+    }
+
     function paintColorNote() {
       const el = $("#galColorNote");
       if (!el) return;
@@ -714,6 +773,7 @@
       if (nameEl) nameEl.textContent = c.name;
       if (moveImage !== false && p.gallery[p.colors.indexOf(c)]) setImage(p.colors.indexOf(c));
       paintColorNote();
+      tintImage(c);
       const sb = $("#stickyColor");
       if (sb) sb.textContent = c.name;
       if (typeof renderBundle === "function") renderBundle();
@@ -2040,8 +2100,8 @@
     initContact();
     initScrollTop();
     window.addEventListener("scroll", onScrollHead, { passive: true });
-    if (page === "home") initHome();
-    if (page === "products") initProductsPage();
+    if (page === "home") { initHome(); initQuickSheet(); }
+    if (page === "products") { initProductsPage(); initQuickSheet(); }
     if (page === "product") { initProduct(); renderGrid(); initReviews(); initGalVideo(); }
     if (page === "cart") initCart();
     if (page === "checkout") initCheckout();
