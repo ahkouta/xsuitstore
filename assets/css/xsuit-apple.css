@@ -87,3 +87,29 @@
   .card-media,.gal-main,.rack-hang{animation:none!important}
   .gal-play{background:rgba(8,9,11,.55)}
 }
+
+/* =====================================================================
+   7) مكتبات الحركة (Motion + Anime.js) — لو اشتغلت، الـCSS بيسيب الحركة لها
+   لو مش موجودة، القواعد دي مش بتتطبق والحركة القديمة بتفضل شغالة زي ما هي
+   ===================================================================== */
+html.motion-on .reveal{transition:none!important}
+html.motion-on .card,html.motion-on .rack-item,html.motion-on .card-tilt{
+  transition:box-shadow .35s,border-color .35s!important
+}
+html.anime-on .hero h1,html.anime-on .hero .hero-sub,html.anime-on .hero .btn{animation:none!important}
+
+/* لوحة التحكم: حاوية الرسم البياني */
+#chartBox{margin-block-start:18px}
+#admChart{min-height:240px}
+
+/* =====================================================================
+   8) درج القائمة والبحث: كانوا لسه بالثيم الغامق
+   البانل #0a0b0c واللينكات بقت #101010 → نص أسود على أسود = القائمة
+   بتفتح وتبان فاضية. ده كان سبب إن زرار المينيو "مش شغال".
+   ===================================================================== */
+.drawer-panel{background:#f7f6f2;border-inline-end-color:rgba(16,16,16,.12);
+  box-shadow:24px 0 60px -40px rgba(16,16,16,.35)}
+.drawer-scrim{background:rgba(16,16,16,.45)}
+.drawer-links a{border-bottom-color:rgba(16,16,16,.1)}
+.drawer-links a::after{opacity:.8}
+.drawer-x{border-color:rgba(16,16,16,.16)}
