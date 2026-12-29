@@ -39,4 +39,37 @@ window.XSUIT_CONFIG = {
   instagramHandle: "@xsuitstore",
   facebook: "https://www.facebook.com/xsuitstore/",
   facebookHandle: "facebook.com/xsuitstore"
+
+,
+  /* ================= بيانات التواصل والإضافات (٢٩ ديسمبر) =================
+     أي قيمة فاضية = العنصر المرتبط بيها مش بيظهر خالص على الموقع. */
+  contact: {
+    whatsapp: "",            // دولي بدون + وبدون مسافات، مثال: 201012345678
+    phone: "",               // مثال: 01012345678
+    hours: ""                // مثال: من 10 ص لـ 10 م — الجمعة إجازة
+  },
+  offers: {
+    exchangeDays: 0,         // 0 = سطر الاستبدال مش بيظهر
+    bundles: [],             // [{ qty: 2, save: 100 }, { qty: 3, save: 220 }]
+    freeShippingOver: 0,     // 0 = مقفول
+    coupon: ""
+  },
+  deliveryTimes: [],         // [{ area, time, cost }] — فاضي = الجدول مخفي
+  reviews: [],               // [{ stars, name, city, size, weight, text }]
+  lookbook: [],              // [{ img, caption }]
+  analytics: { ga4: "", meta: "", tiktok: "" }
 };
+
+
+/* ===== تحميل طبقة الحركة والثقة (P1/P2) =====
+   ملفات مستقلة، فمفيش أي تعديل على app.js أو style.css. */
+(function () {
+  var l = document.createElement("link");
+  l.rel = "stylesheet";
+  l.href = "assets/css/xsuit-p1.css";
+  document.head.appendChild(l);
+  var s = document.createElement("script");
+  s.src = "assets/js/xsuit-p1.js";
+  s.defer = true;
+  document.head.appendChild(s);
+})();
