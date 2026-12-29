@@ -343,6 +343,17 @@
     })();
 
 
+
+    /* ---------- 15) ظهور شريط الثقة بتتابع (٤٢٠ms، تأخير ٦٠ms) ---------- */
+    (function trustReveal() {
+      var t = document.querySelector(".xs-trust");
+      if (!t || reduce || !("IntersectionObserver" in window)) return;
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { t.classList.add("in"); io.disconnect(); } });
+      }, { threshold: 0.15 });
+      io.observe(t);
+    })();
+
     /* ---------- 14) تصحيح روابط الأنكور القديمة بعد اختصار الرئيسية ---------- */
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest('a[href*="index.html#"]');
