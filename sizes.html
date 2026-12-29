@@ -99,6 +99,7 @@
  ]
 }
 </script>
+<link rel="manifest" href="manifest.json">
 </head>
 <body class="page-sub">
 <a class="skip-link" href="#main">تخطي للمحتوى</a>
@@ -226,6 +227,11 @@
           <span class="wf-res" id="wSize" aria-live="polite">L</span>
         </div>
         <p class="wf-note" id="wNote"></p>
+        <div class="wf-h">
+          <label for="hInput">طولك بالسنتيمتر (اختياري)</label>
+          <input id="hInput" type="number" inputmode="numeric" min="140" max="210" step="1" placeholder="مثال: 178">
+          <p class="wf-note" id="hNote">المقاس عندنا بيتحدد بالوزن. الطول بيساعد بس لو وزنك على الحد بالظبط.</p>
+        </div>
         <a class="btn btn-primary" href="product.html">روح للقطعة واختار المقاس</a>
       </div>
 
@@ -300,5 +306,6 @@
 <script src="assets/js/config.js?v=20261226b"></script>
 <script src="assets/js/app.js?v=20261227b"></script>
 <script src="assets/js/size-finder.js?v=20261227a" defer></script>
+<script src="assets/js/xsuit-extra.js" defer></script>
 </body>
 </html>
