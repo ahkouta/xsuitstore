@@ -1,0 +1,89 @@
+/* X-SUIT — طبقة مبادئ Apple: وصول + حرفة + ضبط حركة
+   ديسمبر 2026 — ملف مستقل، بيتحمّل بعد style.css و xsuit-p1.css،
+   فمفيش أي تعديل على style.css أو app.js.
+   كل رقم في التعليقات هو القياس الفعلي على الموقع الحقيقي (390px). */
+
+/* =====================================================================
+   1) الوصول — تباين النصوص على الثيم الفاتح
+   نصوص كانت لسه بألوان الثيم الغامق القديم، فطلعت 1.59:1 و1.89:1
+   على خلفية #f7f6f2. الحد المطلوب 4.5:1.
+   ===================================================================== */
+.wrap.narrow p,
+.page-note{color:var(--muted)}                    /* #b9b5ae (1.89:1) → #5d5b55 (6.1:1) */
+.values span{color:var(--muted)}                  /* #a9a5a0 (1.9:1)  → #5d5b55 */
+.contact-form label{color:var(--muted)}           /* #a9a5a0 (1.9:1)  → #5d5b55 */
+.contact-block a,
+.contact-block p{color:var(--muted)}              /* #c9c5be (1.59:1) → #5d5b55 */
+.form-note{color:var(--muted)}                    /* #8d8a84 (3.44:1) → #5d5b55 */
+.size-row span:last-child{color:var(--ink)}       /* #c9c5be (1.59:1) → #101010 */
+.size-head span:last-child{color:var(--gold)}
+
+/* حقول الفورم: حدود أوضح وplaceholder مقروء */
+.contact-form input,
+.contact-form textarea{border-color:rgba(16,16,16,.22);background:#fff}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder{color:var(--muted-2);opacity:1}
+
+/* سكيب لينك: كان 3.87:1 — أبيض على الذهبي = 4.95:1 */
+.skip-link{color:#fff}
+
+/* كابشن الفيديو: كان على حد القراية فوق بوستر فاتح */
+.gal-play{background:linear-gradient(180deg,rgba(8,9,11,.28),rgba(8,9,11,.72))}
+
+/* =====================================================================
+   2) الوصول — فوكس واضح لكل عنصر تفاعلي
+   الحقول كانت بتشيل الـoutline وتحط ظل بشفافية 12% = غير مرئي
+   ===================================================================== */
+:is(a,button,summary,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid var(--gold)!important;outline-offset:3px;border-radius:4px
+}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible,
+.wf-h input:focus-visible,.mini-select:focus-visible,.tool-group--search input:focus-visible,
+.contact-form input:focus-visible,.contact-form textarea:focus-visible{
+  outline:2px solid var(--gold)!important;outline-offset:2px;
+  box-shadow:0 0 0 4px rgba(138,106,43,.16)
+}
+
+/* =====================================================================
+   3) الوصول — أهداف اللمس 44×44 على الموبايل
+   كانت: أزرار الهيدر 40، "ضيف بسرعة" 28، شرائح المقاس 32،
+   لينكات الفوتر 37، breadcrumbs 21، زرار المقاس 34.
+   ===================================================================== */
+@media (max-width:900px){
+  .brand,.icon-btn,.search-x,.socials a,.chip-btn,.card-quick,.rack-cta,
+  .bundle-add,#qtyMinus,#qtyPlus,.wish-btn,.size-btn,.swatch,
+  .foot-col a,.search-hints a,.crumbs a,.hp-go,.hp-name,.cd-close,
+  .catalog-tools select,.tool-group--search input,.acc-item summary,.xs-faq summary{
+    min-height:44px
+  }
+  .icon-btn,.search-x,.socials a,.swatch,.chip-btn,.wish-btn,
+  #qtyMinus,#qtyPlus,.cd-close{min-width:44px}
+  .crumbs a{display:inline-flex;align-items:center}
+  .foot-col a{display:flex;align-items:center;padding-block:8px}
+  .contact-block a{display:flex;align-items:center;min-height:44px}
+}
+
+/* =====================================================================
+   4) الحرفة — حد أدنى لحجم الخط (كان فيه 9.6px و9.9px و10.6px)
+   ===================================================================== */
+.card-code,.rack-code,table.sizes th,.foot-col h4{font-size:.75rem}
+.card-badge,.swatch span,.size-btn span,.gal-main .zoom-hint,.sb-cod,
+.scroll-cue span,.foot-bottom .latin{font-size:.72rem}
+.card-price small,.rack-price small,.bundle-price small{font-size:.72rem}
+
+/* =====================================================================
+   5) الحرفة — مسافة ميتة
+   الصفحات اللي فيها .page-top كانت بتاخد تعويض الهيدر مرتين
+   (≈112px فراغ على الموبايل قبل العنوان)
+   ===================================================================== */
+.page-top + .page-hero{padding-block-start:clamp(14px,2.4vw,26px)}
+
+/* =====================================================================
+   6) ضبط الحركة — الشيمر ما يفضلش شغال للأبد
+   كان 12 أنيميشن لانهائي شغالين بعد التحميل (بطارية وفريمات)
+   ===================================================================== */
+.card-media,.gal-main,.rack-hang{animation-iteration-count:4}
+@media (prefers-reduced-motion:reduce){
+  .card-media,.gal-main,.rack-hang{animation:none!important}
+  .gal-play{background:rgba(8,9,11,.55)}
+}

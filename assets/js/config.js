@@ -72,4 +72,14 @@ window.XSUIT_CONFIG = {
   s.src = "assets/js/xsuit-p1.js";
   s.defer = true;
   document.head.appendChild(s);
+
+  /* طبقة مبادئ Apple: تباين، فوكس، أهداف لمس، حد أدنى للخط، ضبط حركة */
+  var l2 = document.createElement("link");
+  l2.rel = "stylesheet";
+  l2.href = "assets/css/xsuit-apple.css";
+  document.head.appendChild(l2);
+  var s2 = document.createElement("script");
+  s2.src = "assets/js/xsuit-apple.js";
+  s2.defer = true;
+  document.head.appendChild(s2);
 })();
