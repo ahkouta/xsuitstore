@@ -86,6 +86,7 @@ window.XSUIT_CONFIG = {
   /* مكتبات الحركة: Motion + Anime.js (محلية، CSP بيسمح بـ'self' بس)
      بتحمّل بالترتيب، لأن السكريبتات المضافة بالجافاسكريبت بتتجاهل defer. */
   var q = ["assets/vendor/motion.js",
+           "assets/js/xsuit-hero3d.js",
            "assets/vendor/anime.iife.min.js",
            "assets/js/xsuit-motion-libs.js",
            "assets/js/xsuit-charts.js"];
