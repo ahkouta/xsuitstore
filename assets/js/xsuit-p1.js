@@ -342,6 +342,22 @@
       addBtn.parentElement.insertAdjacentElement("afterend", a);
     })();
 
+
+    /* ---------- 14) تصحيح روابط الأنكور القديمة بعد اختصار الرئيسية ---------- */
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="index.html#"]');
+      if (!a) return;
+      var id = (a.getAttribute("href") || "").split("#")[1];
+      if (!id) return;
+      var here = /index\.html$|\/$/.test(location.pathname);
+      if (id === "faq") { e.preventDefault(); location.href = here ? "faq.html" : "index.html".replace("index.html", "faq.html"); return; }
+      if (id === "collections") {
+        e.preventDefault();
+        if (here) { var t = document.getElementById("collection"); if (t) t.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }
+        else location.href = "products.html";
+      }
+    }, true);
+
     /* ---------- 13) تتبع الأحداث (مقفول لحد ما المعرّفات تتحط) ---------- */
     var A = CFG.analytics || {};
     if (A.ga4 || A.meta || A.tiktok) {
