@@ -82,4 +82,19 @@ window.XSUIT_CONFIG = {
   s2.src = "assets/js/xsuit-apple.js";
   s2.defer = true;
   document.head.appendChild(s2);
+
+  /* مكتبات الحركة: Motion + Anime.js (محلية، CSP بيسمح بـ'self' بس)
+     بتحمّل بالترتيب، لأن السكريبتات المضافة بالجافاسكريبت بتتجاهل defer. */
+  var q = ["assets/vendor/motion.js",
+           "assets/vendor/anime.iife.min.js",
+           "assets/js/xsuit-motion-libs.js",
+           "assets/js/xsuit-charts.js"];
+  (function next() {
+    if (!q.length) return;
+    var el = document.createElement("script");
+    el.src = q.shift();
+    el.onload = next;
+    el.onerror = next;
+    document.head.appendChild(el);
+  })();
 })();
