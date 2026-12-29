@@ -178,3 +178,29 @@ body.cart-open{overflow:hidden}
 
 /* التوست ميغطيش درج السلة وهو مفتوح */
 body.cart-open #toast{opacity:0!important;pointer-events:none!important}
+
+/* ===== حركة المراجع (٢٩ ديسمبر) — مواصفات دقيقة ===== */
+/* 1) شريط الثقة: كل كارت يدخل من تحت لفوق ١٢px، ٤٢٠ms، تأخير ٦٠ms بين كل واحد */
+@keyframes trustIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.xs-trust.in a{animation:trustIn .42s cubic-bezier(.22,1,.36,1) both}
+.xs-trust.in a:nth-child(1){animation-delay:0ms}
+.xs-trust.in a:nth-child(2){animation-delay:60ms}
+.xs-trust.in a:nth-child(3){animation-delay:120ms}
+.xs-trust.in a:nth-child(4){animation-delay:180ms}
+
+/* 2) كارت المنتج: الصورة التانية opacity في ٢٨٠ms + زوم ١.٠٣ في ٦٠٠ms */
+.card-alt{transition:opacity .28s var(--ease)!important}
+@media (hover:hover) and (pointer:fine){
+  .card:hover .card-media img:first-of-type{transition:opacity .28s var(--ease),transform .6s var(--ease)!important}
+  .card:hover .card-media img{transform:scale(1.03)}
+  .card:hover .card-alt{transform:scale(1.03)}
+}
+@media (hover:none){ .card:active .card-media img{transform:scale(1.03)} }
+
+/* 3) الزرار: رد فوري على الضغط — scale 0.97 في ١٢٠ms ويرجع في ١٨٠ms */
+.btn,.hero .btn{transition:transform .18s var(--ease),background .3s,border-color .3s,color .3s}
+.btn:active{transform:scale(.97);transition-duration:120ms}
+@media (prefers-reduced-motion:reduce){
+  .xs-trust.in a{animation:none}
+  .btn:active{transform:none}
+}
