@@ -41,7 +41,7 @@
     base = geo.attributes.position.array.slice(0);
 
     mesh = new T.Mesh(geo, new T.MeshStandardMaterial({
-      color: 0xe7dfd0, roughness: 0.85, metalness: 0.04, side: T.DoubleSide
+      color: 0xdccfb4, roughness: 0.8, metalness: 0.04, side: T.DoubleSide
     }));
     mesh.rotation.x = -0.95;
     mesh.position.y = -0.45;
