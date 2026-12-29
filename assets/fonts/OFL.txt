@@ -1,0 +1,24 @@
+SIL OPEN FONT LICENSE — الخطوط المستخدمة في X-SUIT STORE
+=========================================================
+
+الخطوط في الفولدر ده مرخّصة تحت SIL Open Font License 1.1 (OFL-1.1)،
+وده بيسمح بالاستخدام التجاري والتحميل المحلي والتعديل، بشرط عدم بيع
+الخطوط نفسها لوحدها، والاحتفاظ بملف الرخصة مع الخط.
+
+Fonts / الخطوط:
+1) Tajawal — © Boutros Fonts / Boutros AbiChedid
+   المصدر: https://fonts.google.com/specimen/Tajawal
+   الرخصة: SIL Open Font License 1.1
+
+2) Bodoni Moda — © indestructible type* (Owen Earl)
+   المصدر: https://fonts.google.com/specimen/Bodoni+Moda
+   الرخصة: SIL Open Font License 1.1
+
+النص الكامل للرخصة:
+https://openfontlicense.org/open-font-license-official-text/
+https://scripts.sil.org/OFL
+
+الملفات المستخدمة (woff2) محمّلة محليًا من Google Fonts، ومفيش أي تعديل
+على ملفات الخط نفسها.
+
+آخر تحديث: ٢٩ ديسمبر ٢٠٢٦
