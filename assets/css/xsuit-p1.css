@@ -175,3 +175,6 @@ body.cart-open{overflow:hidden}
 #toast{inset-inline:0!important;margin-inline:auto!important;width:max-content!important;transform:translateY(160%)!important;left:auto!important;right:auto!important}
 #toast.show{transform:none!important;opacity:1}
 @media (max-width:900px){#toast{inset-block-end:92px!important}}
+
+/* التوست ميغطيش درج السلة وهو مفتوح */
+body.cart-open #toast{opacity:0!important;pointer-events:none!important}
