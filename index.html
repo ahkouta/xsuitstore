@@ -210,6 +210,11 @@
 }
 </script>
 <noscript><style>.hero-title span>i,.reveal{opacity:1!important;transform:none!important;animation:none!important}.hero-logo{display:none!important}</style></noscript>
+<style>
+  /* الرئيسية مختصرة: ٦ قطع في الشبكة والباقي في صفحة المنتجات */
+  #collection-all .card:nth-child(n+7){display:none}
+  @media (max-width:760px){ #collection-all .card:nth-child(n+4){display:none} }
+</style>
 </head>
 <body data-page="home">
 <a class="skip-link" href="#main">تخطي للمحتوى</a>
@@ -407,26 +412,9 @@
     </div>
   </section>
 
-  <section class="sec" id="collections">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="reveal">
-          <h2 class="h2">المجموعات</h2>
-        </div>
-        <p class="lead reveal" data-d="1">مجموعة واحدة نزلت لحد دلوقتي، وكل حاجة فيها متظبطة.</p>
-      </div>
-      <div class="coll-grid reveal" data-d="1">
-        <a class="coll-card" href="#collection">
-          <span class="coll-media"><img src="assets/img/product-navy.webp" alt="مجموعة وايد ليج" loading="lazy" width="900" height="1200"></span>
-          <span class="coll-body">
-            <strong>طقم وايد ليج</strong>
-            <span>٤ ألوان · ٣ مقاسات · يبدأ من 885 ج.م</span>
-          </span>
-          <span class="coll-go" aria-hidden="true">←</span>
-        </a>
-      </div>
-    </div>
-  </section>
+  <div class="wrap" style="margin-top:clamp(20px,3vw,32px);text-align:center">
+    <a class="btn btn-ghost" href="products.html">شوف كل القطع والتفاصيل</a>
+  </div>
 
 
 
@@ -447,124 +435,6 @@
   .xs-reel-list b{color:#f4f1ea;font-weight:600}
   .xs-reel-list i{color:var(--gold);font-style:normal;flex:0 0 auto;margin-top:1px}
   </style>
-
-  <section class="xs-sec" id="reel" aria-label="شوف القطعة في فيديو">
-    <div class="wrap">
-      <div class="xs-reel">
-        <div class="xs-reel-body reveal">
-          <h2>شوف <em>الحركة</em></h2>
-          <p>٢٠ ثانية من الفيديو: الطقم كامل، الهودي بسحاب، والخط الأبيض على الجنب.</p>
-          <ul class="xs-reel-list">
-            <li><i>—</i><div><b>طقم كامل</b>: هودي بسحاب + بنطلون.</div></li>
-            <li><i>—</i><div><b>الخط الأبيض</b> على الجنب هو اللي بيعمل شكل الطقم.</div></li>
-            <li><i>—</i><div><b>خامة ميلتون تقيل</b> مبطّن بوبرا من جوه، لدفء أكتر.</div></li>
-            <li><i>—</i><div><b>٥ ألوان ومقاسات بالوزن</b> من L لـ XXXXL، والدفع عند الاستلام.</div></li>
-          </ul>
-          <a class="btn btn-primary" href="contact.html">اطلب أو اسأل عن الطقم</a>
-        </div>
-        <div class="xs-reel-frame reveal" data-d="1">
-          <video controls playsinline preload="none" poster="assets/img/reel-poster-3.jpg" aria-label="فيديو ترنج شتوي 2988 — X-SUIT STORE">
-            <source src="media/suit-2988-web.mp4" type="video/mp4">
-          </video>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="xs-sec" id="how">
-    <div class="wrap">
-      <div class="xs-head">
-        <span class="section-num">02</span>
-        <h2>إزاي الطلب بيمشي</h2>
-        <p>من أول ما تختار لحد ما تستلم، من غير حساب ومن غير دفع أونلاين.</p>
-      </div>
-      <div class="xs-steps">
-        <div class="xs-step">
-          <span class="n">01</span>
-          <b>اختار اللون والمقاس</b>
-          <p>أربع ألوان وثلاث مقاسات. المقاس بالوزن، ولو بين مقاسين خد الأكبر.</p>
-          <span class="tag">دليل المقاسات</span>
-        </div>
-        <div class="xs-step">
-          <span class="n">02</span>
-          <b>ابعت الطلب</b>
-          <p>اسمك ورقمك وعنوانك بس. مفيش تسجيل حساب ومفيش دفع على الموقع.</p>
-          <span class="tag">من غير تسجيل</span>
-        </div>
-        <div class="xs-step">
-          <span class="n">03</span>
-          <b>بنكلمك نأكد</b>
-          <p>بنكلمك على رقمك نأكد الطلب والعنوان، ونحدد معاك ميعاد التوصيل في نفس المكالمة.</p>
-          <span class="tag">تأكيد قبل الشحن</span>
-        </div>
-        <div class="xs-step">
-          <span class="n">04</span>
-          <b>استلم وادفع</b>
-          <p>الطلب يوصلك على عنوانك، وتدفع كاش في إيد المندوب. شحن ٨٠ ج.م على الطلب.</p>
-          <span class="tag">الدفع عند الاستلام</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="xs-sec" id="sizes">
-    <div class="wrap">
-      <div class="xs-head">
-        <span class="section-num">03</span>
-        <h2>المقاس بالوزن</h2>
-        <p>ثلاث مقاسات، وقصة واحدة. اختار من الجدول وانت مطمن.</p>
-      </div>
-      <div class="xs-sizes">
-        <div class="xs-size"><span class="sz">L</span><span class="wt">50 – 70 كجم</span></div>
-        <div class="xs-size"><span class="sz">XL</span><span class="wt">70 – 85 كجم</span></div>
-        <div class="xs-size"><span class="sz">XXL</span><span class="wt">85 – 100 كجم</span></div>
-      </div>
-      <p class="xs-more">بين مقاسين؟ خد الأكبر، القصة واسعة أصلاً. <a href="sizes.html">دليل المقاسات بالتفصيل</a></p>
-      <p class="xs-more">مش متأكد من مقاسك؟ <a href="sizes.html#finder">حرّك المؤشر على وزنك وهتلاقي المقاس</a>.</p>
-      <p class="xs-more">درجة اللون ممكن تبان مختلفة شوية من شاشة للتانية، وده طبيعي.</p>
-    </div>
-  </section>
-
-  <section class="xs-sec" id="faq">
-    <div class="wrap">
-      <div class="xs-head">
-        <span class="section-num">04</span>
-        <h2>أسئلة بتتسأل قبل الطلب</h2>
-        <p>اللي بنجاوب عليه كل يوم، مجمّع في مكان واحد.</p>
-      </div>
-      <div class="xs-faq">
-        <details open>
-          <summary>بدفع إزاي؟</summary>
-          <div class="a">كاش عند الاستلام. مفيش دفع أونلاين ومفيش مقدم، بتدفع لما الطلب يوصلك في إيدك.</div>
-        </details>
-        <details>
-          <summary>الشحن بكام؟</summary>
-          <div class="a">شحن 80 ج.م على الطلب، وبنشحن لكل محافظات مصر. لو طلبت أكتر من قطعة، بنأكد عليك الإجمالي في مكالمة التأكيد قبل الشحن.</div>
-        </details>
-        <details>
-          <summary>الطلب بيوصل إمتى؟</summary>
-          <div class="a">أول ما الطلب يتسجل، بنكلمك على رقمك نأكد الطلب والعنوان، وبنحدد معاك ميعاد التوصيل في نفس المكالمة.</div>
-        </details>
-        <details>
-          <summary>أعرف مقاسي إزاي؟</summary>
-          <div class="a">المقاس بالوزن: L من 50 لـ 70 كجم، XL من 70 لـ 85 كجم، XXL من 85 لـ 100 كجم. لو بين مقاسين، خد الأكبر.</div>
-        </details>
-        <details>
-          <summary>أقدر أغيّر اللون أو المقاس؟</summary>
-          <div class="a">أيوه. في مكالمة تأكيد الطلب، وقبل ما الطلب يتشحن، قولنا اللون أو المقاس اللي تحبه وهنظبطه.</div>
-        </details>
-        <details>
-          <summary>الشحن على قطعتين بكام؟</summary>
-          <div class="a">الشحن 80 ج.م على الطلب. لو طلبت أكتر من قطعة، بنأكد عليك الإجمالي في مكالمة التأكيد قبل الشحن.</div>
-        </details>
-        <details>
-          <summary>إيه اللي في الطقم؟</summary>
-          <div class="a">جاكيت بسحاب وكابوشون، وبنطلون بحزام مطاطي وجراب، بخامة ميلتون سفنجي قطن لايت، وفيه خط أبيض على الجاكيت والبنطلون.</div>
-        </details>
-      </div>
-      <p class="xs-more">لسه في سؤال تاني؟ <a href="contact.html">كلّمنا من صفحة التواصل</a> · <a href="faq.html">كل الأسئلة في صفحة واحدة</a></p>
-    </div>
-  </section>
 
 </main>
 
