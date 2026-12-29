@@ -37,14 +37,14 @@
     camera = new T.PerspectiveCamera(42, 1, 0.1, 40);
     camera.position.set(0, 0, 6.2);
 
-    var geo = new T.PlaneGeometry(4.6, 3.1, 72, 48);
+    var geo = new T.PlaneGeometry(15, 10, 84, 60);
     base = geo.attributes.position.array.slice(0);
 
     mesh = new T.Mesh(geo, new T.MeshStandardMaterial({
       color: 0xdccfb4, roughness: 0.8, metalness: 0.04, side: T.DoubleSide
     }));
-    mesh.rotation.x = -0.95;
-    mesh.position.y = -0.45;
+    mesh.rotation.x = -0.22;
+    mesh.position.y = -0.1;
     scene.add(mesh);
 
     scene.add(new T.AmbientLight(0xfff6e6, 0.8));
@@ -103,7 +103,7 @@
     pointer.x += (pointer.tx - pointer.x) * 0.06;
     pointer.y += (pointer.ty - pointer.y) * 0.06;
     mesh.rotation.y = Math.sin(t * 0.12) * 0.12 + pointer.x;
-    mesh.rotation.x = -0.95 + pointer.y;
+    mesh.rotation.x = -0.22 + pointer.y * 0.6;
     camera.position.z = 6.2 + Math.sin(t * 0.22) * 0.1;
 
     renderer.render(scene, camera);
