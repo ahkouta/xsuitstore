@@ -1,0 +1,177 @@
+/* X-SUIT — إضافات P1/P2 + تلميع الفاتح */
+/* =====================================================================
+   P1/P2 + إضافات الثقة والتحويل — ديسمبر 2026
+   ===================================================================== */
+
+/* 03 — صورة تانية بتظهر عند الهوفر على كارت المنتج (2988 دلوقتي) */
+.card-alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  transition:opacity .45s var(--ease);z-index:2;pointer-events:none}
+@media (hover:hover) and (pointer:fine){
+  .card:hover .card-alt{opacity:1}
+  .card:hover .card-media img:first-of-type{opacity:.0}
+  .card-media img:first-of-type{transition:opacity .45s var(--ease),transform 1.1s var(--ease)}
+}
+.card-tilt{transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+
+/* 14 — هيكل بيلمع بدل الفراغ لحد ما الصورة تحمّل */
+.card-media,.gal-main,.rack-hang{
+  background-image:linear-gradient(100deg,#efece4 30%,#f8f7f3 50%,#efece4 70%)!important;
+  background-size:200% 100%!important;
+  animation:skShimmer 1.5s linear infinite;
+}
+.card-media.is-loaded,.gal-main.is-loaded,.rack-hang.is-loaded{animation:none}
+@keyframes skShimmer{to{background-position:-200% 0}}
+.card-alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  transition:opacity .45s var(--ease);z-index:2;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  .card-media,.gal-main,.rack-hang{animation:none}
+}
+
+/* 08 — زرار الإضافة: سبينر وبعدها علامة صح */
+.btn-spin{width:15px;height:15px;border-radius:50%;display:inline-block;vertical-align:-2px;
+  border:2px solid currentColor;border-inline-end-color:transparent;animation:btnSpin .7s linear infinite}
+@keyframes btnSpin{to{transform:rotate(360deg)}}
+#addBtn[data-state="done"],.bundle-add[data-state="done"]{background:#1f5e3a!important;border-color:#1f5e3a!important;color:#fff!important}
+#addBtn[data-state="loading"],#addBtn[data-state="done"]{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#addBtn svg{width:16px;height:16px}
+
+/* 09 — درج السلة الجانبي */
+.cart-scrim{position:fixed;inset:0;background:rgba(16,16,16,.42);backdrop-filter:blur(2px);
+  opacity:0;pointer-events:none;transition:opacity .3s;z-index:180}
+.cart-scrim.on{opacity:1;pointer-events:auto}
+.cart-drawer{position:fixed;inset-block:0;inset-inline-start:0;width:min(392px,90vw);
+  background:var(--bg-2);color:var(--ink);z-index:190;display:flex;flex-direction:column;
+  border-inline-start:1px solid rgba(16,16,16,.12);box-shadow:-24px 0 60px -40px rgba(0,0,0,.45);
+  transform:translateX(105%);transition:transform .38s cubic-bezier(.32,.72,0,1)}
+.cart-drawer.open{transform:none}
+body.cart-open{overflow:hidden}
+.cd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 18px;border-bottom:1px solid rgba(16,16,16,.1)}
+.cd-head h2{margin:0;font-size:1rem;font-weight:700}
+.cd-close{width:36px;height:36px;border-radius:50%;border:1px solid rgba(16,16,16,.14);
+  background:transparent;color:var(--ink);display:grid;place-items:center}
+.cd-close:hover{background:rgba(16,16,16,.05)}
+.cd-body{flex:1;overflow:auto;padding:14px 16px;display:grid;gap:14px;align-content:start}
+.cd-empty{padding:34px 8px;text-align:center;color:var(--muted);display:grid;gap:16px;justify-items:center}
+.cd-item{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+.cd-thumb{border:1px solid rgba(16,16,16,.1);border-radius:8px;overflow:hidden;background:#f1efe9}
+.cd-thumb img{width:100%;height:auto;display:block}
+.cd-info{display:grid;gap:5px;min-width:0}
+.cd-name{font-size:.88rem;font-weight:600;line-height:1.5}
+.cd-meta{font-size:.75rem;color:var(--muted-2)}
+.cd-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cd-price{font-family:var(--serif);font-size:.95rem;font-weight:600}
+.cd-price small{font-family:var(--ar);font-size:.68rem;color:var(--gold)}
+.cd-qty{display:inline-flex;align-items:center;border:1px solid rgba(16,16,16,.14);border-radius:999px;overflow:hidden}
+.cd-qty button{width:28px;height:28px;background:transparent;border:0;color:var(--ink);font-size:1rem;line-height:1}
+.cd-qty button:hover{background:rgba(16,16,16,.06)}
+.cd-qty b{min-width:22px;text-align:center;font-size:.8rem}
+.cd-rm{background:none;border:0;color:var(--muted-2);font-size:.72rem;text-decoration:underline;padding:0}
+.cd-foot{border-top:1px solid rgba(16,16,16,.1);padding:14px 16px 18px;display:grid;gap:10px;background:var(--bg-2)}
+.cd-sum{display:flex;align-items:baseline;justify-content:space-between;font-size:.82rem;color:var(--muted)}
+.cd-sum b{font-family:var(--serif);font-size:1.05rem;color:var(--ink)}
+.cd-checkout{justify-content:center;text-align:center}
+.cd-view{text-align:center;font-size:.78rem;color:var(--muted);text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.cart-drawer{transition:none}}
+
+/* سطر الضمانات تحت زرار الطلب */
+.trust-trio{display:grid;gap:6px;margin-block-start:14px;padding:12px 14px;border:1px solid rgba(16,16,16,.1);
+  border-radius:10px;background:rgba(16,16,16,.02)}
+.trust-trio span{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);line-height:1.6}
+.trust-trio svg{width:14px;height:14px;flex:none;color:#1f5e3a}
+
+/* بيانات التواصل في الفوتر (بتظهر بس لما الرقم يتحدد) */
+.foot-contact{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-block-start:14px;font-size:.8rem;color:var(--muted)}
+.foot-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.foot-contact svg{width:15px;height:15px;color:#25d366}
+
+/* لوك بوك */
+.lookbook-grid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.lookbook-grid{grid-template-columns:repeat(4,1fr)}}
+.lookbook-grid figure{margin:0;border-radius:12px;overflow:hidden;background:#efece4;position:relative}
+.lookbook-grid img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.lookbook-grid figcaption{position:absolute;inset-block-end:0;inset-inline:0;padding:8px 10px;font-size:.72rem;
+  color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent)}
+
+/* 11 — الأسئلة تفتح بنعومة */
+@keyframes faqOpen{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.xs-faq details[open] > .a{animation:faqOpen .35s var(--ease) both}
+.xs-faq summary::after{transition:transform .3s var(--ease)}
+@media (prefers-reduced-motion:reduce){.xs-faq details[open] > .a{animation:none}}
+
+/* 12 — نبضة اختيار المقاس */
+@keyframes pickPulse{0%{transform:scale(.93)}100%{transform:scale(1)}}
+.size-btn.on{animation:pickPulse .32s cubic-bezier(.34,1.56,.64,1)}
+@media (prefers-reduced-motion:reduce){.size-btn.on{animation:none}}
+
+/* 24 — طفو خفيف لصورة الهيرو */
+@keyframes xsFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-.5deg)}}
+.hero-product{animation:xsFloat 6s ease-in-out infinite;will-change:transform}
+@media (prefers-reduced-motion:reduce){.hero-product{animation:none}}
+
+/* 16 — انتقال ناعم بين الصفحات (المتصفحات اللي بتدعمه بس) */
+@view-transition{navigation:auto}
+
+/* 22 — شريط تحميل بين الصفحات */
+.topbar{position:fixed;inset-block-start:0;inset-inline:0;height:3px;z-index:210;
+  background:linear-gradient(90deg,#b7955c,#e8d3a3);transform-origin:right center;transform:scaleX(0);opacity:0;
+  transition:transform 1s ease,opacity .2s;pointer-events:none}
+.topbar.on{transform:scaleX(1);opacity:1}
+
+/* 17 — الكلمة تضيء مع السكرول */
+.w{opacity:.22;transition:opacity .25s ease}
+.w.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.w{opacity:1;transition:none}}
+
+/* 23 — كشف دائري عند تغيير صورة المنتج */
+@keyframes xsClip{from{clip-path:circle(0% at 50% 45%)}to{clip-path:circle(120% at 50% 45%)}}
+.gal-main.swap{animation:xsClip .55s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){.gal-main.swap{animation:none}}
+
+/* 19 — علامة النجاح المرسومة */
+.ok-mark{width:104px;height:104px;fill:none;stroke:#1f5e3a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ok-mark circle{stroke-dasharray:145;stroke-dashoffset:145;animation:okDraw .7s ease forwards}
+.ok-mark path{stroke-dasharray:40;stroke-dashoffset:40;animation:okDraw .45s .55s ease forwards}
+@keyframes okDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ok-mark circle,.ok-mark path{animation:none;stroke-dashoffset:0}}
+
+/* حاسبة المقاس: خانة الطول الاختيارية */
+.wf-h{display:grid;gap:6px;margin-block:12px 4px}
+.wf-h label{font-size:.82rem;color:var(--muted)}
+.wf-h input{padding:10px 12px;border:1px solid rgba(16,16,16,.16);border-radius:8px;background:#fff;
+  color:var(--ink);font-family:inherit;font-size:.9rem;max-width:220px}
+.wf-h input:focus{outline:none;border-color:var(--gold)}
+
+/* صفحة تتبّع الطلب */
+.track-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0}
+.track-steps li{position:relative;padding:0 26px 20px 0;border-inline-start:2px solid rgba(16,16,16,.12);margin-inline-start:6px}
+.track-steps li:last-child{border-inline-start-color:transparent;padding-bottom:0}
+.track-steps li::before{content:"";position:absolute;inset-inline-start:-7px;inset-block-start:2px;width:12px;height:12px;border-radius:50%;
+  background:#fff;border:2px solid rgba(16,16,16,.2)}
+.track-steps li.done::before{background:#1f5e3a;border-color:#1f5e3a}
+.track-steps b{display:block;font-size:.88rem;margin-bottom:3px}
+.track-steps span{font-size:.8rem;color:var(--muted)}
+
+/* شريط الشحن المجاني + باقات الكمية (بيظهروا لما الأرقام تتحدد في الإعدادات) */
+.ship-bar{font-size:.78rem;color:var(--muted);background:rgba(138,106,43,.07);border:1px solid rgba(138,106,43,.18);
+  border-radius:8px;padding:8px 11px;display:flex;align-items:center;gap:7px;line-height:1.6}
+.ship-bar b{color:var(--ink)}
+.ship-bar svg{width:14px;height:14px;color:#1f5e3a;flex:none}
+.ship-bar.full{background:rgba(31,94,58,.07);border-color:rgba(31,94,58,.2);color:#1f5e3a}
+.bundle-strip{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:10px}
+.bundle-strip span{font-size:.75rem;padding:6px 11px;border-radius:999px;background:rgba(138,106,43,.08);
+  border:1px solid rgba(138,106,43,.2);color:var(--gold)}
+.wa-order{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-block-start:10px;width:100%}
+.wa-order svg{width:17px;height:17px;color:#25d366}
+
+/* ===== تلميع الفاتح: أسطح كانت غامقة من الثيم القديم (بانل/جداول/خانات) ===== */
+.panel,.feature,.table-wrap,.table-scroll{background:#fff!important;border-color:rgba(16,16,16,.12)!important}
+.tool-group--sort select,.tool-group--search input{background:#fff!important;color:var(--ink)!important;border-color:rgba(16,16,16,.16)!important}
+.cart-row .thumb,.check-item .thumb,.gal-thumbs button,.bundle-media,.split-media{background:#f1efe9!important}
+.order-no{background:#fff!important;border-color:rgba(16,16,16,.12)!important}
+.ship-to,.handoff{background:#fff!important;border-color:rgba(16,16,16,.12)!important}
+
+/* توست في النص (RTL) + مش بيغطي الشريط السفلي على الموبايل */
+#toast{inset-inline:0!important;margin-inline:auto!important;width:max-content!important;transform:translateY(160%)!important;left:auto!important;right:auto!important}
+#toast.show{transform:none!important;opacity:1}
+@media (max-width:900px){#toast{inset-block-end:92px!important}}
